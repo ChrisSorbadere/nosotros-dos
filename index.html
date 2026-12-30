@@ -90,7 +90,8 @@
   .page h1 { font-size: calc(min(3rem, 13.5vw) / var(--z)); letter-spacing: -.04em; }
   .page > p { color: var(--c-texto-2); margin: 6px 0 18px; }
   .deck { width: 100%; display: grid; grid-template-columns: 1fr auto; column-gap: 16px; text-align: left; border-top: 1px solid var(--c-borde); padding: 14px 0 15px; }
-  .deck:first-child { border-top: var(--regla); }
+  .group { font: 600 calc(1.05rem * var(--k))/1.2 var(--f-texto); letter-spacing: 0; color: var(--c-acento); border-top: var(--regla); padding: 12px 0 8px; }
+  #decks section + section { margin-top: 26px; }
   .deck .t { font-size: calc(1.6rem * var(--k)); } .deck small { grid-column: 1; font-size: .95rem; color: var(--c-texto-2); }
   .deck .n { grid-row: 1; grid-column: 2; align-self: baseline; font-variant-numeric: tabular-nums; font-weight: 600; }
   .deck:active .t { color: var(--c-acento); }
@@ -208,7 +209,7 @@
     <button class="btn-plain" id="heroAlt" onclick="startVelada()" hidden>Empezar otra velada</button>
     <div class="cols">
       <button id="dailyBtn" onclick="showDaily()">Carta de hoy<small id="dailyHint"></small></button>
-      <button onclick="openSheet('score')">¿Me conoces?<small id="scoreSummary"></small></button>
+      <button id="gamesBtn" onclick="showView('barajas')">Juegos<small>Retos y risas</small></button>
     </div>
     <p class="foot" id="foot"></p>
   </div>
@@ -964,7 +965,7 @@ const LEVELS = { 1: 'Ligera', 2: 'Conectar', 3: 'A fondo' };
 const DECK = Object.fromEntries(DECKS.map(d => [d.id, d]));
 const WILD_RATE = 0.12;
 const STORE = 'nd_state_v2';
-const VERSION = '2.0.2';
+const VERSION = '2.0.3';
 const ICON = {
   back: 'M15 18l-6-6 6-6',
   next: 'M5 12h14M13 6l6 6-6 6',
@@ -1046,6 +1047,8 @@ function streak() {
 /* ================= Home ================= */
 const fmtDay = d => d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, c => c.toUpperCase()).replace(',', '');
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+// Orden de Barajas: los juegos, primero
+const GROUPS = [['Jugar', ['juegos', 'diversion', 'conoces']], ['Hablar', ['conversacion', 'recuerdos', 'completa']], ['Planear', ['salidas', 'rituales', 'proyectos']], ['Mimarse', ['ternura']]];
 function renderHome() {
   const h = new Date().getHours(), night = h < 6 || h >= 20;
   const v = savedVelada();
@@ -1060,15 +1063,16 @@ function renderHome() {
   $('heroCta').innerHTML = (v ? `Seguir en la página ${v.step + 1} de ${plan.length}` : 'Empezar la velada') + ic('next');
   $('heroAlt').hidden = !v;
 
-  let total = 0;
-  $('decks').innerHTML = DECKS.map(d => {
-    const n = d.cards.length; total += n;
-    return `<button class="deck" onclick="openDeck('${d.id}')"><span class="t">${d.name}</span><span class="n"><span class="sr">Vistas: </span>${seenCount(d)}/${n}</span><small>${d.desc}</small></button>`;
-  }).join('');
+  const total = DECKS.reduce((a, d) => a + d.cards.length, 0);
+  const row = (name, n, desc, go) => `<button class="deck" onclick="${go}"><span class="t">${name}</span><span class="n">${n}</span><small>${desc}</small></button>`;
+  $('decks').innerHTML = GROUPS.map(([title, ids]) => `<section><h2 class="group">${title}</h2>${ids.map(id => {
+    const d = DECK[id];
+    return row(d.name, `<span class="sr">Vistas: </span>${seenCount(d)}/${d.cards.length}`, d.desc, `openDeck('${id}')`) +
+      (id === 'conoces' ? row('Marcador', '', `Blanca ${state.score.b}, Chris ${state.score.c}`, "openSheet('score')") : '');
+  }).join('')}</section>`).join('');
   $('totalCount').textContent = `${total} cartas y ${WILDCARDS.length} comodines`;
 
   $('dailyHint').textContent = state.dailySeen === todayKey() ? DECK[dailyCard().deck].name : 'Sin descubrir';
-  $('scoreSummary').textContent = `Blanca ${state.score.b}, Chris ${state.score.c}`;
   const todo = state.favorites.filter(f => !f.done).length, done = state.favorites.length - todo;
   $('listSummary').textContent = state.favorites.length ? `${plural(todo, 'pendiente')}, ${plural(done, 'vivida')}` : 'Guarda cartas con el corazón para vivirlas más tarde';
   const st = streak();
