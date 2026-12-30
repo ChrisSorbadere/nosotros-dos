@@ -1,6 +1,6 @@
 {
   "name": "nosotros-dos",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Nosotros Dos — appli Android (Capacitor) qui charge chrissorbadere.github.io/nosotros-dos",
   "dependencies": {

@@ -1,4 +1,4 @@
-const CACHE = 'nosotros-dos-v7';
+const CACHE = 'nosotros-dos-v8';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-180.png', './favicon-32.png', './maskable-192.png', './maskable-512.png', './favicon.ico', './fonts/bodoni-moda-latin-400-normal.woff2', './fonts/bodoni-moda-latin-600-normal.woff2', './fonts/figtree-latin-400-normal.woff2', './fonts/figtree-latin-600-normal.woff2'];
 
 self.addEventListener('install', e => {

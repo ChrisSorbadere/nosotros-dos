@@ -1,6 +1,7 @@
 # PIEGES — Nosotros Dos
 
 ## À retenir
+- [2026-12-30] Chris tient à son icône violette néon (deux cœurs, liste, crayon) — Faire plutôt : ne pas la remplacer, même si le design change.
 - [2026-12-30] Dépôt et site publics — Faire plutôt : jamais de photo en clair. Seul `fotos/fotos.bin` (chiffré AES-GCM) y est, à la demande de Chris ; la clé ne doit jamais entrer dans le dépôt. Les autres photos s'ajoutent dans l'appli et restent sur le téléphone.
 - [2026-12-30] Avant tout nouvel APK, publier la version web et faire faire la « Copia en texto » à Chris (une réinstallation peut effacer les données).
 
