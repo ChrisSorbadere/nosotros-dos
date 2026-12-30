@@ -26,6 +26,7 @@
   :root {
     --c-fondo: #FFFFFF; --c-suave: #F3F5F9; --c-texto: #14233F; --c-texto-2: #56627A; --c-borde: #DFE5EE;
     --c-acento: #C4173A; --c-sobre: #FFFFFF; --c-noche: #0B1020;
+    --c-verde: #0B6B45; --c-sol: #F6C453; --c-cielo: #BFDDF5; --c-rosa: #F9C4BE; --c-menta: #CFE8DA; /* barajas */
     --f-titulo: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif;
     --f-texto: 'Figtree', system-ui, sans-serif;
     --radio: 10px; --regla: 2px solid var(--c-texto);
@@ -89,9 +90,24 @@
   .page { padding: calc(20px + var(--safe-t)) var(--margen) calc(var(--nav-h) + 28px + var(--safe-b)); min-height: 100vh; }
   .page h1 { font-size: calc(min(3rem, 13.5vw) / var(--z)); letter-spacing: -.04em; }
   .page > p { color: var(--c-texto-2); margin: 6px 0 18px; }
-  .deck { width: 100%; display: grid; grid-template-columns: 1fr auto; column-gap: 16px; text-align: left; border-top: 1px solid var(--c-borde); padding: 14px 0 15px; }
-  .group { font: 600 calc(1.05rem * var(--k))/1.2 var(--f-texto); letter-spacing: 0; color: var(--c-acento); border-top: var(--regla); padding: 12px 0 8px; }
-  #decks section + section { margin-top: 26px; }
+  .group { font-size: calc(1.9rem * var(--k)); border-top: var(--regla); padding: 12px 0 12px; }
+  #decks section + section { margin-top: 30px; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; min-height: 194px; padding: 13px; border-radius: var(--radio); text-align: left; transition: transform .15s ease-out; }
+  .tile:active { transform: scale(.98); }
+  .tile .t { font-size: calc(1.3rem * var(--k)); position: relative; z-index: 1; }
+  .tile .d { margin-top: 7px; font-size: calc(1rem * var(--k)); line-height: 1.35; position: relative; z-index: 1; }
+  .tile .n { margin-top: auto; padding-top: 12px; font-size: calc(.86rem * var(--k)); font-weight: 600; font-variant-numeric: tabular-nums; position: relative; z-index: 1; }
+  .tile svg { overflow: visible; position: absolute; right: 8px; bottom: 34px; width: 84px; height: 84px; }
+  .tile.ancha { grid-column: 1 / -1; min-height: 164px; padding: 16px; padding-right: 46%; }
+  .tile.ancha .t { font-size: calc(1.75rem * var(--k)); }
+  .tile.ancha svg { right: 14px; bottom: auto; top: 56%; width: 36%; max-width: 150px; height: auto; transform: translateY(-50%); }
+  .marco { position: absolute; right: 10px; bottom: 36px; width: 88px; height: 88px; border: 5px solid #fff; transform: rotate(5deg); overflow: hidden; }
+  .marco img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rojo { background: var(--c-acento); color: #fff; } .noche { background: var(--c-texto); color: #fff; } .verde { background: var(--c-verde); color: #fff; }
+  .sol { background: var(--c-sol); } .cielo { background: var(--c-cielo); } .rosa { background: var(--c-rosa); } .menta { background: var(--c-menta); }
+  .tanteo { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; min-height: 64px; margin-top: 10px; border-radius: var(--radio); background: var(--c-texto); color: #fff; font-weight: 600; }
+  .tanteo b { font: 600 calc(2.1rem * var(--k))/1 var(--f-titulo); } .tanteo i { width: 1px; height: 30px; background: rgba(255,255,255,.4); }
   .deck .t { font-size: calc(1.6rem * var(--k)); } .deck small { grid-column: 1; font-size: .95rem; color: var(--c-texto-2); }
   .deck .n { grid-row: 1; grid-column: 2; align-self: baseline; font-variant-numeric: tabular-nums; font-weight: 600; }
   .deck:active .t { color: var(--c-acento); }
@@ -965,7 +981,7 @@ const LEVELS = { 1: 'Ligera', 2: 'Conectar', 3: 'A fondo' };
 const DECK = Object.fromEntries(DECKS.map(d => [d.id, d]));
 const WILD_RATE = 0.12;
 const STORE = 'nd_state_v2';
-const VERSION = '2.0.3';
+const VERSION = '2.1.0';
 const ICON = {
   back: 'M15 18l-6-6 6-6',
   next: 'M5 12h14M13 6l6 6-6 6',
@@ -1049,6 +1065,20 @@ const fmtDay = d => d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numer
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 // Orden de Barajas: los juegos, primero
 const GROUPS = [['Jugar', ['juegos', 'diversion', 'conoces']], ['Hablar', ['conversacion', 'recuerdos', 'completa']], ['Planear', ['salidas', 'rituales', 'proyectos']], ['Mimarse', ['ternura']]];
+// Tono e ilustración de cada baraja
+const HEART = 'M60 104C22 76 10 56 10 38a25 25 0 0 1 50-8 25 25 0 0 1 50 8c0 18-12 38-50 66z';
+const ART = {
+  juegos: ['rojo', '<g transform="rotate(-14 44 70)"><rect x="12" y="38" width="62" height="62" rx="13" fill="#fff"/><g fill="#C4173A"><circle cx="28" cy="54" r="6"/><circle cx="58" cy="54" r="6"/><circle cx="43" cy="69" r="6"/><circle cx="28" cy="84" r="6"/><circle cx="58" cy="84" r="6"/></g></g><g transform="rotate(16 88 42)"><rect x="64" y="16" width="48" height="48" rx="11" fill="#F6C453"/><g fill="#14233F"><circle cx="76" cy="28" r="5"/><circle cx="88" cy="40" r="5"/><circle cx="100" cy="52" r="5"/></g></g>'],
+  diversion: ['sol', '<path d="M12 46h96c0 34-20 56-48 56S12 80 12 46z" fill="#C4173A"/><path d="M20 46h80c0 7-3 13-6 15H26c-3-2-6-8-6-15z" fill="#fff"/><path d="M34 90c6-13 16-17 26-17s20 4 26 17c-7 8-16 12-26 12s-19-4-26-12z" fill="#F39A92"/><path d="M22 28c4-10 18-10 22 0M76 28c4-10 18-10 22 0" fill="none" stroke="#14233F" stroke-width="7" stroke-linecap="round"/>'],
+  conoces: ['cielo', '<g fill="#fff"><ellipse cx="34" cy="62" rx="27" ry="33"/><ellipse cx="88" cy="62" rx="27" ry="33"/></g><circle cx="45" cy="66" r="14" fill="#14233F"/><circle cx="77" cy="66" r="14" fill="#14233F"/><circle cx="50" cy="60" r="4.5" fill="#fff"/><circle cx="82" cy="60" r="4.5" fill="#fff"/><path d="M12 22q20-14 40-2M70 20q20-12 40 2" fill="none" stroke="#14233F" stroke-width="6" stroke-linecap="round"/>'],
+  conversacion: ['rosa', '<path d="M12 20h62a12 12 0 0 1 12 12v28a12 12 0 0 1-12 12H40L22 88V72H12A12 12 0 0 1 0 60V32a12 12 0 0 1 12-12z" fill="#C4173A"/><path d="M52 48h56a12 12 0 0 1 12 12v26a12 12 0 0 1-12 12h-6v16L84 98H52a12 12 0 0 1-12-12V60a12 12 0 0 1 12-12z" fill="#fff"/><g fill="#14233F"><circle cx="62" cy="73" r="5.5"/><circle cx="80" cy="73" r="5.5"/><circle cx="98" cy="73" r="5.5"/></g>'],
+  recuerdos: ['noche', '<g transform="rotate(7 60 60)"><rect x="16" y="14" width="90" height="94" rx="4" fill="#fff"/><path d="M24 22h74v62H24z" fill="#BFDDF5"/><circle cx="78" cy="42" r="10" fill="#F6C453"/><path d="M24 84V66l20-18 22 22 12-10 20 18v6z" fill="#0B6B45"/></g>'],
+  completa: ['menta', '<g fill="#0B6B45"><path d="M14 62V40c0-14 8-24 22-26v12c-6 2-9 6-9 12h10v24zM50 62V40c0-14 8-24 22-26v12c-6 2-9 6-9 12h10v24z"/></g><g fill="#C4173A"><circle cx="34" cy="96" r="9"/><circle cx="62" cy="96" r="9"/><circle cx="90" cy="96" r="9"/></g>'],
+  salidas: ['verde', '<circle cx="92" cy="26" r="15" fill="#F6C453"/><g fill="#F7D9C4"><path d="M8 40h12v66H8zM100 48h12v58h-12zM30 74h60v32H30zM44 54h32v22H44z"/></g><g fill="#F39A92"><path d="M6 40l8-20 8 20zM98 48l8-18 8 18zM42 55c0-26 36-26 36 0zM28 75c0-13 16-13 16 0zM76 75c0-13 16-13 16 0z"/></g><path d="M60 38V22M54 28h12" stroke="#F7D9C4" stroke-width="4"/><g fill="#0B6B45"><path d="M38 106V92a5 5 0 0 1 10 0v14zM55 106V90a5 5 0 0 1 10 0v16zM72 106V92a5 5 0 0 1 10 0v14z"/></g><path d="M0 106h120v14H0z" fill="#8CC7E8"/><path d="M14 113h22M52 113h28M94 113h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'],
+  rituales: ['sol', '<path d="M42 34c-9-9 7-13 0-24M64 34c-9-9 7-13 0-24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M84 54h12a15 15 0 0 1 0 30H82" fill="none" stroke="#C4173A" stroke-width="9"/><path d="M16 46h72v28c0 17-12 28-28 28H44c-16 0-28-11-28-28z" fill="#C4173A"/><path d="M52 88c-12-9-16-15-16-21a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 6-4 12-16 21z" fill="#fff"/><path d="M6 110h92" stroke="#14233F" stroke-width="6" stroke-linecap="round"/>'],
+  proyectos: ['cielo', '<path d="M60 4c26 0 42 18 42 40 0 20-18 32-28 46H46C36 76 18 64 18 44 18 22 34 4 60 4z" fill="#C4173A"/><path d="M60 4c12 0 19 18 19 40 0 20-7 34-11 46H52c-4-12-11-26-11-46C41 22 48 4 60 4z" fill="#fff"/><path d="M48 90l3 12M72 90l-3 12" stroke="#14233F" stroke-width="3"/><rect x="48" y="101" width="24" height="16" rx="4" fill="#14233F"/>'],
+  ternura: ['rosa', `<g transform="translate(-4 26) rotate(-12 40 40) scale(.72)"><path d="${HEART}" fill="#C4173A"/></g><g transform="translate(44 -2) rotate(12 40 40) scale(.68)"><path d="${HEART}" fill="#fff"/></g>`]
+};
 function renderHome() {
   const h = new Date().getHours(), night = h < 6 || h >= 20;
   const v = savedVelada();
@@ -1064,12 +1094,14 @@ function renderHome() {
   $('heroAlt').hidden = !v;
 
   const total = DECKS.reduce((a, d) => a + d.cards.length, 0);
-  const row = (name, n, desc, go) => `<button class="deck" onclick="${go}"><span class="t">${name}</span><span class="n">${n}</span><small>${desc}</small></button>`;
-  $('decks').innerHTML = GROUPS.map(([title, ids]) => `<section><h2 class="group">${title}</h2>${ids.map(id => {
-    const d = DECK[id];
-    return row(d.name, `<span class="sr">Vistas: </span>${seenCount(d)}/${d.cards.length}`, d.desc, `openDeck('${id}')`) +
-      (id === 'conoces' ? row('Marcador', '', `Blanca ${state.score.b}, Chris ${state.score.c}`, "openSheet('score')") : '');
-  }).join('')}</section>`).join('');
+  $('decks').innerHTML = GROUPS.map(([title, ids]) => `<section><h2 class="group">${title}</h2><div class="tiles">${ids.map((id, i) => {
+    const d = DECK[id], n = d.cards.length, v = seenCount(d), [tone, art] = ART[id];
+    const ph = id === 'recuerdos' && photoAt(1);
+    return `<button class="tile ${tone}${i ? '' : ' ancha'}" onclick="openDeck('${id}')">
+      <span class="t">${d.name}</span>${i ? '' : `<span class="d">${d.desc}</span>`}<span class="n">${v ? `${v} de ${n}` : plural(n, 'carta')}</span>
+      ${ph ? `<span class="marco">${imgHTML(ph, .5)}</span>` : `<svg viewBox="0 0 120 120" aria-hidden="true">${art}</svg>`}</button>`;
+  }).join('')}</div>${title === 'Jugar' ? `<button class="tanteo" onclick="openSheet('score')"><span class="sr">Marcador. </span><span>Blanca</span><b>${state.score.b}</b><i aria-hidden="true"></i><b>${state.score.c}</b><span>Chris</span></button>` : ''}</section>`).join('');
+  document.querySelectorAll('.marco img').forEach(m => { m.alt = ''; });
   $('totalCount').textContent = `${total} cartas y ${WILDCARDS.length} comodines`;
 
   $('dailyHint').textContent = state.dailySeen === todayKey() ? DECK[dailyCard().deck].name : 'Sin descubrir';
@@ -1349,7 +1381,7 @@ function renderPlayChrome() {
         `<button class="level ${state.level === l ? 'on' : ''}" onclick="setLevel(${l})">${l ? LEVELS[l] : 'Todas'}</button>`).join('');
     } else lv.hidden = true;
   }
-  $('btnPrev').style.visibility = session.pos > 0 ? 'visible' : 'hidden';
+  $('btnPrev').style.visibility = session.pos > 0 ? '' : 'hidden';
 }
 
 function setLevel(l) {
