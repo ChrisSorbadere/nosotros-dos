@@ -5,569 +5,241 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Nosotros Dos</title>
 <meta name="description" content="Blanca y Chris — preguntas, juegos, salidas y rituales para dos">
-<meta name="theme-color" content="#16111C">
+<meta name="theme-color" content="#FFFFFF" id="themeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Nosotros Dos">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/bodoni-moda-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face { font-family: 'Bodoni Moda'; font-weight: 400; font-display: swap; src: url(fonts/bodoni-moda-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Bodoni Moda'; font-weight: 600; font-display: swap; src: url(fonts/bodoni-moda-latin-600-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Figtree'; font-weight: 400; font-display: swap; src: url(fonts/figtree-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Figtree'; font-weight: 600; font-display: swap; src: url(fonts/figtree-latin-600-normal.woff2) format('woff2'); }
+
+  /* ============ Estilo «Portada» (ver DESIGN.md) ============ */
   :root {
-    --bg: #16111C;
-    --bg2: #1F1828;
-    --surface: #251D30;
-    --line: rgba(255,255,255,0.09);
-    --text: #F4EEE6;
-    --muted: #AFA3BB;
-    --gold: #E8B949;
-    --gold2: #F5D27E;
-    --paper: #F6EEE2;
-    --ink: #2A2032;
-    --radius: 22px;
-    --safe-t: env(safe-area-inset-top, 0px);
-    --safe-b: env(safe-area-inset-bottom, 0px);
+    --c-fondo: #FFFFFF; --c-suave: #F3F5F9; --c-texto: #14233F; --c-texto-2: #56627A; --c-borde: #DFE5EE;
+    --c-acento: #C4173A; --c-sobre: #FFFFFF; --c-noche: #0B1020;
+    --f-titulo: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif;
+    --f-texto: 'Figtree', system-ui, sans-serif;
+    --radio: 10px; --regla: 2px solid var(--c-texto);
+    --margen: 20px; --nav-h: 66px;
+    --safe-t: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+    --safe-b: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html, body { background: var(--bg); }
-  body {
-    font-family: 'Figtree', system-ui, sans-serif;
-    color: var(--text);
-    min-height: 100vh; min-height: 100dvh;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-  }
-  body::before {
-    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background:
-      radial-gradient(900px 500px at 50% -120px, rgba(232,185,73,0.10), transparent 70%),
-      radial-gradient(700px 500px at 100% 110%, rgba(178,58,72,0.12), transparent 70%);
-  }
+  html, body { background: var(--c-fondo); }
+  body { font: 400 1rem/1.45 var(--f-texto); color: var(--c-texto); min-height: 100vh; min-height: 100dvh; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
   [hidden] { display: none !important; }
-  button { font-family: inherit; color: inherit; }
-  button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
-  .serif { font-family: 'Fraunces', Georgia, serif; }
-
-  /* ============ HOME ============ */
-  .home {
-    position: relative; z-index: 1;
-    max-width: 560px; margin: 0 auto;
-    padding: calc(18px + var(--safe-t)) 16px calc(92px + var(--safe-b));
-  }
-  .topbar { display: flex; align-items: center; gap: 10px; }
-  .mono {
-    width: 40px; height: 40px; border-radius: 50%;
-    border: 1.5px solid var(--gold); color: var(--gold2);
-    display: grid; place-items: center;
-    font-family: 'Fraunces', serif; font-style: italic; font-size: 0.8rem; letter-spacing: .5px;
-    flex-shrink: 0;
-  }
-  .brand { font-family: 'Fraunces', serif; font-size: 1.25rem; font-weight: 600; }
-  .brand em { color: var(--gold2); font-style: italic; font-weight: 400; }
-  .topbar .spacer { flex: 1; }
-  .chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 7px 12px; border-radius: 100px;
-    background: var(--surface); border: 1px solid var(--line);
-    font-size: 0.85rem; font-weight: 600; white-space: nowrap;
-  }
-  .icon-btn {
-    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
-    background: var(--surface); border: 1px solid var(--line);
-    display: grid; place-items: center; cursor: pointer; font-size: 1.1rem;
-    transition: background .2s;
-  }
-  .icon-btn:hover { background: #30263D; }
-
-  .greet { margin: 20px 0 16px; }
-  .greet h1 {
-    font-family: 'Fraunces', serif; font-weight: 400;
-    font-size: clamp(1.9rem, 8vw, 2.5rem); line-height: 1.1;
-  }
-  .greet h1 em { font-style: italic; color: var(--gold2); }
-  .greet p { color: var(--muted); margin-top: 8px; font-size: 1rem; }
-
-  /* Velada hero */
-  .hero {
-    position: relative; overflow: hidden;
-    width: 100%; text-align: left;
-    border-radius: var(--radius); padding: 20px 20px 18px;
-    background:
-      radial-gradient(400px 200px at 100% 0%, rgba(232,185,73,0.35), transparent 70%),
-      linear-gradient(150deg, #3A2A4D, #251D30);
-    border: 1px solid rgba(232,185,73,0.45);
-    box-shadow: 0 16px 40px rgba(0,0,0,0.35);
-  }
-  .hero-eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--gold2); }
-  .hero-title { font-family: 'Fraunces', serif; font-size: 1.7rem; margin: 6px 0 6px; font-weight: 600; }
-  .hero-sub { color: var(--muted); font-size: 0.95rem; line-height: 1.45; max-width: calc(100% - 96px); }
-  .hero-title { max-width: calc(100% - 80px); }
-  .hero-steps { display: flex; gap: 5px; margin: 6px 0 16px; }
-  .hero-steps span { flex: 1; height: 6px; border-radius: 4px; }
-  .hero-cta {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: linear-gradient(135deg, var(--gold2), var(--gold));
-    color: #2A2032; font-weight: 700; font-size: 1rem;
-    padding: 0 22px; min-height: 48px; border: 0; cursor: pointer; border-radius: 100px;
-  }
-  .hero-fan {
-    position: absolute; right: -8px; top: 18px; width: 110px; height: 120px; pointer-events: none;
-  }
-  .hero-fan i {
-    position: absolute; right: 18px; top: 0; width: 64px; height: 90px; border-radius: 10px;
-    box-shadow: 0 6px 16px rgba(0,0,0,.35);
-  }
-
-  /* Carta del día */
-  .daily {
-    margin-top: 14px; width: 100%; text-align: left; cursor: pointer;
-    display: flex; gap: 14px; align-items: center;
-    padding: 14px 16px; border-radius: 18px;
-    background: var(--surface); border: 1px solid var(--line);
-  }
-  .daily-badge {
-    width: 46px; height: 60px; border-radius: 9px; flex-shrink: 0;
-    display: grid; place-items: center; font-size: 1.3rem;
-    box-shadow: 0 4px 12px rgba(0,0,0,.3);
-  }
-  .daily-body { flex: 1; min-width: 0; }
-  .daily-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold2); }
-  .daily-text {
-    font-family: 'Fraunces', serif; font-size: 1.05rem; line-height: 1.35; margin-top: 3px;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .daily-text.veiled { filter: blur(6px); user-select: none; }
-  .daily-hint { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
-
-  .section-title {
-    display: flex; align-items: baseline; justify-content: space-between;
-    margin: 30px 2px 12px;
-  }
-  .section-title h2 { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 600; }
-  .section-title span { color: var(--muted); font-size: 0.85rem; }
-
-  /* Decks grid */
-  .decks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .deck {
-    position: relative; overflow: hidden; cursor: pointer; text-align: left;
-    border: none; border-radius: 18px; padding: 14px 14px 12px;
-    min-height: 150px; color: #fff;
-    display: flex; flex-direction: column;
-    box-shadow: 0 10px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.15);
-    transition: transform .18s;
-  }
-  .deck:active { transform: scale(0.97); }
-  .deck.dark { color: var(--ink); }
-  .deck::after {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(160deg, rgba(255,255,255,0.14), transparent 45%);
-  }
-  .deck-emoji { font-size: 1.7rem; line-height: 1; }
-  .deck-name { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 600; margin-top: 10px; line-height: 1.15; }
-  .deck-desc { font-size: 0.8rem; opacity: 0.85; margin-top: 4px; line-height: 1.3; flex: 1; }
-  .deck-foot { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.75rem; font-weight: 600; opacity: 0.9; }
-  .deck-bar { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,0.25); overflow: hidden; }
-  .deck.dark .deck-bar { background: rgba(42,32,50,0.2); }
-  .deck-bar i { display: block; height: 100%; background: currentColor; border-radius: 4px; }
-  .deck-tag {
-    position: absolute; top: 12px; right: 12px;
-    font-size: 0.68rem; font-weight: 700; letter-spacing: .5px;
-    padding: 3px 8px; border-radius: 100px; background: rgba(0,0,0,0.2);
-  }
-  .deck.dark .deck-tag { background: rgba(42,32,50,0.14); }
-
-  .row-link {
-    width: 100%; margin-top: 12px; cursor: pointer; text-align: left;
-    display: flex; align-items: center; gap: 14px;
-    padding: 16px; border-radius: 18px;
-    background: var(--surface); border: 1px solid var(--line);
-    font-size: 1rem;
-  }
-  .row-link .ri { font-size: 1.3rem; width: 28px; text-align: center; }
-  .row-link .rt { flex: 1; }
-  .row-link .rt b { display: block; font-weight: 600; }
-  .row-link .rt small { color: var(--muted); font-size: 0.85rem; }
-  .row-link .ra { color: var(--muted); font-size: 1.2rem; }
-
-  .foot { text-align: center; margin-top: 18px; font-family: 'Fraunces', serif; font-style: italic; color: var(--gold2); opacity: .55; }
-
-  /* ============ PLAY ============ */
-  .play {
-    position: fixed; inset: 0; z-index: 20;
-    background: var(--bg);
-    display: flex; flex-direction: column;
-    padding: calc(10px + var(--safe-t)) 16px calc(16px + var(--safe-b));
-    transform: translateY(100%); visibility: hidden;
-    transition: transform .38s cubic-bezier(.2,.9,.3,1), visibility 0s .38s;
-    overflow: hidden;
-  }
-  .play.open { transform: none; visibility: visible; transition: transform .38s cubic-bezier(.2,.9,.3,1); }
-  .play::before {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(600px 420px at 50% 40%, var(--glow, rgba(232,185,73,.2)), transparent 70%);
-    opacity: .55; transition: background .4s;
-  }
-  .play > * { position: relative; }
-  .play-top { display: flex; align-items: center; gap: 10px; max-width: 480px; width: 100%; margin: 0 auto; }
-  .play-title { flex: 1; text-align: center; font-weight: 600; font-size: 1rem; }
-  .play-title small { display: block; color: var(--muted); font-weight: 500; font-size: 0.8rem; margin-top: 1px; }
-
-  .levels { display: flex; gap: 6px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
-  .level {
-    border: 1px solid var(--line); background: var(--surface); cursor: pointer;
-    padding: 0 14px; min-height: 44px; border-radius: 100px; font-size: 0.85rem; font-weight: 600; color: var(--muted);
-  }
-  .level.on { background: var(--text); color: var(--bg); border-color: var(--text); }
-
-  .vsteps { display: flex; gap: 5px; max-width: 480px; width: 100%; margin: 14px auto 0; }
-  .vsteps i { flex: 1; height: 5px; border-radius: 4px; background: rgba(255,255,255,0.14); transition: background .3s; }
-  .vsteps i.done { background: var(--gold); }
-  .vsteps i.now { background: var(--gold2); box-shadow: 0 0 10px var(--gold); }
-
-  .stage {
-    flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
-    margin: 14px 0 12px;
-  }
-  .stack { position: relative; width: 100%; max-width: 440px; height: min(100%, 540px); min-height: 320px; }
-  .ghost {
-    position: absolute; inset: 0; border-radius: var(--radius);
-    transform: translateY(14px) scale(0.94); opacity: .5;
-    background: var(--gc, #333);
-    filter: brightness(.6);
-  }
-  .ghost.g2 { transform: translateY(26px) scale(0.88); opacity: .25; }
-
-  .card {
-    position: absolute; inset: 0;
-    border-radius: var(--radius);
-    background: var(--c);
-    color: #fff;
-    padding: 22px 22px 20px;
-    display: flex; flex-direction: column;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.18);
-    overflow: hidden;
-    touch-action: pan-y;
-    user-select: none; -webkit-user-select: none;
-    will-change: transform;
-    cursor: grab;
-  }
-  .card::before {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background:
-      linear-gradient(165deg, rgba(255,255,255,0.16), transparent 40%),
-      radial-gradient(500px 300px at 110% 110%, rgba(0,0,0,0.22), transparent 60%);
-  }
-  .card > * { position: relative; }
-  .card.dark { color: var(--ink); }
-  .card.enter { animation: cardIn .45s cubic-bezier(.2,1.2,.4,1); }
-  @keyframes cardIn { from { transform: translateY(40px) scale(.92); opacity: 0; } to { transform: none; opacity: 1; } }
-
-  .c-top { display: flex; align-items: center; gap: 10px; }
-  .c-deck { flex: 1; font-size: 0.8rem; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; opacity: .9; }
-  .c-act {
-    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
-    border: 1.5px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.12);
-    display: grid; place-items: center; cursor: pointer; font-size: 1.05rem;
-    transition: transform .15s, background .2s;
-  }
-  .card.dark .c-act { border-color: rgba(42,32,50,0.3); background: rgba(42,32,50,0.08); }
-  .c-act:active { transform: scale(0.88); }
-  .c-act.on { background: #fff; color: #C2415E; border-color: #fff; }
-
-  .c-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 10px 0; min-height: 0; }
-  .c-text {
-    font-family: 'Fraunces', Georgia, serif; font-weight: 400;
-    font-size: clamp(1.45rem, 6.2vw, 2rem); line-height: 1.28;
-    letter-spacing: -0.2px;
-  }
-  .c-text.long { font-size: clamp(1.3rem, 5.2vw, 1.7rem); }
-  .c-sub { margin-top: 16px; font-size: 1.02rem; line-height: 1.5; opacity: .88; }
-
-  .c-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .turn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 8px 14px 8px 8px; border-radius: 100px;
-    background: rgba(0,0,0,0.22); font-weight: 600; font-size: 0.95rem;
-  }
-  .card.dark .turn { background: rgba(42,32,50,0.12); }
-  .turn b {
-    width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
-    background: #fff; color: var(--c); font-size: 0.8rem; font-weight: 700;
-  }
-  .card.dark .turn b { background: var(--ink); color: var(--c); }
-  .turn small { font-weight: 500; opacity: .8; font-size: 0.82rem; }
-  .c-count { font-size: 0.8rem; font-weight: 600; opacity: .75; }
-  .c-emoji { position: absolute; right: -14px; bottom: 40px; font-size: 7rem; opacity: .1; pointer-events: none; transform: rotate(-12deg); }
-
-  /* Comodín & cierre */
-  .card.wild {
-    background: #120E17; color: var(--gold2);
-    border: 1.5px solid var(--gold);
-    box-shadow: 0 0 0 6px rgba(232,185,73,0.08), 0 24px 60px rgba(0,0,0,0.6);
-  }
-  .card.wild::before { background: repeating-linear-gradient(45deg, rgba(232,185,73,0.05) 0 10px, transparent 10px 20px); }
-  .card.wild .c-sub { color: var(--text); }
-  .card.wild .turn { background: rgba(232,185,73,0.14); }
-  .card.wild .turn b { background: var(--gold); color: #120E17; }
-  .card.wild .c-act { border-color: rgba(232,185,73,.5); background: transparent; }
-  .card.closing { background: var(--paper); color: var(--ink); }
-  .card.closing .turn { background: rgba(42,32,50,0.08); }
-  .card.closing .turn b { background: var(--ink); color: var(--paper); }
-  .card.closing .c-act { border-color: rgba(42,32,50,0.25); background: transparent; }
-
-  .swipe-tag {
-    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
-    font-size: 1.1rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
-    padding: 10px 18px; border: 2px solid currentColor; border-radius: 12px;
-    opacity: 0; pointer-events: none;
-  }
-
-  .controls { display: flex; align-items: center; justify-content: center; gap: 12px; max-width: 440px; width: 100%; margin: 0 auto; }
-  .btn-next {
-    flex: 1; max-width: 260px;
-    background: linear-gradient(135deg, var(--gold2), var(--gold));
-    color: #2A2032; border: none; border-radius: 100px;
-    padding: 16px 20px; font-size: 1.05rem; font-weight: 700; cursor: pointer;
-    box-shadow: 0 8px 26px rgba(232,185,73,0.3);
-    transition: transform .15s;
-  }
-  .btn-next:active { transform: scale(0.97); }
-  .btn-round {
-    width: 54px; height: 54px; border-radius: 50%; flex-shrink: 0;
-    background: var(--surface); border: 1px solid var(--line);
-    display: grid; place-items: center; cursor: pointer; font-size: 1.25rem;
-    transition: transform .15s;
-  }
-  .btn-round:active { transform: scale(0.92); }
-  .btn-guess {
-    flex: 1; border-radius: 100px; padding: 15px 10px; cursor: pointer;
-    font-size: 1rem; font-weight: 700; border: 1.5px solid var(--line); background: var(--surface);
-  }
-  .btn-guess.ok { background: #2E9A6E; border-color: #2E9A6E; color: #fff; }
-  .btn-guess.ko { background: transparent; }
-  .scoreline { text-align: center; margin-top: 10px; font-size: 0.88rem; color: var(--muted); min-height: 1.2em; }
-  .scoreline b { color: var(--text); }
-  .hint { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 8px; opacity: .7; }
-
-  /* Fin de velada */
-  .endcard {
-    position: absolute; inset: 0; border-radius: var(--radius);
-    background: var(--paper); color: var(--ink);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-    padding: 28px; gap: 10px;
-    animation: cardIn .5s cubic-bezier(.2,1.2,.4,1);
-    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
-  }
-  .endcard .big { font-size: 3rem; }
-  .endcard h3 { font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 600; }
-  .endcard p { color: #5E5368; font-size: 1rem; line-height: 1.5; max-width: 30ch; }
-  .endcard .stats { display: flex; gap: 22px; margin: 10px 0 8px; }
-  .endcard .stats div { font-size: 0.8rem; color: #5E5368; }
-  .endcard .stats b { display: block; font-family: 'Fraunces', serif; font-size: 1.8rem; color: var(--ink); }
-  .endcard button {
-    border: none; border-radius: 100px; padding: 13px 22px; font-weight: 700; font-size: 1rem; cursor: pointer;
-  }
-  .endcard .b1 { background: var(--ink); color: var(--paper); }
-  .endcard .b2 { background: transparent; color: var(--ink); text-decoration: underline; }
-
-  /* ============ SHEETS ============ */
-  .scrim {
-    position: fixed; inset: 0; z-index: 30; background: rgba(8,5,12,0.6);
-    opacity: 0; pointer-events: none; transition: opacity .25s;
-  }
-  .scrim.open { opacity: 1; pointer-events: auto; }
-  .sheet {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 31;
-    max-width: 560px; margin: 0 auto;
-    background: var(--bg2); border-top-left-radius: 26px; border-top-right-radius: 26px;
-    border: 1px solid var(--line); border-bottom: none;
-    padding: 10px 18px calc(24px + var(--safe-b));
-    max-height: 86vh; max-height: 86dvh; overflow-y: auto;
-    transform: translateY(105%); visibility: hidden;
-    transition: transform .32s cubic-bezier(.2,.9,.3,1), visibility 0s .32s;
-  }
-  .sheet.open { transform: none; visibility: visible; transition: transform .32s cubic-bezier(.2,.9,.3,1); }
-  .grabber { width: 42px; height: 5px; border-radius: 4px; background: rgba(255,255,255,0.2); margin: 0 auto 14px; }
-  .sheet h2 { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 600; }
-  .sheet .lead { color: var(--muted); font-size: 0.92rem; margin: 4px 0 14px; }
-
-  .tabs { display: flex; gap: 6px; background: var(--surface); padding: 4px; border-radius: 100px; margin-bottom: 14px; }
-  .tab { flex: 1; border: none; background: none; min-height: 44px; border-radius: 100px; font-weight: 600; font-size: 0.92rem; color: var(--muted); cursor: pointer; }
-  .tab.on { background: var(--text); color: var(--bg); }
-
-  .fav {
-    display: flex; gap: 12px; align-items: flex-start;
-    padding: 13px 12px; border-radius: 16px; background: var(--surface);
-    border: 1px solid var(--line); margin-bottom: 8px;
-  }
-  .fav-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 7px; flex-shrink: 0; }
-  .fav-body { flex: 1; min-width: 0; }
-  .fav-deck { font-size: 0.72rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
-  .fav-text { font-size: 1rem; line-height: 1.4; margin-top: 2px; }
-  .fav-sub { font-size: 0.85rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
-  .fav-check {
-    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
-    border: 1.5px solid rgba(255,255,255,0.3); background: none; cursor: pointer;
-    color: rgba(255,255,255,0.45); font-weight: 700;
-  }
-  .fav.done .fav-check { background: var(--gold); border-color: var(--gold); color: var(--ink); }
-  .fav.done .fav-text { opacity: .6; }
-  .fav-x { border: none; background: none; color: var(--muted); cursor: pointer; font-size: 1rem; width: 44px; height: 44px; margin-left: -8px; }
-  .empty-list { text-align: center; color: var(--muted); padding: 30px 10px; line-height: 1.5; }
-  .empty-list b { display: block; font-family: 'Fraunces', serif; font-size: 1.2rem; color: var(--text); font-weight: 400; margin-bottom: 4px; }
-
-  .setting { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .setting:last-child { border-bottom: none; }
-  .setting .st { flex: 1; }
-  .setting .st b { display: block; font-weight: 600; }
-  .setting .st small { color: var(--muted); font-size: 0.85rem; }
-  .pill-btn {
-    border: 1px solid var(--line); background: var(--surface); border-radius: 100px;
-    padding: 0 15px; min-height: 44px; font-weight: 600; font-size: 0.9rem; cursor: pointer; white-space: nowrap;
-  }
-  .pill-btn.danger { color: #FF9AA8; }
-  .seg { display: flex; background: var(--surface); border-radius: 100px; padding: 3px; }
-  .seg button { border: none; background: none; padding: 0 12px; min-height: 44px; border-radius: 100px; font-weight: 600; font-size: 0.85rem; color: var(--muted); cursor: pointer; }
-  .seg button.on { background: var(--text); color: var(--bg); }
-
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--c-acento); outline-offset: 2px; }
+  h1, h2, .t { font-family: var(--f-titulo); font-weight: 600; letter-spacing: -.02em; line-height: 1.06; text-wrap: balance; }
+  svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; display: block; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .nav {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; justify-content: center;
-    padding: 6px 12px calc(8px + var(--safe-b)); background: var(--bg2); border-top: 1px solid var(--line);
-  }
-  .nav button { flex: 1; max-width: 170px; min-height: 52px; border: 0; background: none; color: var(--muted); font-size: 0.8rem; font-weight: 600; cursor: pointer; }
-  .nav button span { display: block; font-size: 1.3rem; line-height: 1.25; }
-  .nav button.on { color: var(--gold2); }
-  .view-head { margin: 14px 2px 18px; }
-  .view-head h1 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 2.2rem; }
-  .view-head p { color: var(--muted); margin-top: 4px; }
-  .hero-opts { display: block; background: none; border: 0; padding: 12px 0; min-height: 44px; text-align: left; font-size: 0.95rem; color: var(--text); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; max-width: calc(100% - 96px); }
-  .hero-alt { background: none; border: 0; min-height: 46px; padding: 0 14px; font-weight: 600; cursor: pointer; }
-  .opt-label { font-weight: 600; margin: 12px 0 8px; }
+
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 54px; padding: 0 18px; border-radius: var(--radio); background: var(--c-acento); color: var(--c-sobre); font-weight: 600; font-size: 1.05rem; }
+  .btn:active, .sq:active { transform: scale(.98); }
+  .btn.claro { background: #fff; color: var(--c-texto); }
+  .btn.linea { background: none; color: inherit; border: 1px solid var(--c-borde); }
+  .btn-plain { display: block; margin: 6px auto 0; min-height: 46px; padding: 0 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .sq { width: 54px; height: 54px; flex: none; display: grid; place-items: center; border: 1px solid var(--c-borde); border-radius: var(--radio); background: #fff; color: var(--c-texto); }
+  .sq.mini { width: 46px; height: 46px; border-radius: 50%; }
+  .sq.on { color: var(--c-acento); border-color: var(--c-acento); } .sq.on svg { fill: currentColor; }
+
+  /* ============ PORTADA (inicio, final y colección) ============ */
+  .cover { position: relative; overflow: hidden; container-type: inline-size; background: var(--c-acento); color: #fff; }
+  .cover img, img.ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cover .veil { position: absolute; inset: 0 0 auto; height: 46%; background: linear-gradient(rgba(255,255,255,.82), rgba(255,255,255,0)); }
+  .cover.oscura .veil { background: linear-gradient(rgba(11,16,32,.66), rgba(11,16,32,0)); }
+  .cover .mast { position: relative; font: 600 15.2cqw/1 var(--f-titulo); letter-spacing: -.045em; white-space: nowrap; text-align: center; }
+  .cover.foto:not(.oscura) .mast { color: var(--c-acento); }
+  .cover.foto:not(.oscura) .date { color: var(--c-texto); }
+  .cover .date { position: relative; display: flex; justify-content: space-between; padding: 0 5.2cqw; margin-top: 1.6cqw; font-weight: 600; font-size: max(3.7cqw, 13px); }
+  .cover .amp { position: absolute; inset: 24% 0 0; display: grid; place-items: center; font: 400 78cqw/1 var(--f-titulo); color: rgba(255,255,255,.92); }
+
+  .home { max-width: 560px; margin: 0 auto; }
+  #home { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; padding-bottom: calc(var(--nav-h) + var(--safe-b)); }
+  #homeCover { flex: 1 1 0; min-height: 270px; padding-top: calc(12px + var(--safe-t)); }
+  .home-in { padding: 16px var(--margen) 8px; }
+  .home-in h1 { font-size: clamp(1.7rem, 8.6vw, 2.3rem); }
+  .opt-line { display: block; min-height: 44px; text-align: left; color: var(--c-texto-2); }
+  .opt-line u { color: var(--c-texto); font-weight: 600; text-underline-offset: 4px; }
+  .opt-line[hidden] + .btn { margin-top: 14px; }
+  .cover .add { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); min-height: 46px; padding: 0 18px; border-radius: var(--radio); background: #fff; color: var(--c-texto); font-weight: 600; white-space: nowrap; }
+  .cols { display: flex; gap: 16px; margin-top: 14px; }
+  .cols button { flex: 1; min-height: 58px; text-align: left; border-top: var(--regla); padding-top: 7px; font-weight: 600; line-height: 1.35; }
+  .cols small { display: block; font-size: .92rem; font-weight: 400; color: var(--c-texto-2); }
+  .foot { font-size: .85rem; color: var(--c-texto-2); }
+
+  .nav { position: fixed; inset: auto 0 0; z-index: 10; display: flex; justify-content: center; height: calc(var(--nav-h) + var(--safe-b)); padding: 5px 8px var(--safe-b); background: #fff; border-top: 1px solid var(--c-borde); }
+  .nav button { flex: 1; max-width: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: .78rem; font-weight: 600; color: var(--c-texto-2); }
+  .nav button.on { color: var(--c-acento); }
+
+  /* ============ SUMARIO Y LISTA ============ */
+  .page { padding: calc(20px + var(--safe-t)) var(--margen) calc(var(--nav-h) + 28px + var(--safe-b)); min-height: 100vh; }
+  .page h1 { font-size: 3rem; letter-spacing: -.04em; }
+  .page > p { color: var(--c-texto-2); margin: 6px 0 18px; }
+  .deck { width: 100%; display: grid; grid-template-columns: 1fr auto; column-gap: 16px; text-align: left; border-top: 1px solid var(--c-borde); padding: 14px 0 15px; }
+  .deck:first-child { border-top: var(--regla); }
+  .deck .t { font-size: 1.6rem; } .deck small { grid-column: 1; font-size: .95rem; color: var(--c-texto-2); }
+  .deck .n { grid-row: 1; grid-column: 2; align-self: baseline; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .deck:active .t { color: var(--c-acento); }
+
+  .tabs { display: flex; border-bottom: 1px solid var(--c-borde); margin-bottom: 4px; }
+  .tab { flex: 1; min-height: 46px; font-weight: 600; color: var(--c-texto-2); border-bottom: 3px solid transparent; }
+  .tab.on { color: var(--c-texto); border-color: var(--c-acento); }
+  .fav { display: flex; gap: 4px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid var(--c-borde); }
+  .fav-body { flex: 1; min-width: 0; padding-right: 6px; }
+  .fav-deck { font-size: .88rem; font-weight: 600; color: var(--c-acento); }
+  .fav-text { font: 600 1.25rem/1.2 var(--f-titulo); letter-spacing: -.01em; margin-top: 3px; }
+  .fav-sub, .fav-when { font-size: .93rem; color: var(--c-texto-2); margin-top: 5px; }
+  .fav-note { margin: 10px 0 2px; padding-left: 12px; border-left: 2px solid var(--c-acento); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .fav-check, .fav-x { width: 44px; height: 44px; flex: none; display: grid; place-items: center; }
+  .fav-check i { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--c-texto-2); display: grid; place-items: center; }
+  .fav-check svg { width: 16px; height: 16px; opacity: 0; stroke-width: 2.6; }
+  .fav.done .fav-check i { background: var(--c-acento); border-color: var(--c-acento); color: #fff; } .fav.done .fav-check svg { opacity: 1; }
+  .fav-x { color: var(--c-texto-2); } .fav-x svg { width: 18px; height: 18px; }
+  .fav-link { min-height: 44px; font-weight: 600; font-size: .95rem; text-decoration: underline; text-underline-offset: 4px; }
+  .empty-list { padding: 44px 10px; text-align: center; color: var(--c-texto-2); }
+  .empty-list b { display: block; font: 600 1.5rem/1.2 var(--f-titulo); color: var(--c-texto); margin-bottom: 6px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 16px; }
+  .mini { text-align: left; } .mini .cover { aspect-ratio: 3 / 4; padding-top: 6%; border-radius: 4px; }
+  .mini b { display: block; margin-top: 7px; font-weight: 600; } .mini small { color: var(--c-texto-2); font-size: .9rem; }
+
+  /* ============ PÁGINA EN JUEGO ============ */
+  .play { position: fixed; inset: 0; z-index: 20; background: #fff; display: flex; flex-direction: column; padding: calc(10px + var(--safe-t)) var(--margen) calc(18px + var(--safe-b)); transform: translateY(100%); visibility: hidden; transition: transform .34s cubic-bezier(.2,.9,.3,1), visibility 0s .34s; overflow: hidden; }
+  .play.open { transform: none; visibility: visible; transition: transform .34s cubic-bezier(.2,.9,.3,1); }
+  .play > * { width: 100%; max-width: 520px; margin-left: auto; margin-right: auto; }
+  .play-top { display: flex; align-items: center; gap: 10px; }
+  .play-title { flex: 1; text-align: center; font-weight: 600; line-height: 1.3; }
+  .play-title small { display: block; font-weight: 400; color: var(--c-texto-2); font-size: .85rem; }
+  .vsteps { display: flex; gap: 4px; margin-top: 12px; }
+  .vsteps i { flex: 1; height: 3px; background: var(--c-borde); } .vsteps i.done, .vsteps i.now { background: var(--c-acento); }
+  .levels { display: flex; margin-top: 8px; }
+  .level { flex: 1; min-height: 44px; font-weight: 600; font-size: .95rem; color: var(--c-texto-2); border-bottom: 3px solid transparent; }
+  .level.on { color: var(--c-texto); border-color: var(--c-acento); }
+  .stage { flex: 1; min-height: 0; position: relative; margin-top: 14px; margin-bottom: 14px; }
+  .card { position: absolute; inset: 0; display: flex; flex-direction: column; background: #fff; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+  .card.enter { animation: pagina .34s cubic-bezier(.2,.9,.3,1); }
+  @keyframes pagina { from { transform: translateX(46px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .c-top { flex: none; display: flex; justify-content: space-between; gap: 12px; border-top: var(--regla); padding-top: 10px; font-weight: 600; }
+  .c-deck { color: var(--c-acento); } .c-count { color: var(--c-texto-2); }
+  .c-text { flex: none; font: 400 clamp(1.8rem, 9.4vw, 2.5rem)/1.1 var(--f-titulo); letter-spacing: -.025em; margin-top: 16px; text-wrap: pretty; overflow-wrap: break-word; }
+  .c-text.medio { font-size: clamp(1.55rem, 7.8vw, 2.05rem); } .c-text.long { font-size: clamp(1.35rem, 6.6vw, 1.75rem); }
+  .c-sub { flex: none; margin-top: 12px; font-size: 1.08rem; color: var(--c-texto-2); } .c-text + .c-sub { text-wrap: pretty; }
+  .turn { flex: none; margin-top: 14px; color: var(--c-texto-2); } .turn b { font-weight: 600; color: var(--c-texto); }
+  .c-photo { position: relative; flex: 1 1 0; min-height: 0; max-height: 300px; margin-top: auto; border-radius: var(--radio); overflow: hidden; }
+  .c-gap { flex: 0 1 18px; }
+  .card.wild, .card.closing { overflow: hidden; border-radius: var(--radio); padding: 20px; color: #fff; background: var(--c-acento); }
+  .card.closing { background: var(--c-texto); }
+  .card.wild *, .card.closing * { color: #fff; border-color: #fff; }
+  .card.wild::after { pointer-events: none; content: '&'; margin: auto -8px -46px auto; font: 400 13rem/1 var(--f-titulo); color: rgba(255,255,255,.2); height: 0; flex: 1 1 0; min-height: 0; display: flex; align-items: flex-end; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; } .controls .btn { flex: 1; width: auto; }
+  .controls .fila { display: flex; gap: 10px; width: 100%; }
+  .scoreline { text-align: center; margin-top: 8px; font-size: .92rem; color: var(--c-texto-2); } .scoreline:empty { display: none; } .scoreline b { color: var(--c-texto); font-variant-numeric: tabular-nums; }
+
+  /* ============ PORTADA FINAL ============ */
+  .final { position: fixed; inset: 0; z-index: 25; background: var(--c-noche); color: #fff; display: none; flex-direction: column; overflow-y: auto; }
+  .final.open { display: flex; animation: aparece .5s ease-out; }
+  @keyframes aparece { from { opacity: 0; } }
+  .final .cover { flex: 1 1 0; min-height: 300px; width: 100%; max-width: 560px; margin: 0 auto; padding-top: calc(12px + var(--safe-t)); }
+  .final .cover::after { content: ''; position: absolute; inset: auto 0 -1px; height: 26%; background: linear-gradient(rgba(11,16,32,0), var(--c-noche)); }
+  .final-in { flex: none; width: 100%; max-width: 560px; margin: 0 auto; padding: 6px 24px calc(14px + var(--safe-b)); }
+  .final-in h2 { font-size: clamp(1.8rem, 9vw, 2.4rem); }
+  .final-in p { margin: 10px 0 18px; font-size: 1.05rem; line-height: 1.55; }
+
+  /* ============ HOJAS ============ */
+  .scrim { position: fixed; inset: 0; z-index: 30; background: rgba(11,16,32,.5); opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .scrim.open { opacity: 1; pointer-events: auto; }
+  .sheet { position: fixed; inset: auto 0 0; z-index: 31; max-width: 560px; margin: 0 auto; background: #fff; border-radius: 18px 18px 0 0; padding: 10px var(--margen) calc(24px + var(--safe-b)); max-height: 88vh; max-height: 88dvh; overflow-y: auto; transform: translateY(105%); visibility: hidden; transition: transform .3s cubic-bezier(.2,.9,.3,1), visibility 0s .3s; }
+  .sheet.open { transform: none; visibility: visible; transition: transform .3s cubic-bezier(.2,.9,.3,1); }
+  .grabber { width: 42px; height: 4px; border-radius: 4px; background: var(--c-borde); margin: 0 auto 16px; }
+  .sheet h2 { font-size: 2rem; } .sheet .lead { color: var(--c-texto-2); margin: 6px 0 14px; }
+  .sheet .btn { margin-top: 20px; }
+  .opt-label { font-weight: 600; margin: 14px 0 8px; }
   .opts { display: flex; flex-wrap: wrap; gap: 8px; }
-  .opts button { min-height: 46px; padding: 0 16px; border-radius: 100px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: 0.95rem; cursor: pointer; }
-  .opts button.on { background: var(--text); color: var(--bg); }
-  .btn-next.wide { display: block; width: 100%; max-width: none; margin-top: 22px; }
-  .btn-plain { display: block; margin: 8px auto 0; min-height: 46px; padding: 0 20px; border: 0; background: none; color: var(--muted); font-weight: 600; cursor: pointer; }
-  .score-big { display: flex; justify-content: center; gap: 40px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .score-big b { display: block; font-family: 'Fraunces', serif; font-size: 3.4rem; line-height: 1.1; font-weight: 400; }
+  .opts button { min-height: 46px; padding: 0 16px; border-radius: var(--radio); border: 1px solid var(--c-borde); font-weight: 600; }
+  .opts button.on { background: var(--c-texto); border-color: var(--c-texto); color: #fff; }
+  .score-big { display: flex; justify-content: center; gap: 48px; text-align: center; font-weight: 600; }
+  .score-big b { display: block; font: 600 4.4rem/1 var(--f-titulo); }
+  .setting { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-top: 1px solid var(--c-borde); }
+  .setting .st { flex: 1; } .setting b { display: block; font-weight: 600; } .setting small { color: var(--c-texto-2); font-size: .92rem; }
+  .pill-btn { min-height: 44px; padding: 0 14px; border: 1px solid var(--c-borde); border-radius: var(--radio); font-weight: 600; white-space: nowrap; }
   .pair { display: flex; gap: 6px; }
-  .version { color: var(--muted); font-size: 0.8rem; text-align: center; padding-top: 14px; }
-  textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 1rem; resize: vertical; }
-  #backupText { font-size: 0.8rem; min-height: 150px; }
-  .fav-note { margin-top: 8px; font-family: 'Fraunces', serif; font-style: italic; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .fav-when { font-size: 0.85rem; color: var(--gold2); margin-top: 6px; }
-  .fav-link { border: 0; background: none; color: var(--muted); min-height: 44px; padding: 0; font-weight: 600; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  .toast button { border: 0; background: none; color: #8A2A44; font-weight: 700; font-size: 0.95rem; min-height: 44px; margin: -12px -8px -12px 8px; padding: 0 10px; cursor: pointer; }
+  .seg { display: flex; border: 1px solid var(--c-borde); border-radius: var(--radio); overflow: hidden; } .seg button { min-height: 44px; padding: 0 13px; font-weight: 600; color: var(--c-texto-2); }
+  .seg button.on { background: var(--c-texto); color: #fff; }
+  .version { color: var(--c-texto-2); font-size: .85rem; text-align: center; padding-top: 14px; border-top: 1px solid var(--c-borde); }
+  textarea, input[type=text] { width: 100%; padding: 12px; border-radius: var(--radio); border: 1px solid var(--c-texto-2); background: #fff; color: var(--c-texto); font: inherit; }
+  textarea { min-height: 110px; resize: vertical; margin: 8px 0; } #backupText { font-size: .8rem; min-height: 150px; }
+  input[type=text] { min-height: 50px; font-size: 1.05rem; letter-spacing: .03em; }
+  .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .thumbs button { position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden; } .thumbs button.on { outline: 3px solid var(--c-acento); outline-offset: 2px; }
+  .focus { margin-top: 16px; } .focus-img { position: relative; display: block; width: fit-content; max-width: 100%; margin: 8px auto; }
+  .focus-img img { display: block; max-width: 100%; max-height: 38vh; border-radius: 6px; }
+  .focus-img i { position: absolute; width: 34px; height: 34px; margin: -17px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--c-acento); pointer-events: none; }
 
-  /* Toast */
-  .toast {
-    position: fixed; left: 50%; top: calc(14px + var(--safe-t)); z-index: 50;
-    transform: translate(-50%, -90px); opacity: 0;
-    background: var(--paper); color: var(--ink);
-    padding: 12px 20px; border-radius: 100px; font-weight: 600; font-size: 0.92rem;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5); max-width: 88vw; text-align: center;
-    transition: transform .3s, opacity .3s; pointer-events: none;
-  }
-  .toast.show { transform: translate(-50%, 0); opacity: 1; }
-  .toast.act { pointer-events: auto; white-space: nowrap; }
-  .toast:not(.show) { visibility: hidden; }
+  .toast { position: fixed; left: 50%; top: calc(14px + var(--safe-t)); z-index: 50; transform: translate(-50%, -90px); opacity: 0; background: var(--c-texto); color: #fff; padding: 12px 20px; border-radius: var(--radio); font-weight: 600; box-shadow: 0 10px 28px -10px rgba(11,16,32,.6); max-width: 90vw; text-align: center; transition: transform .3s, opacity .3s; pointer-events: none; }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; } .toast.act { pointer-events: auto; white-space: nowrap; } .toast:not(.show) { visibility: hidden; }
+  .toast button { font-weight: 600; min-height: 44px; margin: -12px -10px -12px 10px; padding: 0 8px; text-decoration: underline; text-underline-offset: 4px; }
 
-  @media (min-width: 700px) {
-    .decks { grid-template-columns: 1fr 1fr 1fr; }
-  }
-  @media (max-height: 640px) {
-    .c-sub { font-size: 0.95rem; margin-top: 10px; }
-    .c-text { font-size: clamp(1.25rem, 5.4vw, 1.6rem); }
-    .hint { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-  }
+  @media (max-height: 700px) { :root { --nav-h: 58px; } .home-in { padding-top: 12px; } .foot { display: none; } .cols { margin-top: 10px; } .stage { margin-top: 10px; margin-bottom: 10px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 
 <main class="home" id="home">
-  <div class="topbar">
-    <div class="mono">B♥C</div>
-    <div class="brand">Nosotros <em>Dos</em></div>
-    <div class="spacer"></div>
-    <span class="chip" id="streakChip" hidden title="Días seguidos jugando"></span>
-    <button class="icon-btn" onclick="openSheet('settings')" aria-label="Ajustes">⚙</button>
-  </div>
-
-  <div class="greet">
-    <h1 id="greetTitle">Buenas noches,<br><em>Blanca y Chris</em></h1>
-    <p id="greetSub">¿Qué os apetece hoy?</p>
-  </div>
-
-  <div class="hero">
-    <div class="hero-fan" aria-hidden="true" id="heroFan"></div>
-    <div class="hero-eyebrow">✦ Velada guiada</div>
-    <h2 class="hero-title" id="heroTitle">Una noche para dos</h2>
-    <button class="hero-opts" id="heroOpts" onclick="openSheet('velada')"></button>
-    <div class="hero-steps" id="heroSteps"></div>
-    <button class="hero-cta" id="heroCta" onclick="heroGo()">Empezar la velada →</button>
-    <button class="hero-alt" id="heroAlt" onclick="startVelada()" hidden>Empezar otra</button>
-  </div>
-
-  <button class="daily" id="dailyBtn" onclick="showDaily()">
-    <div class="daily-badge" id="dailyBadge"></div>
-    <div class="daily-body">
-      <div class="daily-label">Carta del día</div>
-      <div class="daily-text veiled" id="dailyText"></div>
-      <div class="daily-hint" id="dailyHint">Toca para revelarla</div>
+  <div class="cover" id="homeCover"></div>
+  <div class="home-in">
+    <h1 id="heroTitle"></h1>
+    <button class="opt-line" id="heroOpts" onclick="openSheet('velada')"></button>
+    <button class="btn" id="heroCta" onclick="heroGo()"></button>
+    <button class="btn-plain" id="heroAlt" onclick="startVelada()" hidden>Empezar otra velada</button>
+    <div class="cols">
+      <button id="dailyBtn" onclick="showDaily()">Carta de hoy<small id="dailyHint"></small></button>
+      <button onclick="openSheet('score')">¿Me conoces?<small id="scoreSummary"></small></button>
     </div>
-  </button>
-  <button class="row-link" onclick="openSheet('score')">
-    <span class="ri" aria-hidden="true">🏆</span>
-    <span class="rt"><b>Marcador</b><small id="scoreSummary"></small></span>
-    <span class="ra" aria-hidden="true">›</span>
-  </button>
-  <p class="foot">Blanca &amp; Chris — desde 2015</p>
+    <p class="foot" id="foot"></p>
+  </div>
 </main>
 
-<main class="home" id="view-barajas" hidden>
-  <div class="view-head"><h1>Barajas</h1><p id="totalCount"></p></div>
-  <div class="decks" id="decks"></div>
+<main class="home page" id="view-barajas" hidden>
+  <h1>Barajas</h1><p id="totalCount"></p>
+  <div id="decks"></div>
 </main>
 
-<main class="home" id="view-lista" hidden>
-  <div class="view-head"><h1>Nuestra lista</h1><p id="listSummary"></p></div>
+<main class="home page" id="view-lista" hidden>
+  <h1>Nuestra lista</h1><p id="listSummary"></p>
   <div class="tabs">
     <button class="tab on" data-tab="todo" onclick="setListTab('todo')">Pendientes</button>
     <button class="tab" data-tab="done" onclick="setListTab('done')">Vividas</button>
+    <button class="tab" data-tab="covers" onclick="setListTab('covers')">Portadas</button>
   </div>
   <div id="favList"></div>
 </main>
 
-<nav class="nav" id="nav" aria-label="Secciones">
-  <button data-view="home" class="on" aria-current="page" onclick="showView('home')"><span aria-hidden="true">⌂</span>Inicio</button>
-  <button data-view="barajas" onclick="showView('barajas')"><span aria-hidden="true">❐</span>Barajas</button>
-  <button data-view="lista" onclick="showView('lista')"><span aria-hidden="true">♡</span>Nuestra lista</button>
-</nav>
+<nav class="nav" id="nav" aria-label="Secciones"></nav>
 
-
-<section class="play" id="play" role="dialog" aria-label="Carta en juego" aria-hidden="true">
+<section class="play" id="play" role="dialog" aria-label="Página en juego" aria-hidden="true">
   <div class="play-top">
-    <button class="icon-btn" onclick="closePlay()" aria-label="Volver">←</button>
+    <button class="sq mini" onclick="closePlay()" aria-label="Volver" id="btnBack"></button>
     <div class="play-title" id="playTitle"></div>
-    <button class="icon-btn" id="btnPrev" onclick="prev()" aria-label="Carta anterior" title="Carta anterior">↶</button>
+    <button class="sq mini" id="btnPrev" onclick="prev()" aria-label="Página anterior"></button>
   </div>
   <div class="levels" id="levels" hidden></div>
   <div class="vsteps" id="vsteps" hidden></div>
-  <div class="stage"><div class="stack" id="stack"></div></div>
+  <div class="stage" id="stack"></div>
   <div class="controls" id="controls"></div>
   <div class="scoreline" id="scoreline"></div>
-  <div class="hint" id="hint">Desliza la carta para pasar a la siguiente</div>
 </section>
+
+<section class="final" id="final" role="dialog" aria-label="Vuestra portada"></section>
 
 <div class="scrim" id="scrim" onclick="closeSheets()"></div>
 
@@ -579,7 +251,7 @@
   <div class="opts" id="optDur" role="group" aria-labelledby="lblDur"></div>
   <div class="opt-label" id="lblMood">Humor</div>
   <div class="opts" id="optMood" role="group" aria-labelledby="lblMood"></div>
-  <button class="btn-next wide" onclick="startVelada()">Empezar la velada →</button>
+  <button class="btn" onclick="startVelada()">Empezar la velada</button>
 </section>
 
 <section class="sheet" id="sheet-score" role="dialog" aria-label="Marcador">
@@ -587,8 +259,23 @@
   <h2>Marcador</h2>
   <p class="lead">Un punto por cada respuesta acertada en ¿Me conoces?</p>
   <div class="score-big" id="scoreBig"></div>
-  <button class="btn-next wide" onclick="openDeck('conoces')">Jugar a ¿Me conoces? →</button>
+  <button class="btn" onclick="openDeck('conoces')">Jugar a ¿Me conoces?</button>
   <button class="btn-plain" onclick="resetScore()">Poner a cero</button>
+</section>
+
+<section class="sheet" id="sheet-photos" role="dialog" aria-label="Vuestras fotos">
+  <div class="grabber"></div>
+  <h2>Vuestras fotos</h2>
+  <p class="lead">Son la portada de la app. Las que añadáis no salen de este móvil.</p>
+  <div class="thumbs" id="thumbs"></div>
+  <div class="focus" id="focus" hidden></div>
+  <button class="btn" onclick="$('photoFile').click()">Añadir fotos</button>
+  <input type="file" id="photoFile" accept="image/*" multiple hidden onchange="addPhotos(event)">
+  <form id="keyForm" onsubmit="unlockPhotos(event)">
+    <div class="opt-label"><label for="keyText">Abrir vuestras cuatro fotos con la clave</label></div>
+    <input type="text" id="keyText" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX">
+    <button class="btn linea" style="margin-top:10px" id="keyGo">Abrir las fotos</button>
+  </form>
 </section>
 
 <section class="sheet" id="sheet-backup" role="dialog" aria-label="Copia en texto">
@@ -597,13 +284,17 @@
   <p class="lead" id="backupLead"></p>
   <label class="sr" for="backupText">Texto de la copia</label>
   <textarea id="backupText" spellcheck="false" autocomplete="off"></textarea>
-  <button class="btn-next wide" id="backupGo"></button>
+  <button class="btn" id="backupGo"></button>
 </section>
 
 <section class="sheet" id="sheet-settings" role="dialog" aria-label="Ajustes">
   <div class="grabber"></div>
   <h2>Ajustes</h2>
   <p class="lead">Vuestros datos se guardan solo en este móvil.</p>
+  <div class="setting">
+    <div class="st"><b>Vuestras fotos</b><small id="photoCount"></small></div>
+    <button class="pill-btn" onclick="openSheet('photos')">Elegir</button>
+  </div>
   <div class="setting">
     <div class="st"><b>Siguiente turno</b><small>Quién responde la próxima pregunta</small></div>
     <div class="seg" id="turnSeg">
@@ -613,7 +304,7 @@
   </div>
   <div class="setting">
     <div class="st"><b>Exportar</b><small>Copia de lista, progreso y marcador</small></div>
-    <button class="pill-btn" onclick="exportState()">⬇ Exportar</button>
+    <button class="pill-btn" onclick="exportState()">Exportar</button>
   </div>
   <div class="setting">
     <div class="st"><b>Copia en texto</b><small>Para guardarla en un mensaje o una nota</small></div>
@@ -621,12 +312,12 @@
   </div>
   <div class="setting">
     <div class="st"><b>Importar</b><small>Se fusiona con lo que ya hay</small></div>
-    <button class="pill-btn" onclick="document.getElementById('importFile').click()">⬆ Importar</button>
+    <button class="pill-btn" onclick="document.getElementById('importFile').click()">Importar</button>
     <input type="file" id="importFile" accept=".json,application/json" hidden onchange="importState(event)">
   </div>
   <div class="setting">
     <div class="st"><b>Cartas vistas</b><small>Volver a barajar todas las barajas</small></div>
-    <button class="pill-btn danger" onclick="resetProgress()">Reiniciar</button>
+    <button class="pill-btn" onclick="resetProgress()">Reiniciar</button>
   </div>
   <p class="version" id="version"></p>
 </section>
@@ -1266,6 +957,20 @@ const DECK = Object.fromEntries(DECKS.map(d => [d.id, d]));
 const WILD_RATE = 0.12;
 const STORE = 'nd_state_v2';
 const VERSION = '2.0.0';
+const ICON = {
+  back: 'M15 18l-6-6 6-6',
+  next: 'M5 12h14M13 6l6 6-6 6',
+  undo: 'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',
+  heart: 'M20.8 5.6a5.4 5.4 0 0 0-7.7 0L12 6.7l-1.1-1.1a5.4 5.4 0 1 0-7.7 7.7L12 22l8.8-8.7a5.4 5.4 0 0 0 0-7.7z',
+  share: 'M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6',
+  home: 'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',
+  cards: 'M4 7.5L13 4l5 13-9 3.5zM17 6l4 1-3 11',
+  gear: 'M4 7h10M18 7h2M4 17h2M10 17h10M14 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0M6 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+  check: 'M5 13l4 4L19 7',
+  x: 'M6 6l12 12M18 6L6 18',
+  trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
 
 /* ================= Estado ================= */
 let state = {
@@ -1331,65 +1036,172 @@ function streak() {
 }
 
 /* ================= Home ================= */
+const fmtDay = d => d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, c => c.toUpperCase()).replace(',', '');
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 function renderHome() {
-  const h = new Date().getHours();
-  const night = h < 6 || h >= 20;
-  const hello = night ? 'Buenas noches' : h < 13 ? 'Buenos días' : 'Buenas tardes';
-  $('greetTitle').innerHTML = `${hello},<br><em>Blanca y Chris</em>`;
-  const sub = night ? '¿Una velada, un juego o una pregunta antes de dormir?' : h < 13 ? 'Una pregunta con el café, ¿o planeáis algo?' : '¿Qué os apetece hoy?';
-  $('greetSub').textContent = sub;
-
-  const s = streak();
-  const chip = $('streakChip');
-  chip.hidden = s < 1;
-  chip.textContent = `🔥 ${s} ${s === 1 ? 'día' : 'días'}`;
-
-  // Abanico y pasos de la velada
-  $('heroFan').innerHTML = ['conversacion', 'conoces', 'juegos'].map((id, i) =>
-    `<i style="background:${DECK[id].color};transform:rotate(${(i - 1) * 12}deg) translateX(${(i - 1) * 14}px)"></i>`).join('');
+  const h = new Date().getHours(), night = h < 6 || h >= 20;
   const v = savedVelada();
   const plan = v ? v.plan : veladaPlan(state.dur, state.mood);
-  $('heroSteps').innerHTML = plan.map((st, i) => `<span style="background:${stepColor(st)};opacity:${v && i > v.step ? .3 : 1}"></span>`).join('');
-  $('heroTitle').textContent = v ? 'Tenéis una velada a medias' : 'Una noche para dos';
+  const day = now();
+  $('homeCover').innerHTML = coverHTML(photoAt(Math.floor(day.getTime() / 864e5)), fmtDay(day), `N.º ${(state.veladas || 0) + 1}`);
+  if (!photos.length && photosLoaded) $('homeCover').insertAdjacentHTML('beforeend', '<button class="add" onclick="openSheet(\'photos\')">Poner vuestras fotos</button>');
+  $('homeCover').className = coverClass(photoAt(Math.floor(day.getTime() / 864e5)));
+  $('heroTitle').textContent = v ? 'Os queda un número a medias' : `${night ? 'Esta noche' : 'Hoy'}, vosotros sois la portada`;
   $('heroOpts').hidden = !!v;
-  $('heroOpts').textContent = `${plan.length} cartas, unos ${DUR[state.dur]} min · ${MOODS[state.mood].name}`;
-  $('heroCta').textContent = v ? `Seguir en la carta ${v.step + 1} de ${plan.length} →` : 'Empezar la velada →';
+  $('heroOpts').innerHTML = `${DUR[state.dur]} min, ${MOODS[state.mood].name.toLowerCase()}. <u>Cambiar</u>`;
+  $('heroCta').innerHTML = (v ? `Seguir en la página ${v.step + 1} de ${plan.length}` : 'Empezar la velada') + ic('next');
   $('heroAlt').hidden = !v;
 
-  // Barajas
   let total = 0;
   $('decks').innerHTML = DECKS.map(d => {
     const n = d.cards.length; total += n;
-    const seen = seenCount(d);
-    const pct = Math.min(100, Math.round(seen / n * 100));
-    const tag = d.type === 'guess' ? 'Puntos' : d.levels ? '3 niveles' : '';
-    return `<button class="deck ${d.dark ? 'dark' : ''}" style="background:${d.color}" onclick="openDeck('${d.id}')">
-      ${tag ? `<span class="deck-tag">${tag}</span>` : ''}
-      <span class="deck-emoji">${d.emoji}</span>
-      <span class="deck-name">${d.name}</span>
-      <span class="deck-desc">${d.desc}</span>
-      <span class="deck-foot"><span class="deck-bar"><i style="width:${pct}%"></i></span>${seen}/${n}</span>
-    </button>`;
+    return `<button class="deck" onclick="openDeck('${d.id}')"><span class="t">${d.name}</span><span class="n"><span class="sr">Vistas: </span>${seenCount(d)}/${n}</span><small>${d.desc}</small></button>`;
   }).join('');
   $('totalCount').textContent = `${total} cartas y ${WILDCARDS.length} comodines`;
 
-  // Carta del día
-  const dc = dailyCard();
-  const deck = DECK[dc.deck];
-  $('dailyBadge').style.background = deck.color;
-  $('dailyBadge').textContent = deck.emoji;
-  const seen = state.dailySeen === todayKey();
-  $('dailyText').textContent = seen ? gender(dc.card.t, null) : 'Una carta para hoy, la misma para los dos. ¿Os atrevéis?';
-  $('dailyText').classList.toggle('veiled', !seen);
-  $('dailyHint').textContent = seen ? `${deck.name} · toca para abrirla` : 'Toca para revelarla';
-
-  // Lista y marcador
+  $('dailyHint').textContent = state.dailySeen === todayKey() ? DECK[dailyCard().deck].name : 'Sin descubrir';
+  $('scoreSummary').textContent = `Blanca ${state.score.b}, Chris ${state.score.c}`;
   const todo = state.favorites.filter(f => !f.done).length, done = state.favorites.length - todo;
-  $('listSummary').textContent = state.favorites.length
-    ? `${todo} pendiente${todo !== 1 ? 's' : ''} · ${done} vivida${done !== 1 ? 's' : ''}`
-    : 'Guarda cartas con ♡ para vivirlas más tarde';
-  const sc = `Blanca ${state.score.b} · Chris ${state.score.c}`;
-  $('scoreSummary').textContent = sc + (state.score.b === state.score.c ? ' · empate' : state.score.b > state.score.c ? ' · gana Blanca' : ' · gana Chris');
+  $('listSummary').textContent = state.favorites.length ? `${plural(todo, 'pendiente')}, ${plural(done, 'vivida')}` : 'Guarda cartas con el corazón para vivirlas más tarde';
+  const st = streak();
+  $('foot').textContent = 'Blanca y Chris, desde 2015' + (st > 1 ? `. ${st} días seguidos jugando` : '');
+  $('foot').style.marginTop = '12px';
+  placePhotos(); setBars();
+}
+
+/* ================= Fotos y portadas ================= */
+// Las fotos viven en IndexedDB, solo en este móvil. fx/fy: punto entre las dos caras (0-1). dark: parte alta oscura.
+let photos = [], photosLoaded = false;
+const dbReady = new Promise((ok, ko) => {
+  const q = indexedDB.open('nd_fotos', 1);
+  q.onupgradeneeded = () => q.result.createObjectStore('fotos', { keyPath: 'id' });
+  q.onsuccess = () => ok(q.result); q.onerror = () => ko(q.error);
+});
+async function dbDo(mode, fn) {
+  const db = await dbReady;
+  return new Promise((ok, ko) => {
+    const t = db.transaction('fotos', mode), q = fn(t.objectStore('fotos'));
+    t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => ko(t.error);
+  });
+}
+async function loadPhotos() {
+  try {
+    const all = await dbDo('readonly', o => o.getAll());
+    photos.forEach(p => URL.revokeObjectURL(p.url));
+    photos = all.sort((a, b) => a.at - b.at).map(p => ({ ...p, url: URL.createObjectURL(p.blob) }));
+  } catch (e) { photos = []; }
+  photosLoaded = true;
+}
+const photoAt = i => photos.length ? photos[((i % photos.length) + photos.length) % photos.length] : null;
+const photoById = (id, i) => photos.find(p => p.id === id) || photoAt(i || 0);
+const imgHTML = (p, ay) => `<img src="${p.url}" data-p="${p.id}" data-ay="${ay}" alt="Blanca y Chris">`;
+const coverClass = p => 'cover' + (p ? ' foto' + (p.dark ? ' oscura' : '') : '');
+function coverHTML(p, left, right, ay = .62) {
+  return `${p ? imgHTML(p, ay) + '<div class="veil"></div>' : '<div class="amp" aria-hidden="true">&amp;</div>'}
+    <div class="mast">Nosotros Dos</div><div class="date"><span>${left}</span><span>${right}</span></div>`;
+}
+// Encuadre: lleva el punto entre las caras al centro del hueco sin dejar bordes vacíos
+function cropOf(p, W, H, ay) {
+  const k = Math.max(W / p.w, H / p.h), w = p.w * k, h = p.h * k;
+  const cl = (v, min) => Math.min(0, Math.max(min, v));
+  return { x: cl(W / 2 - p.fx * w, W - w), y: cl(H * ay - p.fy * h, H - h), w, h };
+}
+function placePhotos() {
+  document.querySelectorAll('img[data-p]').forEach(im => {
+    const p = photos.find(q => q.id === im.dataset.p), b = im.parentElement;
+    if (!p || !b.clientWidth) return;
+    const c = cropOf(p, b.clientWidth, b.clientHeight, +im.dataset.ay);
+    im.style.objectPosition = `${c.x}px ${c.y}px`;
+  });
+}
+addEventListener('resize', () => { if (current) fitCard(); placePhotos(); });
+function setBars() {
+  const f = $('final').classList.contains('open');
+  const el = f ? $('final').querySelector('.cover') : (!session && view === 'home') ? $('homeCover') : null;
+  const dark = !!el && (el.classList.contains('oscura') || !el.classList.contains('foto'));
+  $('themeColor').content = f ? '#0B1020' : dark ? '#C4173A' : '#FFFFFF';
+  const b = plugin('SystemBars');
+  if (b) { b.setStyle({ style: dark ? 'DARK' : 'LIGHT', bar: 'StatusBar' }).catch(() => {}); b.setStyle({ style: f ? 'DARK' : 'LIGHT', bar: 'NavigationBar' }).catch(() => {}); }
+}
+
+let photoSel = null;
+function renderPhotos() {
+  $('thumbs').innerHTML = photos.map(p => `<button class="${p.id === photoSel ? 'on' : ''}" onclick="selPhoto('${esc(p.id)}')" aria-label="Encuadrar o quitar esta foto">${imgHTML(p, .5)}</button>`).join('');
+  document.querySelectorAll('#thumbs img').forEach(i => i.classList.add('ph'));
+  $('keyForm').hidden = photos.some(p => p.id.startsWith('pack'));
+  const p = photos.find(q => q.id === photoSel), f = $('focus');
+  f.hidden = !p;
+  if (p) {
+    f.innerHTML = `<b>Toca entre vuestras dos caras</b><button class="focus-img" id="focusImg" aria-label="Elegir el centro de la foto"><img src="${p.url}" alt=""><i style="left:${p.fx * 100}%;top:${p.fy * 100}%"></i></button>
+      <button class="btn-plain" onclick="dropPhoto()">Quitar esta foto</button>`;
+    $('focusImg').onclick = async e => {
+      const b = $('focusImg').getBoundingClientRect();
+      if (!e.clientX) return;
+      p.fx = Math.min(1, Math.max(0, (e.clientX - b.left) / b.width)); p.fy = Math.min(1, Math.max(0, (e.clientY - b.top) / b.height));
+      await putPhoto(p); renderPhotos(); renderHome();
+    };
+  }
+  placePhotos();
+}
+const putPhoto = ({ url, ...p }) => dbDo('readwrite', o => o.put(p));
+function selPhoto(id) { photoSel = photoSel === id ? null : id; renderPhotos(); }
+async function dropPhoto() {
+  const { url, ...p } = photos.find(q => q.id === photoSel);
+  await dbDo('readwrite', o => o.delete(p.id));
+  photoSel = null; await refreshPhotos();
+  toast('Foto quitada', 'Deshacer', async () => { await putPhoto(p); await refreshPhotos(); });
+}
+async function refreshPhotos() { await loadPhotos(); renderPhotos(); renderHome(); renderSettings(); }
+async function addPhotos(ev) {
+  const files = [...ev.target.files]; ev.target.value = '';
+  let n = 0;
+  for (const f of files) {
+    try {
+      const b = await createImageBitmap(f, { imageOrientation: 'from-image' });
+      const k = Math.min(1, 1600 / Math.max(b.width, b.height)), c = document.createElement('canvas');
+      c.width = Math.round(b.width * k); c.height = Math.round(b.height * k);
+      const g = c.getContext('2d'); g.drawImage(b, 0, 0, c.width, c.height);
+      const px = g.getImageData(0, 0, c.width, Math.max(1, Math.round(c.height * .25))).data;
+      let l = 0, m = 0; for (let i = 0; i < px.length; i += 400) { l += px[i] * .3 + px[i + 1] * .59 + px[i + 2] * .11; m++; }
+      const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .86));
+      const p = { id: 'f' + Date.now().toString(36) + n, blob, w: c.width, h: c.height, fx: .5, fy: .5, dark: l / m < 105, at: Date.now() + n };
+      await putPhoto(p); photoSel = p.id; n++;
+    } catch (e) { /* formato no legible: se avisa abajo */ }
+  }
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  await refreshPhotos();
+  if (files.length) toast(n === files.length ? (n > 1 ? `${n} fotos añadidas` : 'Foto añadida') : 'Alguna foto no se ha podido leer');
+}
+
+// Paquete cifrado (AES-GCM, clave aleatoria de 120 bits que no está en el repositorio): sal 16 · iv 12 · datos
+async function openPack(buf, key) {
+  const k = key.toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1').replace(/[^0-9A-Z]/g, '');
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(k), 'PBKDF2', false, ['deriveKey']);
+  const aes = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: buf.slice(0, 16), iterations: 210000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const d = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(16, 28) }, aes, buf.slice(28));
+  const n = new DataView(d).getUint32(0), meta = JSON.parse(new TextDecoder().decode(d.slice(4, 4 + n)));
+  let o = 4 + n;
+  return meta.map((m, i) => { const { size, ...p } = m; const blob = new Blob([d.slice(o, o += size)], { type: 'image/jpeg' }); return { ...p, id: 'pack' + (i + 1), blob, at: i }; });
+}
+async function unlockPhotos(ev) {
+  ev.preventDefault();
+  const go = $('keyGo');
+  if (!$('keyText').value.trim()) return $('keyText').focus();
+  go.disabled = true; go.textContent = 'Abriendo…';
+  try {
+    let buf;
+    try { const q = await fetch('fotos/fotos.bin'); if (!q.ok) throw 0; buf = await q.arrayBuffer(); }
+    catch (e) { return toast('Sin conexión: prueba de nuevo más tarde'); }
+    let list;
+    try { list = await openPack(buf, $('keyText').value); }
+    catch (e) { return toast('Esa clave no abre las fotos'); }
+    try { for (const p of list) await putPhoto(p); }
+    catch (e) { return toast('No se han podido guardar las fotos'); }
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    $('keyText').value = '';
+    await refreshPhotos();
+    toast('Ya sois la portada');
+  } finally { go.disabled = false; go.textContent = 'Abrir las fotos'; }
 }
 
 /* ================= Carta del día ================= */
@@ -1439,7 +1251,7 @@ const NO_VELADA = new Set([
   'Un baile lento en la cocina', 'La sesión de fotos', 'El árbol favorito', 'La tarde de mantas', 'La nota en el espejo', 'La ducha a dos', 'La foto oficial del año'
 ]);
 
-function newSession(o) { return Object.assign({ count: 0, hist: [], pos: -1 }, o); }
+function newSession(o) { return Object.assign({ count: 0, hist: [], pos: -1, seed: Math.floor(Math.random() * 1000) }, o); }
 function seenCount(d) {
   const u = new Set(state.used[d.id] || []);
   return d.cards.filter(c => u.has(hash(c.t))).length;
@@ -1452,16 +1264,10 @@ function savedVelada() {
 function heroGo() { savedVelada() ? resumeVelada() : startVelada(); }
 function resumeVelada() {
   const v = savedVelada();
-  session = newSession({ mode: 'velada', plan: v.plan, step: v.step, hist: v.hist, pos: v.pos, saved: v.saved || 0, count: v.hist.length });
+  session = newSession({ mode: 'velada', plan: v.plan, step: v.step, hist: v.hist, pos: v.pos, saved: v.saved || 0, seed: v.seed || 0, count: v.hist.length });
   openPlay();
   show(session.hist[session.pos]);
 }
-function stepColor(st) {
-  if (st.wild) return '#E8B949';
-  if (st.closing) return '#F6EEE2';
-  return DECK[Array.isArray(st.deck) ? st.deck[0] : st.deck].color;
-}
-
 function openDeck(id) {
   session = newSession({ mode: 'deck', deckId: id });
   openPlay();
@@ -1497,13 +1303,13 @@ function closePlay() {
 function renderPlayChrome() {
   const lv = $('levels'), vs = $('vsteps');
   if (session.mode === 'velada') {
-    $('playTitle').innerHTML = `Velada guiada<small>Carta ${Math.max(1, session.pos + 1)} de ${session.plan.length}</small>`;
+    $('playTitle').innerHTML = `Velada guiada<small>Página ${Math.max(1, session.pos + 1)} de ${session.plan.length}</small>`;
     lv.hidden = true; vs.hidden = false;
     vs.innerHTML = session.plan.map((_, i) => `<i class="${i < session.pos ? 'done' : i === session.pos ? 'now' : ''}"></i>`).join('');
   } else {
     const d = DECK[session.deckId];
     const seen = seenCount(d);
-    $('playTitle').innerHTML = `${d.emoji} ${d.name}<small>${seen} de ${d.cards.length} vistas</small>`;
+    $('playTitle').innerHTML = `${d.name}<small>${seen} de ${d.cards.length} vistas</small>`;
     vs.hidden = true;
     if (d.levels) {
       lv.hidden = false;
@@ -1597,7 +1403,7 @@ function present(item) {
 
 function show(item) {
   current = item;
-  if (session.mode === 'velada') state.velada = { plan: session.plan, step: session.step, hist: session.hist, pos: session.pos, saved: session.saved, at: Date.now() };
+  if (session.mode === 'velada') state.velada = { plan: session.plan, step: session.step, hist: session.hist, pos: session.pos, saved: session.saved, seed: session.seed, at: Date.now() };
   saveState();
   renderPlayChrome();
   renderCard();
@@ -1605,86 +1411,67 @@ function show(item) {
 }
 
 function cardHTML(item) {
-  let cls = 'card enter', color = '#333', deckLabel = '', count = '', emoji = '';
-  let turn = '', text = item.card.t, sub = item.card.s || '';
-  if (item.kind === 'wild') {
-    cls += ' wild'; deckLabel = '✦ Comodín'; emoji = '🃏';
-    turn = `<span class="turn"><b>✦</b>Los dos, ahora</span>`;
-  } else if (item.kind === 'closing') {
-    cls += ' closing'; deckLabel = '✦ Para cerrar'; emoji = '🌙';
-    turn = `<span class="turn"><b>♥</b>Los dos</span>`;
-  } else {
-    const d = DECK[item.deck];
-    color = d.color; emoji = d.emoji;
-    if (d.dark) cls += ' dark';
-    deckLabel = `${d.emoji} ${d.name}${item.card.l ? ' · ' + LEVELS[item.card.l] : ''}${item.daily ? ' · Del día' : ''}`;
-    count = `${seenCount(d)}/${d.cards.length}`;
+  let cls = 'card enter', label, right = '', turn = '', text = item.card.t, sub = item.card.s || '';
+  const d = item.kind === 'card' ? DECK[item.deck] : null;
+  if (item.kind === 'wild') { cls += ' wild'; label = 'Comodín'; turn = '<b>Los dos, ahora.</b>'; }
+  else if (item.kind === 'closing') { cls += ' closing'; label = 'Última página'; turn = '<b>Los dos.</b>'; }
+  else {
+    const w = item.who, o = other(w);
+    label = item.daily ? 'Carta de hoy' : d.name;
+    right = item.daily ? d.name : item.card.l ? LEVELS[item.card.l] : '';
     if (d.type === 'q') {
-      const w = item.who;
       text = gender(text, w); sub = gender(sub, w);
-      turn = `<span class="turn"><b>${P[w].ini}</b><span>Responde ${P[w].name}<br><small>luego ${P[other(w)].name}, si quiere</small></span></span>`;
+      turn = `<b>Entrevista a ${P[w].name}.</b> Luego, a ${P[o].name}, si quiere.`;
     } else if (d.type === 'guess') {
-      const w = item.who, o = other(item.who);
       text = gender(text, o); sub = gender(sub, o);
-      if (!sub) sub = `${P[w].name} responde como si fuera ${P[o].name}. ¿Acierta?`;
-      turn = `<span class="turn"><b>${P[w].ini}</b><span>Adivina ${P[w].name}<br><small>${P[o].name} confirma</small></span></span>`;
-    } else {
-      turn = `<span class="turn"><b>♥</b>${d.type === 'plan' ? 'Para planear juntos' : 'Los dos'}</span>`;
-    }
+      turn = `<b>Adivina ${P[w].name}</b> lo que diría ${P[o].name}. ${P[o].name} confirma.`;
+    } else { sub = gender(sub, null); turn = d.type === 'plan' ? '<b>Para planear juntos.</b>' : '<b>Los dos.</b>'; }
   }
-  const inList = state.favorites.some(f => f.text === item.card.t);
-  const long = text.length > 105 || (text + sub).length > 230 ? ' long' : '';
-  return `<article class="${cls}" style="--c:${color}" id="card">
-    <div class="c-top">
-      <span class="c-deck">${deckLabel}</span>
-      <button class="c-act ${inList ? 'on' : ''}" id="favBtn" onclick="toggleFav(event)" aria-label="Guardar en nuestra lista">${inList ? '♥' : '♡'}</button>
-      <button class="c-act" onclick="shareCard(event)" aria-label="Compartir">↗</button>
-    </div>
-    <div class="c-body">
-      <p class="c-text${long}">${esc(text)}</p>
-      ${sub ? `<p class="c-sub">${esc(sub)}</p>` : ''}
-    </div>
-    <div class="c-bottom">${turn}<span class="c-count">${count}</span></div>
-    <span class="c-emoji" aria-hidden="true">${emoji}</span>
-    <span class="swipe-tag" id="swipeTag">Siguiente</span>
+  const n = text.length + sub.length * .45, size = n > 125 ? ' long' : n > 72 ? ' medio' : '';
+  const ph = d && photoAt(session.seed + session.pos);
+  return `<article class="${cls}" id="card">
+    <div class="c-top"><span class="c-deck">${label}</span><span class="c-count">${right}</span></div>
+    <p class="c-text${size}">${esc(text)}</p>
+    ${sub ? `<p class="c-sub">${esc(sub)}</p>` : ''}
+    <p class="turn">${turn}</p>
+    ${ph ? `<div class="c-gap"></div><div class="c-photo">${imgHTML(ph, .5)}</div>` : ''}
   </article>`;
 }
 
 function renderCard() {
-  const stack = $('stack');
-  const gc = current.kind === 'card' ? DECK[current.deck].color : current.kind === 'wild' ? '#2A2233' : '#CFC6B8';
-  stack.innerHTML = `<div class="ghost g2" style="--gc:${gc}"></div><div class="ghost" style="--gc:${gc}"></div>` + cardHTML(current);
-  document.querySelector('.play').style.setProperty('--glow', hexA(current.kind === 'card' ? DECK[current.deck].color : '#E8B949', 0.45));
+  $('stack').innerHTML = cardHTML(current);
+  const im = $('card').querySelector('img'); if (im) im.classList.add('ph');
+  fitCard(); placePhotos();
   bindSwipe($('card'));
 }
-
-function hexA(hex, a) {
-  const n = parseInt(hex.slice(1), 16);
-  return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`;
+// Sin sitio para una foto decente, la página se queda solo con el texto
+function fitCard() {
+  const f = $('card') && $('card').querySelector('.c-photo');
+  if (!f) return;
+  f.hidden = false;
+  if (f.clientHeight < 120) f.hidden = true;
 }
 
 function renderControls() {
-  const c = $('controls');
-  const isGuess = current.kind === 'card' && DECK[current.deck].type === 'guess';
-  const last = session.mode === 'velada' && session.pos === session.plan.length - 1;
-  if (isGuess && !current.scored) {
-    c.innerHTML = `<button class="btn-guess ko" onclick="guess(false)">✗ Falla</button>
-      <button class="btn-guess ok" onclick="guess(true)">✓ Acierta</button>
-      <button class="btn-round" onclick="advance()" aria-label="Saltar">→</button>`;
-    $('scoreline').innerHTML = `Marcador · Blanca <b>${state.score.b}</b> — Chris <b>${state.score.c}</b>`;
-  } else {
-    c.innerHTML = `<button class="btn-next" onclick="advance()">${last ? 'Terminar la velada ✦' : 'Siguiente carta →'}</button>`;
-    $('scoreline').innerHTML = isGuess ? `Marcador · Blanca <b>${state.score.b}</b> — Chris <b>${state.score.c}</b>` : '';
-  }
-  $('hint').style.display = session.count > 3 ? 'none' : '';
+  const guessing = current.kind === 'card' && DECK[current.deck].type === 'guess';
+  const velada = session.mode === 'velada';
+  const last = velada && session.pos === session.plan.length - 1;
+  const inList = state.favorites.some(f => f.text === current.card.t);
+  const open = guessing && !current.scored;
+  $('controls').innerHTML = `${open ? `<div class="fila"><button class="btn linea btn-guess ko" onclick="guess(false)">Falla</button><button class="btn btn-guess ok" onclick="guess(true)">Acierta</button></div>` : ''}
+    <button class="sq ${inList ? 'on' : ''}" id="favBtn" onclick="toggleFav(event)" aria-pressed="${inList}" aria-label="Guardar en nuestra lista">${ic('heart')}</button>
+    <button class="btn ${open ? 'linea' : ''} btn-next" onclick="advance()">${last ? 'Ver vuestra portada' : open ? 'Saltar' : velada ? 'Siguiente página' : 'Siguiente carta'}</button>
+    <button class="sq" onclick="shareCard(event)" aria-label="Compartir">${ic('share')}</button>`;
+  $('scoreline').innerHTML = guessing ? `Blanca <b>${state.score.b}</b>, Chris <b>${state.score.c}</b>` : '';
 }
+
 
 let advT;
 function guess(ok) {
   if (!current || current.scored) return;
   current.scored = true;
   const w = current.who;
-  if (ok) { state.score[w]++; toast(`+1 para ${P[w].name} 🎯`); }
+  if (ok) { state.score[w]++; toast(`+1 para ${P[w].name}`); }
   else toast(`¡Uy! ${P[other(w)].name} guarda el secreto`);
   saveState();
   renderControls();
@@ -1698,7 +1485,7 @@ function advance(dir) {
   card.dataset.leaving = '1';
   const d = dir || 1;
   card.style.transition = 'transform .32s ease-in, opacity .32s';
-  card.style.transform = `translateX(${d * 120}%) rotate(${d * 18}deg)`;
+  card.style.transform = `translateX(${d * 120}%) rotate(${d * 4}deg)`;
   card.style.opacity = '0';
   const from = session;
   setTimeout(() => { if (session === from) next(); }, 230);
@@ -1707,7 +1494,6 @@ function advance(dir) {
 /* ================= Swipe ================= */
 function bindSwipe(el) {
   let x0 = 0, y0 = 0, dx = 0, dy = 0, active = false, id = null;
-  const tag = el.querySelector('.swipe-tag');
   el.addEventListener('pointerdown', e => {
     if (e.target.closest('button')) return;
     active = true; id = e.pointerId; x0 = e.clientX; y0 = e.clientY; dx = dy = 0;
@@ -1718,8 +1504,7 @@ function bindSwipe(el) {
     if (!active || e.pointerId !== id) return;
     dx = e.clientX - x0; dy = e.clientY - y0;
     if (Math.abs(dy) > Math.abs(dx) * 1.3 && Math.abs(dx) < 20) return;
-    el.style.transform = `translate(${dx}px, ${dy * 0.15}px) rotate(${dx / 18}deg)`;
-    tag.style.opacity = Math.min(1, Math.abs(dx) / 110);
+    el.style.transform = `translate(${dx}px, ${dy * 0.15}px) rotate(${dx / 60}deg)`;
   });
   const end = e => {
     if (!active) return;
@@ -1727,7 +1512,6 @@ function bindSwipe(el) {
     if (Math.abs(dx) > 100) { advance(dx > 0 ? 1 : -1); return; }
     el.style.transition = 'transform .3s cubic-bezier(.2,1.4,.4,1)';
     el.style.transform = '';
-    tag.style.opacity = 0;
   };
   el.addEventListener('pointerup', end);
   el.addEventListener('pointercancel', end);
@@ -1742,30 +1526,82 @@ document.addEventListener('keydown', e => {
 
 /* ================= Velada: final ================= */
 function endVelada() {
-  const n = session.plan.length;
+  const n = session.plan.length, ph = photoAt(session.seed + n);
   state.veladas = (state.veladas || 0) + 1;
-  state.historial = [...(state.historial || []), { d: todayKey(), n, saved: session.saved, mood: state.mood }].slice(-200);
+  state.historial = [...(state.historial || []), { d: todayKey(), n, saved: session.saved, mood: state.mood, ...(ph ? { ph: ph.id } : {}) }].slice(-200);
   state.velada = null;
-  current = null;
   saveState();
-  $('vsteps').innerHTML = session.plan.map(() => '<i class="done"></i>').join('');
-  $('btnPrev').style.visibility = 'hidden';
-  $('playTitle').innerHTML = 'Velada guiada<small>Completada</small>';
-  $('stack').innerHTML = `<div class="endcard">
-      <div class="big">✦</div>
-      <h3>Velada completada</h3>
-      <p>Gracias por el rato. Las mejores respuestas no se guardan en ninguna app.</p>
-      <div class="stats">
-        <div><b>${n}</b>cartas</div>
-        <div><b>${session.saved}</b>guardadas</div>
-        <div><b>${state.veladas}</b>veladas</div>
-      </div>
-      <button class="b1" onclick="startVelada()">Otra velada</button>
-      <button class="b2" onclick="closePlay()">Volver al inicio</button>
+  closePlay();
+  openCover(state.historial.length - 1, true);
+}
+const MOTTO = { mix: 'Un poco de todo, como vosotros', risa: 'Especial risas, sin censura', hablar: 'Entrevista a dos voces', ternura: 'Número especial de mimos' };
+const issueNo = i => Math.max(i + 1, (state.veladas || 0) - state.historial.length + i + 1);
+const issueDate = h => { const [y, m, d] = String(h.d).split('-').map(Number); return new Date(y, m - 1, d); };
+let coverIdx = -1;
+function coverLines(h) {
+  const d = issueDate(h), yr = d.getFullYear() !== now().getFullYear();
+  return {
+    title: 'Vuestra portada del ' + d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', ...(yr ? { year: 'numeric' } : {}) }),
+    l1: `${plural(+h.n || 0, 'página')}${+h.saved ? (+h.saved === 1 ? ' y una carta guardada' : ` y ${+h.saved} cartas guardadas`) : ' y respuestas solo vuestras'}`,
+    l2: MOTTO[h.mood] || MOTTO.mix
+  };
+}
+function openCover(i, fresh) {
+  const h = state.historial[i]; if (!h) return;
+  coverIdx = i;
+  const p = photoById(h.ph, i), t = coverLines(h), f = $('final');
+  f.innerHTML = `<div class="${coverClass(p)}">${coverHTML(p, fmtDay(issueDate(h)), 'N.º ' + issueNo(i), .5)}</div>
+    <div class="final-in"><h2>${t.title}</h2><p>${t.l1}<br>${t.l2}</p>
+      <div class="controls"><button class="btn claro" onclick="${fresh ? 'closeCover();showView(\'lista\');setListTab(\'covers\')' : 'closeCover()'}">${fresh ? 'Ver la colección' : 'Cerrar'}</button><button class="sq" onclick="shareCover()" aria-label="Compartir la portada">${ic('share')}</button></div>
+      ${fresh ? '<button class="btn-plain" onclick="closeCover();showView(\'home\')">Volver al inicio</button>' : ''}
     </div>`;
-  $('controls').innerHTML = '';
-  $('scoreline').innerHTML = '';
-  $('hint').style.display = 'none';
+  f.classList.add('open'); f.scrollTop = 0; document.body.style.overflow = 'hidden';
+  placePhotos(); setBars(); syncBack();
+}
+function closeCover() {
+  $('final').classList.remove('open'); $('final').innerHTML = ''; document.body.style.overflow = '';
+  setBars(); syncBack();
+}
+async function shareCover() {
+  const h = state.historial[coverIdx], p = photoById(h.ph, coverIdx), t = coverLines(h);
+  const W = 1080, H = 1620, PH = 1130, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  await document.fonts.ready;
+  g.fillStyle = '#0B1020'; g.fillRect(0, 0, W, H);
+  if (p) {
+    const im = new Image(); im.src = p.url; await im.decode();
+    const k = cropOf(p, W, PH, .5);
+    g.save(); g.beginPath(); g.rect(0, 0, W, PH); g.clip(); g.drawImage(im, k.x, k.y, k.w, k.h); g.restore();
+    const col = p.dark ? '11,16,32' : '255,255,255';
+    const a = g.createLinearGradient(0, 0, 0, 480); a.addColorStop(0, `rgba(${col},.8)`); a.addColorStop(1, `rgba(${col},0)`); g.fillStyle = a; g.fillRect(0, 0, W, 480);
+    const b = g.createLinearGradient(0, PH - 300, 0, PH); b.addColorStop(0, 'rgba(11,16,32,0)'); b.addColorStop(1, '#0B1020'); g.fillStyle = b; g.fillRect(0, PH - 300, W, 301);
+  } else { g.fillStyle = '#C4173A'; g.fillRect(0, 0, W, PH); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = `400 760px 'Bodoni Moda'`; g.fillText('&', W / 2, 860); }
+  const light = p && !p.dark;
+  g.textAlign = 'center'; g.fillStyle = light ? '#C4173A' : '#fff'; g.font = `600 164px 'Bodoni Moda'`;
+  if ('letterSpacing' in g) g.letterSpacing = '-7px';
+  g.fillText('Nosotros Dos', W / 2, 190); if ('letterSpacing' in g) g.letterSpacing = '0px';
+  g.font = '600 36px Figtree'; g.fillStyle = light ? '#14233F' : '#fff';
+  g.textAlign = 'left'; g.fillText(fmtDay(issueDate(h)), 60, 262); g.textAlign = 'right'; g.fillText('N.º ' + issueNo(coverIdx), W - 60, 262);
+  g.textAlign = 'left'; g.fillStyle = '#fff'; g.font = `600 98px 'Bodoni Moda'`;
+  let y = PH + 100, line = '';
+  for (const w of t.title.split(' ')) { if (g.measureText(line + w).width > W - 120) { g.fillText(line.trim(), 60, y); y += 104; line = ''; } line += w + ' '; }
+  g.fillText(line.trim(), 60, y);
+  g.font = '400 42px Figtree'; g.fillText(t.l1, 60, y + 88, W - 120); g.fillText(t.l2, 60, y + 148, W - 120);
+  const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .9)), name = `nosotros-dos-portada-${issueNo(coverIdx)}.jpg`;
+  if (native()) {
+    const fs = plugin('Filesystem'), sh = plugin('Share');
+    if (!fs || !sh) return toast('Para compartir portadas hace falta el APK nuevo');
+    try {
+      const data = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.readAsDataURL(blob); });
+      const { uri } = await fs.writeFile({ path: name, data, directory: 'CACHE' });
+      await sh.share({ title: 'Nosotros Dos', files: [uri] });
+    } catch (e) { if (!/cancel/i.test(e && e.message)) toast('No se ha podido compartir'); }
+    return;
+  }
+  const file = new File([blob], name, { type: 'image/jpeg' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(() => {}); return; }
+  const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
 /* ================= Lista ================= */
@@ -1777,7 +1613,7 @@ function toggleFav(e) {
   const btn = $('favBtn');
   if (i >= 0) {
     state.favorites.splice(i, 1);
-    btn.classList.remove('on'); btn.textContent = '♡';
+    btn.classList.remove('on'); btn.setAttribute('aria-pressed', 'false');
     if (session && session.saved) session.saved--;
     toast('Quitada de vuestra lista');
   } else {
@@ -1787,9 +1623,9 @@ function toggleFav(e) {
       deckName: d ? d.name : current.kind === 'wild' ? 'Comodín' : 'Cierre', done: false,
       ...(d && d.type === 'guess' ? { about: other(current.who) } : {})
     });
-    btn.classList.add('on'); btn.textContent = '♥';
+    btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true');
     if (session && session.saved !== undefined) session.saved++;
-    toast('♥ Guardada en vuestra lista');
+    toast('Guardada en vuestra lista');
   }
   if (state.velada && session) state.velada.saved = session.saved;
   saveState();
@@ -1812,19 +1648,26 @@ function favSub(f) {
   return [f.about ? `Habla ${P[f.about].name}: adivina ${P[other(f.about)].name}` : 'Uno pregunta, el otro adivina', gender(f.sub, f.about || null)].filter(Boolean).join('. ');
 }
 function renderList() {
+  if (listTab === 'covers') {
+    const hs = (state.historial || []).map((h, i) => ({ h, i })).reverse();
+    $('favList').innerHTML = hs.length ? `<div class="grid">${hs.map(({ h, i }) => {
+      const p = photoById(h.ph, i), d = issueDate(h);
+      return `<button class="mini" onclick="openCover(${i})"><div class="${coverClass(p)}" aria-hidden="true">${p ? imgHTML(p, .6) + '<div class="veil"></div>' : '<div class="amp">&amp;</div>'}<div class="mast">Nosotros Dos</div></div><b>${d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</b><small>N.º ${issueNo(i)}, ${plural(+h.n || 0, 'página')}</small></button>`;
+    }).join('')}</div>` : '<div class="empty-list"><b>Sin portadas todavía</b>Cada velada terminada deja aquí la suya.</div>';
+    placePhotos();
+    return;
+  }
   const done = listTab === 'done';
   const items = state.favorites.map((f, i) => ({ ...f, i })).filter(f => done === !!f.done);
   if (!items.length) {
     $('favList').innerHTML = done
-      ? `<div class="empty-list"><b>Todavía nada vivido</b>Marcad ✓ las cartas que ya hayáis hecho.</div>`
-      : `<div class="empty-list"><b>Nada pendiente</b>Toca ♡ en cualquier carta para guardarla aquí.</div>`;
+      ? `<div class="empty-list"><b>Todavía nada vivido</b>Marcad las cartas que ya hayáis hecho.</div>`
+      : `<div class="empty-list"><b>Nada pendiente</b>Toca el corazón en cualquier carta para guardarla aquí.</div>`;
     return;
   }
   items.reverse();
   if (done) items.sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0));
   $('favList').innerHTML = items.map(f => {
-    const d = DECK[f.deck];
-    const col = d ? d.color : f.deck === 'wild' ? '#E8B949' : '#888';
     const sub = favSub(f);
     const diary = !f.done ? '' : noteFor === f.i
       ? `<label class="sr" for="noteText">Vuestra nota</label><textarea id="noteText" maxlength="600" placeholder="¿Cómo fue? ¿Qué queréis recordar?">${esc(f.note || '')}</textarea>
@@ -1833,15 +1676,14 @@ function renderList() {
          ${f.note ? `<div class="fav-note">${esc(f.note)}</div>` : ''}
          <button class="fav-link" onclick="editNote(${f.i})">${f.note ? 'Cambiar la nota' : 'Añadir una nota'}</button>`;
     return `<div class="fav ${f.done ? 'done' : ''}">
-      <span class="fav-dot" style="background:${col}"></span>
       <div class="fav-body">
         <div class="fav-deck">${esc(f.deckName || '')}</div>
         <div class="fav-text">${esc(favText(f))}</div>
         ${sub ? `<div class="fav-sub">${esc(sub)}</div>` : ''}
         ${diary}
       </div>
-      <button class="fav-check" onclick="toggleDone(${f.i})" aria-label="${f.done ? 'Marcar como pendiente' : 'Marcar como vivida'}">✓</button>
-      <button class="fav-x" onclick="removeFav(${f.i})" aria-label="Quitar">✕</button>
+      <button class="fav-check" onclick="toggleDone(${f.i})" aria-label="${f.done ? 'Marcar como pendiente' : 'Marcar como vivida'}"><i>${ic('check')}</i></button>
+      <button class="fav-x" onclick="removeFav(${f.i})" aria-label="Quitar">${ic('x')}</button>
     </div>`;
   }).join('');
 }
@@ -1877,6 +1719,7 @@ function showView(v) {
   });
   view = v; noteFor = -1;
   if (v === 'lista') renderList();
+  placePhotos(); setBars();
   window.scrollTo(0, 0);
   syncBack();
 }
@@ -1887,9 +1730,10 @@ let view = 'home';
 const native = () => !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
 const plugin = n => native() && Capacitor.Plugins && Capacitor.Plugins[n];
 let guarded = false;
-const somethingOpen = () => !!session || !!document.querySelector('.sheet.open') || view !== 'home';
+const somethingOpen = () => !!session || $('final').classList.contains('open') || !!document.querySelector('.sheet.open') || view !== 'home';
 function closeTop() {
   if (document.querySelector('.sheet.open')) { closeSheets(); return true; }
+  if ($('final').classList.contains('open')) { closeCover(); return true; }
   if (session) { closePlay(); return true; }
   if (view !== 'home') { showView('home'); return true; }
   return false;
@@ -1911,6 +1755,7 @@ function openSheet(name) {
   if (name === 'settings') renderSettings();
   if (name === 'velada') renderOpts();
   if (name === 'score') renderScore();
+  if (name === 'photos') { photoSel = null; renderPhotos(); }
   $('scrim').classList.add('open');
   $('sheet-' + name).classList.add('open');
   syncBack();
@@ -1931,6 +1776,7 @@ function closeSheets(keep) {
 function renderSettings() {
   document.querySelectorAll('#turnSeg button').forEach(b => b.classList.toggle('on', b.dataset.p === state.turn));
   $('version').textContent = 'Versión ' + VERSION;
+  $('photoCount').textContent = photos.length ? plural(photos.length, 'foto') + ' en la portada' : 'Todavía ninguna';
 }
 function setTurn(p) { state.turn = p; saveState(); renderSettings(); }
 function resetScore() {
@@ -1948,7 +1794,7 @@ function shareCard(e) {
   e.stopPropagation();
   if (!current) return;
   const label = current.kind === 'card' ? DECK[current.deck].name : 'Comodín';
-  const txt = `♥ Nosotros Dos · ${label}\n\n${gender(current.card.t, null)}${current.card.s ? '\n' + gender(current.card.s, null) : ''}`;
+  const txt = `Nosotros Dos · ${label}\n\n${gender(current.card.t, null)}${current.card.s ? '\n' + gender(current.card.s, null) : ''}`;
   if (plugin('Share')) { plugin('Share').share({ text: txt }).catch(() => {}); return; }
   if (navigator.share) navigator.share({ text: txt }).catch(() => {});
   else window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
@@ -1974,7 +1820,7 @@ async function exportState() {
   a.href = url; a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
-  toast('⬇ Copia exportada');
+  toast('Copia exportada');
 }
 function openBackup(mode) {
   const out = mode === 'out';
@@ -2028,7 +1874,7 @@ function importText(txt) {
     if (!s || typeof s !== 'object' || !Array.isArray(s.favorites)) throw 0;
     mergeState(s);
     saveState(); renderHome(); renderSettings(); renderList();
-    toast('⬆ Copia importada y fusionada');
+    toast('Copia importada y fusionada');
     return true;
   } catch (e) { toast('Eso no es una copia de Nosotros Dos'); return false; }
 }
@@ -2041,7 +1887,13 @@ function importState(ev) {
 }
 
 /* ================= Arranque ================= */
+$('btnBack').innerHTML = ic('back'); $('btnPrev').innerHTML = ic('undo');
+$('nav').innerHTML = [['home', 'home', 'Inicio'], ['barajas', 'cards', 'Barajas'], ['lista', 'heart', 'Nuestra lista']].map(([v, i, t]) =>
+  `<button data-view="${v}" onclick="showView('${v}')">${ic(i)}${t}</button>`).join('') + `<button onclick="openSheet('settings')">${ic('gear')}Ajustes</button>`;
+showView('home');
 renderHome();
+loadPhotos().then(() => { if (!session) renderHome(); if (view === 'lista') renderList(); });
+document.fonts.ready.then(() => { if (current) fitCard(); placePhotos(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
