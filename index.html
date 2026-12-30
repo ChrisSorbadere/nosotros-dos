@@ -58,7 +58,7 @@
   .home {
     position: relative; z-index: 1;
     max-width: 560px; margin: 0 auto;
-    padding: calc(18px + var(--safe-t)) 16px calc(40px + var(--safe-b));
+    padding: calc(18px + var(--safe-t)) 16px calc(92px + var(--safe-b));
   }
   .topbar { display: flex; align-items: center; gap: 10px; }
   .mono {
@@ -78,14 +78,14 @@
     font-size: 0.85rem; font-weight: 600; white-space: nowrap;
   }
   .icon-btn {
-    width: 42px; height: 42px; border-radius: 50%;
+    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
     background: var(--surface); border: 1px solid var(--line);
     display: grid; place-items: center; cursor: pointer; font-size: 1.1rem;
     transition: background .2s;
   }
   .icon-btn:hover { background: #30263D; }
 
-  .greet { margin: 26px 0 18px; }
+  .greet { margin: 20px 0 16px; }
   .greet h1 {
     font-family: 'Fraunces', serif; font-weight: 400;
     font-size: clamp(1.9rem, 8vw, 2.5rem); line-height: 1.1;
@@ -96,27 +96,25 @@
   /* Velada hero */
   .hero {
     position: relative; overflow: hidden;
-    width: 100%; text-align: left; cursor: pointer;
-    border-radius: var(--radius); padding: 22px 20px 20px;
+    width: 100%; text-align: left;
+    border-radius: var(--radius); padding: 20px 20px 18px;
     background:
       radial-gradient(400px 200px at 100% 0%, rgba(232,185,73,0.35), transparent 70%),
       linear-gradient(150deg, #3A2A4D, #251D30);
     border: 1px solid rgba(232,185,73,0.45);
     box-shadow: 0 16px 40px rgba(0,0,0,0.35);
-    transition: transform .2s;
   }
-  .hero:active { transform: scale(0.985); }
   .hero-eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--gold2); }
   .hero-title { font-family: 'Fraunces', serif; font-size: 1.7rem; margin: 6px 0 6px; font-weight: 600; }
   .hero-sub { color: var(--muted); font-size: 0.95rem; line-height: 1.45; max-width: calc(100% - 96px); }
   .hero-title { max-width: calc(100% - 80px); }
-  .hero-steps { display: flex; gap: 5px; margin: 16px 0 16px; }
+  .hero-steps { display: flex; gap: 5px; margin: 6px 0 16px; }
   .hero-steps span { flex: 1; height: 6px; border-radius: 4px; }
   .hero-cta {
     display: inline-flex; align-items: center; gap: 8px;
     background: linear-gradient(135deg, var(--gold2), var(--gold));
     color: #2A2032; font-weight: 700; font-size: 1rem;
-    padding: 12px 22px; border-radius: 100px;
+    padding: 0 22px; min-height: 48px; border: 0; cursor: pointer; border-radius: 100px;
   }
   .hero-fan {
     position: absolute; right: -8px; top: 18px; width: 110px; height: 120px; pointer-events: none;
@@ -197,7 +195,7 @@
   .row-link .rt small { color: var(--muted); font-size: 0.85rem; }
   .row-link .ra { color: var(--muted); font-size: 1.2rem; }
 
-  .foot { text-align: center; margin-top: 36px; font-family: 'Fraunces', serif; font-style: italic; color: var(--gold2); opacity: .55; }
+  .foot { text-align: center; margin-top: 18px; font-family: 'Fraunces', serif; font-style: italic; color: var(--gold2); opacity: .55; }
 
   /* ============ PLAY ============ */
   .play {
@@ -223,7 +221,7 @@
   .levels { display: flex; gap: 6px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
   .level {
     border: 1px solid var(--line); background: var(--surface); cursor: pointer;
-    padding: 7px 13px; border-radius: 100px; font-size: 0.85rem; font-weight: 600; color: var(--muted);
+    padding: 0 14px; min-height: 44px; border-radius: 100px; font-size: 0.85rem; font-weight: 600; color: var(--muted);
   }
   .level.on { background: var(--text); color: var(--bg); border-color: var(--text); }
 
@@ -273,7 +271,7 @@
   .c-top { display: flex; align-items: center; gap: 10px; }
   .c-deck { flex: 1; font-size: 0.8rem; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; opacity: .9; }
   .c-act {
-    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
     border: 1.5px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.12);
     display: grid; place-items: center; cursor: pointer; font-size: 1.05rem;
     transition: transform .15s, background .2s;
@@ -396,11 +394,11 @@
   }
   .sheet.open { transform: none; visibility: visible; transition: transform .32s cubic-bezier(.2,.9,.3,1); }
   .grabber { width: 42px; height: 5px; border-radius: 4px; background: rgba(255,255,255,0.2); margin: 0 auto 14px; }
-  .sheet h3 { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 600; }
+  .sheet h2 { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 600; }
   .sheet .lead { color: var(--muted); font-size: 0.92rem; margin: 4px 0 14px; }
 
   .tabs { display: flex; gap: 6px; background: var(--surface); padding: 4px; border-radius: 100px; margin-bottom: 14px; }
-  .tab { flex: 1; border: none; background: none; padding: 9px; border-radius: 100px; font-weight: 600; font-size: 0.92rem; color: var(--muted); cursor: pointer; }
+  .tab { flex: 1; border: none; background: none; min-height: 44px; border-radius: 100px; font-weight: 600; font-size: 0.92rem; color: var(--muted); cursor: pointer; }
   .tab.on { background: var(--text); color: var(--bg); }
 
   .fav {
@@ -414,13 +412,13 @@
   .fav-text { font-size: 1rem; line-height: 1.4; margin-top: 2px; }
   .fav-sub { font-size: 0.85rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
   .fav-check {
-    width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
     border: 1.5px solid rgba(255,255,255,0.3); background: none; cursor: pointer;
-    color: rgba(255,255,255,0.22); font-weight: 700;
+    color: rgba(255,255,255,0.45); font-weight: 700;
   }
   .fav.done .fav-check { background: var(--gold); border-color: var(--gold); color: var(--ink); }
   .fav.done .fav-text { opacity: .6; }
-  .fav-x { border: none; background: none; color: var(--muted); cursor: pointer; font-size: 1rem; padding: 4px 6px; opacity: .6; }
+  .fav-x { border: none; background: none; color: var(--muted); cursor: pointer; font-size: 1rem; width: 44px; height: 44px; margin-left: -8px; }
   .empty-list { text-align: center; color: var(--muted); padding: 30px 10px; line-height: 1.5; }
   .empty-list b { display: block; font-family: 'Fraunces', serif; font-size: 1.2rem; color: var(--text); font-weight: 400; margin-bottom: 4px; }
 
@@ -431,12 +429,42 @@
   .setting .st small { color: var(--muted); font-size: 0.85rem; }
   .pill-btn {
     border: 1px solid var(--line); background: var(--surface); border-radius: 100px;
-    padding: 9px 15px; font-weight: 600; font-size: 0.9rem; cursor: pointer; white-space: nowrap;
+    padding: 0 15px; min-height: 44px; font-weight: 600; font-size: 0.9rem; cursor: pointer; white-space: nowrap;
   }
   .pill-btn.danger { color: #FF9AA8; }
   .seg { display: flex; background: var(--surface); border-radius: 100px; padding: 3px; }
-  .seg button { border: none; background: none; padding: 8px 12px; border-radius: 100px; font-weight: 600; font-size: 0.85rem; color: var(--muted); cursor: pointer; }
+  .seg button { border: none; background: none; padding: 0 12px; min-height: 44px; border-radius: 100px; font-weight: 600; font-size: 0.85rem; color: var(--muted); cursor: pointer; }
   .seg button.on { background: var(--text); color: var(--bg); }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; justify-content: center;
+    padding: 6px 12px calc(8px + var(--safe-b)); background: var(--bg2); border-top: 1px solid var(--line);
+  }
+  .nav button { flex: 1; max-width: 170px; min-height: 52px; border: 0; background: none; color: var(--muted); font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+  .nav button span { display: block; font-size: 1.3rem; line-height: 1.25; }
+  .nav button.on { color: var(--gold2); }
+  .view-head { margin: 14px 2px 18px; }
+  .view-head h1 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 2.2rem; }
+  .view-head p { color: var(--muted); margin-top: 4px; }
+  .hero-opts { display: block; background: none; border: 0; padding: 12px 0; min-height: 44px; text-align: left; font-size: 0.95rem; color: var(--text); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; max-width: calc(100% - 96px); }
+  .hero-alt { background: none; border: 0; min-height: 46px; padding: 0 14px; font-weight: 600; cursor: pointer; }
+  .opt-label { font-weight: 600; margin: 12px 0 8px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opts button { min-height: 46px; padding: 0 16px; border-radius: 100px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+  .opts button.on { background: var(--text); color: var(--bg); }
+  .btn-next.wide { display: block; width: 100%; max-width: none; margin-top: 22px; }
+  .btn-plain { display: block; margin: 8px auto 0; min-height: 46px; padding: 0 20px; border: 0; background: none; color: var(--muted); font-weight: 600; cursor: pointer; }
+  .score-big { display: flex; justify-content: center; gap: 40px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .score-big b { display: block; font-family: 'Fraunces', serif; font-size: 3.4rem; line-height: 1.1; font-weight: 400; }
+  .pair { display: flex; gap: 6px; }
+  .version { color: var(--muted); font-size: 0.8rem; text-align: center; padding-top: 14px; }
+  textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 1rem; resize: vertical; }
+  #backupText { font-size: 0.8rem; min-height: 150px; }
+  .fav-note { margin-top: 8px; font-family: 'Fraunces', serif; font-style: italic; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .fav-when { font-size: 0.85rem; color: var(--gold2); margin-top: 6px; }
+  .fav-link { border: 0; background: none; color: var(--muted); min-height: 44px; padding: 0; font-weight: 600; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .toast button { border: 0; background: none; color: #8A2A44; font-weight: 700; font-size: 0.95rem; min-height: 44px; margin: -12px -8px -12px 8px; padding: 0 10px; cursor: pointer; }
 
   /* Toast */
   .toast {
@@ -448,6 +476,8 @@
     transition: transform .3s, opacity .3s; pointer-events: none;
   }
   .toast.show { transform: translate(-50%, 0); opacity: 1; }
+  .toast.act { pointer-events: auto; white-space: nowrap; }
+  .toast:not(.show) { visibility: hidden; }
 
   @media (min-width: 700px) {
     .decks { grid-template-columns: 1fr 1fr 1fr; }
@@ -478,14 +508,15 @@
     <p id="greetSub">¿Qué os apetece hoy?</p>
   </div>
 
-  <button class="hero" onclick="startVelada()">
+  <div class="hero">
     <div class="hero-fan" aria-hidden="true" id="heroFan"></div>
     <div class="hero-eyebrow">✦ Velada guiada</div>
-    <div class="hero-title">Una noche para dos</div>
-    <div class="hero-sub">8 cartas, de lo ligero a lo profundo, con un comodín por el camino. Unos 30 minutos.</div>
+    <h2 class="hero-title" id="heroTitle">Una noche para dos</h2>
+    <button class="hero-opts" id="heroOpts" onclick="openSheet('velada')"></button>
     <div class="hero-steps" id="heroSteps"></div>
-    <span class="hero-cta">Empezar la velada →</span>
-  </button>
+    <button class="hero-cta" id="heroCta" onclick="heroGo()">Empezar la velada →</button>
+    <button class="hero-alt" id="heroAlt" onclick="startVelada()" hidden>Empezar otra</button>
+  </div>
 
   <button class="daily" id="dailyBtn" onclick="showDaily()">
     <div class="daily-badge" id="dailyBadge"></div>
@@ -495,29 +526,40 @@
       <div class="daily-hint" id="dailyHint">Toca para revelarla</div>
     </div>
   </button>
-
-  <div class="section-title"><h2>Barajas</h2><span id="totalCount"></span></div>
-  <div class="decks" id="decks"></div>
-
-  <button class="row-link" onclick="openSheet('list')">
-    <span class="ri">♥</span>
-    <span class="rt"><b>Nuestra lista</b><small id="listSummary">Guarda cartas para vivirlas más tarde</small></span>
-    <span class="ra">›</span>
+  <button class="row-link" onclick="openSheet('score')">
+    <span class="ri" aria-hidden="true">🏆</span>
+    <span class="rt"><b>Marcador</b><small id="scoreSummary"></small></span>
+    <span class="ra" aria-hidden="true">›</span>
   </button>
-  <button class="row-link" onclick="openDeck('conoces')">
-    <span class="ri">🏆</span>
-    <span class="rt"><b>Marcador</b><small id="scoreSummary">Blanca 0 · Chris 0</small></span>
-    <span class="ra">›</span>
-  </button>
-
   <p class="foot">Blanca &amp; Chris — desde 2015</p>
 </main>
 
-<section class="play" id="play" aria-hidden="true">
+<main class="home" id="view-barajas" hidden>
+  <div class="view-head"><h1>Barajas</h1><p id="totalCount"></p></div>
+  <div class="decks" id="decks"></div>
+</main>
+
+<main class="home" id="view-lista" hidden>
+  <div class="view-head"><h1>Nuestra lista</h1><p id="listSummary"></p></div>
+  <div class="tabs">
+    <button class="tab on" data-tab="todo" onclick="setListTab('todo')">Pendientes</button>
+    <button class="tab" data-tab="done" onclick="setListTab('done')">Vividas</button>
+  </div>
+  <div id="favList"></div>
+</main>
+
+<nav class="nav" id="nav" aria-label="Secciones">
+  <button data-view="home" class="on" aria-current="page" onclick="showView('home')"><span aria-hidden="true">⌂</span>Inicio</button>
+  <button data-view="barajas" onclick="showView('barajas')"><span aria-hidden="true">❐</span>Barajas</button>
+  <button data-view="lista" onclick="showView('lista')"><span aria-hidden="true">♡</span>Nuestra lista</button>
+</nav>
+
+
+<section class="play" id="play" role="dialog" aria-label="Carta en juego" aria-hidden="true">
   <div class="play-top">
     <button class="icon-btn" onclick="closePlay()" aria-label="Volver">←</button>
     <div class="play-title" id="playTitle"></div>
-    <button class="icon-btn" id="btnReshuffle" onclick="reshuffle()" aria-label="Barajar de nuevo" title="Barajar de nuevo">↺</button>
+    <button class="icon-btn" id="btnPrev" onclick="prev()" aria-label="Carta anterior" title="Carta anterior">↶</button>
   </div>
   <div class="levels" id="levels" hidden></div>
   <div class="vsteps" id="vsteps" hidden></div>
@@ -529,20 +571,38 @@
 
 <div class="scrim" id="scrim" onclick="closeSheets()"></div>
 
-<section class="sheet" id="sheet-list" role="dialog" aria-label="Nuestra lista">
+<section class="sheet" id="sheet-velada" role="dialog" aria-label="Vuestra velada">
   <div class="grabber"></div>
-  <h3>Nuestra lista</h3>
-  <p class="lead">Lo que habéis guardado. Marcad lo que ya habéis vivido.</p>
-  <div class="tabs">
-    <button class="tab on" data-tab="todo" onclick="setListTab('todo')">Pendientes</button>
-    <button class="tab" data-tab="done" onclick="setListTab('done')">Vividas</button>
-  </div>
-  <div id="favList"></div>
+  <h2>Vuestra velada</h2>
+  <p class="lead">¿Cuánto tiempo tenéis y de qué tenéis ganas?</p>
+  <div class="opt-label" id="lblDur">Duración</div>
+  <div class="opts" id="optDur" role="group" aria-labelledby="lblDur"></div>
+  <div class="opt-label" id="lblMood">Humor</div>
+  <div class="opts" id="optMood" role="group" aria-labelledby="lblMood"></div>
+  <button class="btn-next wide" onclick="startVelada()">Empezar la velada →</button>
+</section>
+
+<section class="sheet" id="sheet-score" role="dialog" aria-label="Marcador">
+  <div class="grabber"></div>
+  <h2>Marcador</h2>
+  <p class="lead">Un punto por cada respuesta acertada en ¿Me conoces?</p>
+  <div class="score-big" id="scoreBig"></div>
+  <button class="btn-next wide" onclick="openDeck('conoces')">Jugar a ¿Me conoces? →</button>
+  <button class="btn-plain" onclick="resetScore()">Poner a cero</button>
+</section>
+
+<section class="sheet" id="sheet-backup" role="dialog" aria-label="Copia en texto">
+  <div class="grabber"></div>
+  <h2 id="backupTitle"></h2>
+  <p class="lead" id="backupLead"></p>
+  <label class="sr" for="backupText">Texto de la copia</label>
+  <textarea id="backupText" spellcheck="false" autocomplete="off"></textarea>
+  <button class="btn-next wide" id="backupGo"></button>
 </section>
 
 <section class="sheet" id="sheet-settings" role="dialog" aria-label="Ajustes">
   <div class="grabber"></div>
-  <h3>Ajustes</h3>
+  <h2>Ajustes</h2>
   <p class="lead">Vuestros datos se guardan solo en este móvil.</p>
   <div class="setting">
     <div class="st"><b>Siguiente turno</b><small>Quién responde la próxima pregunta</small></div>
@@ -556,21 +616,22 @@
     <button class="pill-btn" onclick="exportState()">⬇ Exportar</button>
   </div>
   <div class="setting">
+    <div class="st"><b>Copia en texto</b><small>Para guardarla en un mensaje o una nota</small></div>
+    <div class="pair"><button class="pill-btn" onclick="openBackup('out')">Copiar</button><button class="pill-btn" onclick="openBackup('in')">Pegar</button></div>
+  </div>
+  <div class="setting">
     <div class="st"><b>Importar</b><small>Se fusiona con lo que ya hay</small></div>
     <button class="pill-btn" onclick="document.getElementById('importFile').click()">⬆ Importar</button>
     <input type="file" id="importFile" accept=".json,application/json" hidden onchange="importState(event)">
   </div>
   <div class="setting">
-    <div class="st"><b>Marcador</b><small id="setScore"></small></div>
-    <button class="pill-btn" onclick="resetScore()">Poner a cero</button>
-  </div>
-  <div class="setting">
     <div class="st"><b>Cartas vistas</b><small>Volver a barajar todas las barajas</small></div>
     <button class="pill-btn danger" onclick="resetProgress()">Reiniciar</button>
   </div>
+  <p class="version" id="version"></p>
 </section>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastBtn" hidden></button></div>
 
 <script>
 const DECKS = [];
@@ -643,7 +704,31 @@ DECKS.push({
     { l: 3, t: '¿Qué harías con tu vida si supieras que no puedes fracasar?' },
     { l: 3, t: '¿Qué tema evitamos y merecería una conversación tranquila?', s: 'Solo nombrarlo. Hablarlo puede ser otro día.' },
     { l: 3, t: '¿Qué logro de tu vida te enorgullece de verdad, sin falsa modestia?' },
-    { l: 3, t: '¿Qué parte de nuestra historia no quieres que olvidemos nunca?' }
+    { l: 3, t: '¿Qué parte de nuestra historia no quieres que olvidemos nunca?' },
+    { l: 1, t: '¿Qué olor de nuestra casa reconocerías con los ojos cerrados?' },
+    { l: 1, t: '¿Qué objeto de casa tirarías mañana si yo no dijera nada?', s: 'El otro puede defenderlo durante treinta segundos.' },
+    { l: 1, t: '¿Con qué compañer{o|a} de clase de tu infancia te tomarías hoy una caña?' },
+    { l: 1, t: '¿Qué has visto esta semana que te habría gustado enseñarme?' },
+    { l: 1, t: '¿Qué comida francesa y qué comida española no podrían faltar en tu nevera ideal?' },
+    { l: 1, t: '¿Qué te apetece hacer este mes que no cueste nada?' },
+    { l: 1, t: '¿Qué ropa mía te gusta más vérmela puesta?', s: '¿Y cuál esconderías?' },
+    { l: 1, t: '¿Qué pequeña victoria de esta semana se merece un brindis?' },
+    { l: 2, t: '¿Qué hago yo, después de una discusión, que te ayuda a volver?', s: '¿Y qué te lo pone más difícil?' },
+    { l: 2, t: '¿Qué te pesa ahora mismo que podríamos repartir mejor?', s: 'Una sola cosa, y una idea para esta semana.' },
+    { l: 2, t: '¿En qué momento de esta semana te has sentido desead{o|a}?', s: 'Si no lo recuerdas, ¿qué te habría gustado?' },
+    { l: 2, t: '¿Qué parte de ti solo sale en tu idioma?' },
+    { l: 2, t: '¿En qué hemos cambiado los dos desde 2015, para mejor?' },
+    { l: 2, t: '¿Qué decisión tomamos bien aunque entonces nos diera miedo?' },
+    { l: 2, t: '¿Cuándo necesitas estar sol{o|a}, y cómo puedo darme cuenta?' },
+    { l: 2, t: '¿Qué gesto de cariño echas en falta cuando vamos con prisas?' },
+    { l: 3, t: '¿Qué te gustaría que dejáramos de aplazar?', s: 'Ponedle un primer paso antes de pasar de carta.' },
+    { l: 3, t: 'El día que dejemos de trabajar, ¿qué te dará miedo y qué te dará alas?' },
+    { l: 3, t: '¿Qué te cuesta decirme cuando estás dolid{o|a}?', s: 'El otro escucha hasta el final antes de contestar.' },
+    { l: 3, t: '¿De qué forma te gustaría que te cuidara si un día estás enferm{o|a}?' },
+    { l: 3, t: '¿Qué disculpa tuya o mía llegó tarde, y qué falta por decir?', s: 'Con calma. También vale dejarlo para otro día.' },
+    { l: 3, t: '¿Qué te hace sentir atractiv{o|a} a la edad que tienes ahora?' },
+    { l: 3, t: '¿Qué has dejado por mí, y cómo lo llevas hoy?' },
+    { l: 3, t: '¿Qué te gustaría que siguiera igual entre nosotros dentro de veinte años?' }
   ]
 });
 
@@ -695,7 +780,17 @@ DECKS.push({
     { t: '¿Qué hacías antes de conocernos y dejaste sin darte cuenta?', s: '¿Te gustaría recuperarlo?' },
     { t: 'Si pudieras guardar un solo recuerdo nuestro en una caja para siempre, ¿cuál sería?' },
     { t: '¿Qué lugar del mundo asocias solo a nosotros?' },
-    { t: '¿Qué momento nuestro sin importancia recuerdas con un cariño enorme?', s: 'Un martes cualquiera también cuenta.' }
+    { t: '¿Qué momento nuestro sin importancia recuerdas con un cariño enorme?', s: 'Un martes cualquiera también cuenta.' },
+    { t: '¿Qué recuerdas del día de nuestra boda que casi nadie más vio?', s: 'Un detalle, una cara, una frase.' },
+    { t: '¿Qué estabas haciendo una hora antes de conocerme?' },
+    { t: '¿Cuál fue la primera costumbre que inventamos sin darnos cuenta?' },
+    { t: '¿Qué viaje empezó mal y acabó siendo de los buenos?' },
+    { t: '¿Qué playa, río o piscina asocias con nosotros?' },
+    { t: '¿Quién de tu entorno te dijo que yo merecía la pena?', s: '¿Y quién dudaba?' },
+    { t: 'Cuéntame una noche en la que no queríamos irnos a dormir.' },
+    { t: '¿Qué foto nuestra pondrías en la portada de un libro?', s: 'Buscadla y pensad el título.' },
+    { t: '¿Qué me viste hacer una vez que te hizo quererme más?' },
+    { t: '¿Qué momento de este último año merece entrar en nuestra historia?' }
   ]
 });
 
@@ -709,7 +804,7 @@ DECKS.push({
     { t: '¿Qué haría con 1.000 € inesperados?' },
     { t: '¿Qué superpoder elegiría?' },
     { t: '¿Cuál es mi peor manía al volante?' },
-    { t: '¿Qué plato mío crees que yo considero mi obra maestra?' },
+    { t: 'De todo lo que cocino, ¿qué plato considero mi obra maestra?' },
     { t: 'Si mañana nos fuéramos de viaje, ¿qué destino elegiría?' },
     { t: '¿Qué me da más miedo: las alturas, las arañas, hablar en público o el dentista?' },
     { t: '¿Cuál es mi momento favorito del día?' },
@@ -747,7 +842,19 @@ DECKS.push({
     { t: '¿Qué es lo que más valoro en una amistad?' },
     { t: 'Si fuera invisible durante un día, ¿qué haría?' },
     { t: '¿Cómo es mi desayuno ideal?' },
-    { t: '¿Qué tres cosas me llevaría a una isla desierta?', s: 'Punto por cada una que aciertes.' }
+    { t: '¿Qué tres cosas me llevaría a una isla desierta?', s: 'Punto por cada una que aciertes.' },
+    { t: '¿Qué pequeño gesto tuyo me alegra el día sin que te lo diga?', s: 'Punto si el otro lo confirma sin dudar.' },
+    { t: '¿Qué me preocupa más esta semana?' },
+    { t: '¿Qué sonido me irrita más?' },
+    { t: '¿Qué pediría en una heladería sin mirar la carta?' },
+    { t: '¿A quién llamaría primero si tuviera una gran noticia, aparte de ti?' },
+    { t: '¿Qué objeto no prestaría nunca?' },
+    { t: 'Con una tarde libre de repente, ¿sofá, paseo, cine o siesta?' },
+    { t: '¿Qué parte de un viaje me gusta más: prepararlo, vivirlo o contarlo?' },
+    { t: '¿Qué cumplido me creo menos cuando me lo hacen?' },
+    { t: '¿Qué hago cuando estoy nervios{o|a} y creo que nadie lo nota?' },
+    { t: '¿De qué compra reciente estoy más content{o|a}?' },
+    { t: '¿Qué me gustaría que hiciéramos el próximo fin de semana?', s: 'Si acierta, hacedlo.' }
   ]
 });
 
@@ -794,7 +901,21 @@ DECKS.push({
     { t: 'Para mí, el gesto de ternura perfecto es…' },
     { t: 'Cuando estoy triste, lo que más me ayuda es…' },
     { t: 'Si pudiera regalarte algo que no se compra, sería…' },
-    { t: 'Esta noche me apetece…', s: 'Y a ver qué opina el otro.' }
+    { t: 'Esta noche me apetece…', s: 'Y a ver qué opina el otro.' },
+    { t: 'Cuando te oigo llegar a casa, lo primero que siento es…' },
+    { t: 'Después de una discusión, me ayudaría que…' },
+    { t: 'Lo que ya no me importa tanto como hace diez años es…' },
+    { t: 'Me siento guap{o|a} cuando…' },
+    { t: 'Una parte de tu familia que he hecho mía es…' },
+    { t: 'En tu idioma me cuesta decir…', s: 'Y ahora, inténtalo.' },
+    { t: 'Si mañana nos jubiláramos, el lunes yo…' },
+    { t: 'Un sitio al que me gustaría volver contigo es…' },
+    { t: 'Lo que nadie sabe de nosotros dos es…' },
+    { t: 'El silencio contigo me gusta cuando…' },
+    { t: 'Te pediría perdón por…', s: 'El otro solo contesta «gracias».' },
+    { t: 'Me encanta que me toques cuando…' },
+    { t: 'Este mes me gustaría que nos regaláramos…' },
+    { t: 'Si hoy escribiera una frase para nosotros en la pared, pondría…' }
   ]
 });
 
@@ -902,8 +1023,7 @@ DECKS.push({
     { t: 'Concurso de chistes malos', s: 'Cinco chistes cada uno. Se puntúa lo malos que son. Gemidos del público incluidos.' },
     { t: 'Inventad un juego de mesa', s: 'Veinte minutos para crear las reglas con lo que haya a mano. Jugadlo. Casi nunca funciona: esa es la gracia.' },
     { t: 'El idioma secreto', s: 'Diez palabras que solo vosotros entendéis. Usadlas toda la semana, sobre todo delante de amigos.' },
-    { t: 'La entrevista del «Hola»', s: 'Os entrevista una revista del corazón: «¿Cómo es un domingo en vuestra casa?». Responded a dúo.' },
-    { t: 'Retrato en 60 segundos', s: 'Cronómetro en marcha, retrato del otro. Exposición inmediata en la nevera.' }
+    { t: 'La entrevista del «Hola»', s: 'Os entrevista una revista del corazón: «¿Cómo es un domingo en vuestra casa?». Responded a dúo.' }
   ]
 });
 
@@ -986,14 +1106,11 @@ DECKS.push({
     { t: 'La foto del cielo', s: 'Cuando uno vea un cielo bonito, foto y envío inmediato al otro. Sin texto.' },
     { t: 'Algo nuevo cada mes', s: 'Una vez al mes, probad juntos algo que nunca hayáis hecho. Apuntadlo en una lista que irá creciendo.' },
     { t: 'La frase del libro', s: 'Cuando leas algo que te guste de verdad, léeselo al otro en voz alta en ese momento.' },
-    { t: 'El café de los domingos por la tarde', s: 'Esa hora gris antes del lunes: un café o un té juntos, sentados, sin pantallas.' },
     { t: 'El intercambio de idiomas', s: 'Cada semana, una expresión francesa y otra bien maña. Hay que usarlas los dos antes del domingo.' },
     { t: 'Las elecciones del viernes', s: 'Cada uno defiende su cena del viernes con un discurso de campaña de 30 segundos. Se vota. Se admiten coaliciones.' },
-    { t: 'El podio del mes', s: 'El último día del mes, cada uno anuncia sus tres mejores momentos. Con medallas imaginarias.' },
     { t: 'El desayuno del sábado', s: 'Una canción elegida para los desayunos de sábado. Se cambia cada mes.' },
     { t: 'El libro del trimestre', s: 'Cada uno recomienda un libro al otro cada tres meses. Se comenta al acabarlo.' },
     { t: 'La misma foto cada año', s: 'En cada aniversario, la misma foto en el mismo lugar y con la misma pose. Dentro de veinte años será un tesoro.' },
-    { t: 'La luna llena', s: 'Una vez al mes, salid a verla aunque sea diez minutos. Con copa o sin ella.' },
     { t: 'El viernes sagrado', s: 'El viernes por la noche no se habla de trabajo ni de pendientes. Una botella abierta y vosotros.' },
     { t: 'El álbum del año', s: 'En diciembre, imprimid las mejores fotos del año y guardadlas en un álbum de papel.' },
     { t: 'La cita en casa', s: 'Una vez al mes, cita en casa como si fuera la primera: ropa arreglada, velas y menú pensado.' },
@@ -1001,7 +1118,6 @@ DECKS.push({
     { t: 'El cumpleaños sin decisiones', s: 'El día de su cumpleaños, el homenajeado no decide nada. El otro organiza el día entero.' },
     { t: 'El plan secreto trimestral', s: 'Cada tres meses, uno prepara una sorpresa. El otro solo conoce la fecha y el código de vestimenta.' },
     { t: 'El cuaderno de nosotros', s: 'Un cuaderno de papel para apuntar frases, planes, entradas y tonterías. Sin reglas.' },
-    { t: 'El minuto de gratitud', s: 'Cada sábado por la mañana, un minuto cada uno para decir qué agradece de la semana. Sin interrumpir.' },
     { t: 'El mapa de los sueños', s: 'Un mapa del mundo en la pared. Una chincheta por cada lugar que queréis conocer juntos.' },
     { t: 'La pregunta del desayuno', s: 'Cada mañana, uno hace al otro una pregunta inesperada. Puede ser absurda.' },
     { t: 'El café servido', s: 'Quien se levante primero prepara el café del otro y lo deja listo. Pequeño gesto, gran efecto.' },
@@ -1086,7 +1202,7 @@ DECKS.push({
     { t: 'El negocio imposible', s: 'Diseñad la empresa más absurda y maravillosa: croquetas franco-aragonesas sobre ruedas, agencia de siestas…' },
     { t: 'El huerto de balcón', s: 'Tomates, albahaca, fresas. Algo que cuidéis juntos y que crezca con vosotros.' },
     { t: 'Una semana sin redes', s: 'Siete días sin redes sociales ni series. ¿Qué haréis con todo ese tiempo?' },
-    { t: 'Carta a la pareja de 2035', s: 'Escribid juntos qué os deseáis para dentro de diez años. Cerrada hasta entonces.' },
+    { t: 'Carta a los dos del futuro', s: 'Escribid juntos qué os deseáis para dentro de diez años. Ponedle fecha y no la abráis antes.' },
     { t: 'El Camino de Santiago', s: 'Aunque sean cinco días: elegid tramo, estación y ritmo. Un proyecto que transforma.' },
     { t: 'El árbol de las dos familias', s: 'Un árbol genealógico franco-español. Buscad las historias detrás de los nombres.' },
     { t: 'Lo que hemos aprendido', s: 'Un documento con las lecciones de vida que solo habéis aprendido juntos. Actualizadlo cada aniversario.' },
@@ -1149,11 +1265,13 @@ const LEVELS = { 1: 'Ligera', 2: 'Conectar', 3: 'A fondo' };
 const DECK = Object.fromEntries(DECKS.map(d => [d.id, d]));
 const WILD_RATE = 0.12;
 const STORE = 'nd_state_v2';
+const VERSION = '2.0.0';
 
 /* ================= Estado ================= */
 let state = {
   used: {}, favorites: [], score: { b: 0, c: 0 }, turn: 'b',
-  days: [], veladas: 0, dailySeen: '', level: 0
+  days: [], veladas: 0, dailySeen: '', level: 0,
+  dur: 8, mood: 'mix', velada: null, historial: []
 };
 
 function hash(s) {
@@ -1180,7 +1298,9 @@ function saveState() { try { localStorage.setItem(STORE, JSON.stringify(state));
 
 /* ================= Utilidades ================= */
 const $ = id => document.getElementById(id);
-const todayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+// El día «cambia» a las 5 de la mañana: una velada que pasa de medianoche sigue siendo la misma noche
+const now = () => new Date(Date.now() - 5 * 3600e3);
+const todayKey = (d = now()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function gender(s, who) {
   return String(s || '').replace(/\{(\w*)\|(\w*)\}/g, (m, a, b) => who === 'c' ? a : who === 'b' ? b : a + '/' + b);
@@ -1188,9 +1308,13 @@ function gender(s, who) {
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
 let toastT;
-function toast(msg) {
-  const t = $('toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200);
+function toast(msg, action, fn) {
+  const t = $('toast'), b = $('toastBtn');
+  $('toastMsg').textContent = msg;
+  b.hidden = !action; b.textContent = action || '';
+  b.onclick = () => { t.classList.remove('show', 'act'); fn(); };
+  t.classList.toggle('act', !!action); t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show', 'act'), action ? 5000 : 2200);
 }
 
 function markDay() {
@@ -1199,7 +1323,7 @@ function markDay() {
 }
 function streak() {
   const set = new Set(state.days);
-  const d = new Date();
+  const d = now();
   if (!set.has(todayKey(d))) d.setDate(d.getDate() - 1);
   let n = 0;
   while (set.has(todayKey(d))) { n++; d.setDate(d.getDate() - 1); }
@@ -1209,9 +1333,10 @@ function streak() {
 /* ================= Home ================= */
 function renderHome() {
   const h = new Date().getHours();
-  const hello = h < 13 ? 'Buenos días' : h < 20 ? 'Buenas tardes' : 'Buenas noches';
+  const night = h < 6 || h >= 20;
+  const hello = night ? 'Buenas noches' : h < 13 ? 'Buenos días' : 'Buenas tardes';
   $('greetTitle').innerHTML = `${hello},<br><em>Blanca y Chris</em>`;
-  const sub = h < 13 ? 'Una pregunta con el café, ¿o planeáis algo?' : h < 20 ? '¿Qué os apetece hoy?' : '¿Una velada, un juego o una pregunta antes de dormir?';
+  const sub = night ? '¿Una velada, un juego o una pregunta antes de dormir?' : h < 13 ? 'Una pregunta con el café, ¿o planeáis algo?' : '¿Qué os apetece hoy?';
   $('greetSub').textContent = sub;
 
   const s = streak();
@@ -1222,13 +1347,20 @@ function renderHome() {
   // Abanico y pasos de la velada
   $('heroFan').innerHTML = ['conversacion', 'conoces', 'juegos'].map((id, i) =>
     `<i style="background:${DECK[id].color};transform:rotate(${(i - 1) * 12}deg) translateX(${(i - 1) * 14}px)"></i>`).join('');
-  $('heroSteps').innerHTML = VELADA_PLAN.map(st => `<span style="background:${stepColor(st)}"></span>`).join('');
+  const v = savedVelada();
+  const plan = v ? v.plan : veladaPlan(state.dur, state.mood);
+  $('heroSteps').innerHTML = plan.map((st, i) => `<span style="background:${stepColor(st)};opacity:${v && i > v.step ? .3 : 1}"></span>`).join('');
+  $('heroTitle').textContent = v ? 'Tenéis una velada a medias' : 'Una noche para dos';
+  $('heroOpts').hidden = !!v;
+  $('heroOpts').textContent = `${plan.length} cartas, unos ${DUR[state.dur]} min · ${MOODS[state.mood].name}`;
+  $('heroCta').textContent = v ? `Seguir en la carta ${v.step + 1} de ${plan.length} →` : 'Empezar la velada →';
+  $('heroAlt').hidden = !v;
 
   // Barajas
   let total = 0;
   $('decks').innerHTML = DECKS.map(d => {
     const n = d.cards.length; total += n;
-    const seen = (state.used[d.id] || []).length;
+    const seen = seenCount(d);
     const pct = Math.min(100, Math.round(seen / n * 100));
     const tag = d.type === 'guess' ? 'Puntos' : d.levels ? '3 niveles' : '';
     return `<button class="deck ${d.dark ? 'dark' : ''}" style="background:${d.color}" onclick="openDeck('${d.id}')">
@@ -1239,7 +1371,7 @@ function renderHome() {
       <span class="deck-foot"><span class="deck-bar"><i style="width:${pct}%"></i></span>${seen}/${n}</span>
     </button>`;
   }).join('');
-  $('totalCount').textContent = `${total} cartas`;
+  $('totalCount').textContent = `${total} cartas y ${WILDCARDS.length} comodines`;
 
   // Carta del día
   const dc = dailyCard();
@@ -1274,9 +1406,9 @@ function showDaily() {
   const dc = dailyCard();
   state.dailySeen = todayKey();
   saveState();
-  session = { mode: 'daily', deckId: dc.deck, count: 0 };
+  session = newSession({ mode: 'daily', deckId: dc.deck });
   openPlay();
-  present({ kind: 'card', deck: dc.deck, card: dc.card, daily: true });
+  present({ kind: 'card', deck: dc.deck, card: dc.card, daily: true, who: now().getDate() % 2 ? 'b' : 'c' });
 }
 
 /* ================= Sesión de juego ================= */
@@ -1284,16 +1416,46 @@ let session = null;
 let current = null;
 let lastWasWild = false;
 
-const VELADA_PLAN = [
-  { deck: 'conversacion', l: 1 },
-  { deck: 'conoces' },
-  { deck: ['juegos', 'diversion'] },
-  { deck: 'completa' },
-  { deck: 'recuerdos' },
-  { wild: true },
-  { deck: 'conversacion', l: 3 },
-  { closing: true }
-];
+const DUR = { 4: 10, 6: 20, 8: 30 };
+const JUEGO = { deck: ['juegos', 'diversion'] };
+const MOODS = {
+  mix: { name: 'De todo un poco', plan: [{ deck: 'conversacion', l: 1 }, { deck: 'conoces' }, JUEGO, { deck: ['completa', 'recuerdos'] }, { wild: true }, { deck: 'ternura' }, { deck: 'conversacion', l: 3 }, { closing: true }] },
+  risa: { name: 'Reírnos', plan: [{ deck: 'conversacion', l: 1 }, { deck: 'diversion' }, { deck: 'conoces' }, { deck: 'juegos' }, { wild: true }, { deck: 'diversion' }, { deck: 'completa' }, { closing: true }] },
+  hablar: { name: 'Hablar de verdad', plan: [{ deck: 'conversacion', l: 1 }, { deck: 'completa' }, { deck: 'conversacion', l: 2 }, { deck: 'recuerdos' }, { wild: true }, { deck: 'conversacion', l: 2 }, { deck: 'conversacion', l: 3 }, { closing: true }] },
+  ternura: { name: 'Mimarnos', plan: [{ deck: 'recuerdos' }, { deck: 'conversacion', l: 1 }, { deck: 'ternura' }, { deck: 'completa' }, { wild: true }, { deck: 'conversacion', l: 2 }, { deck: 'ternura' }, { closing: true }] }
+};
+const STEPS = { 4: [0, 2, 6, 7], 6: [0, 1, 2, 4, 6, 7], 8: [0, 1, 2, 3, 4, 5, 6, 7] };
+function veladaPlan(dur, mood) { return STEPS[dur].map(i => MOODS[mood].plan[i]); }
+
+// Cartas que piden otro día, salir, comprar algo o mucho rato: nunca salen en una velada
+const NO_VELADA = new Set([
+  'Blind test casero', 'La palabra intrusa', 'La palabra prohibida', 'Cocina a ciegas', 'El reto del camarero', 'Duelo de tortillas', 'Un día sin quejarse',
+  'Treinta minutos de silencio', 'La playlist de nuestra historia', 'La cata de chocolates', 'Puzzle contrarreloj', 'El jurado de la nevera',
+  'Noche con acento', 'Carta de alta cocina', 'Intercambio de papeles', 'Noche temática absurda', 'Lujo low cost', 'Receta imposible',
+  'Serie cutre', 'El agujero de YouTube', 'Inventad un juego de mesa',
+  'Masajes por turnos', 'Desayuno en la cama', 'Noche sin despertador', 'La carta a cinco años', 'Un álbum, tumbados', 'La manta única', 'Baño preparado',
+  'Las películas de antes', 'La postal por correo', 'La siesta de domingo', 'Regalo hecho a mano', 'Ver amanecer', 'Dormir de la mano',
+  'Perfume elegido', 'El abrazo de aeropuerto', 'La merienda de la infancia', 'Noche de pijama', 'Cocinar algo ambicioso', 'Cambiar de lado de la cama',
+  'Un baile lento en la cocina', 'La sesión de fotos', 'El árbol favorito', 'La tarde de mantas', 'La nota en el espejo', 'La ducha a dos', 'La foto oficial del año'
+]);
+
+function newSession(o) { return Object.assign({ count: 0, hist: [], pos: -1 }, o); }
+function seenCount(d) {
+  const u = new Set(state.used[d.id] || []);
+  return d.cards.filter(c => u.has(hash(c.t))).length;
+}
+// Velada a medias: se guarda carta a carta y se puede retomar durante 24 h
+function savedVelada() {
+  const v = state.velada;
+  return v && Array.isArray(v.plan) && Array.isArray(v.hist) && v.hist[v.pos] && Date.now() - v.at < 864e5 ? v : null;
+}
+function heroGo() { savedVelada() ? resumeVelada() : startVelada(); }
+function resumeVelada() {
+  const v = savedVelada();
+  session = newSession({ mode: 'velada', plan: v.plan, step: v.step, hist: v.hist, pos: v.pos, saved: v.saved || 0, count: v.hist.length });
+  openPlay();
+  show(session.hist[session.pos]);
+}
 function stepColor(st) {
   if (st.wild) return '#E8B949';
   if (st.closing) return '#F6EEE2';
@@ -1301,71 +1463,84 @@ function stepColor(st) {
 }
 
 function openDeck(id) {
-  session = { mode: 'deck', deckId: id, count: 0 };
+  session = newSession({ mode: 'deck', deckId: id });
   openPlay();
   next();
 }
 
 function startVelada() {
-  session = { mode: 'velada', step: -1, count: 0, saved: 0, seen: [] };
+  session = newSession({ mode: 'velada', plan: veladaPlan(state.dur, state.mood), step: -1, saved: 0 });
   openPlay();
   next();
 }
 
 function openPlay() {
+  closeSheets(true);
   lastWasWild = true; // nunca empezar con comodín
   $('play').classList.add('open');
   $('play').setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
   renderPlayChrome();
+  syncBack();
 }
 
 function closePlay() {
+  clearTimeout(advT);
   $('play').classList.remove('open');
   $('play').setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
   session = null; current = null;
   renderHome();
+  syncBack();
 }
 
 function renderPlayChrome() {
   const lv = $('levels'), vs = $('vsteps');
   if (session.mode === 'velada') {
-    $('playTitle').innerHTML = `Velada guiada<small>Carta ${Math.max(1, session.step + 1)} de ${VELADA_PLAN.length}</small>`;
+    $('playTitle').innerHTML = `Velada guiada<small>Carta ${Math.max(1, session.pos + 1)} de ${session.plan.length}</small>`;
     lv.hidden = true; vs.hidden = false;
-    vs.innerHTML = VELADA_PLAN.map((_, i) => `<i class="${i < session.step ? 'done' : i === session.step ? 'now' : ''}"></i>`).join('');
-    $('btnReshuffle').style.visibility = 'hidden';
+    vs.innerHTML = session.plan.map((_, i) => `<i class="${i < session.pos ? 'done' : i === session.pos ? 'now' : ''}"></i>`).join('');
   } else {
     const d = DECK[session.deckId];
-    const seen = (state.used[d.id] || []).length;
+    const seen = seenCount(d);
     $('playTitle').innerHTML = `${d.emoji} ${d.name}<small>${seen} de ${d.cards.length} vistas</small>`;
     vs.hidden = true;
-    $('btnReshuffle').style.visibility = 'visible';
     if (d.levels) {
       lv.hidden = false;
       lv.innerHTML = [0, 1, 2, 3].map(l =>
         `<button class="level ${state.level === l ? 'on' : ''}" onclick="setLevel(${l})">${l ? LEVELS[l] : 'Todas'}</button>`).join('');
     } else lv.hidden = true;
   }
+  $('btnPrev').style.visibility = session.pos > 0 ? 'visible' : 'hidden';
 }
 
 function setLevel(l) {
-  state.level = l; saveState();
-  renderPlayChrome();
+  if (l === state.level) return;
+  state.level = l;
+  discard();
   next(true);
+}
+
+// La carta en pantalla aún no se ha jugado: vuelve a la baraja y no gasta turno
+function discard() {
+  const it = session.hist[session.pos];
+  if (!it || session.pos !== session.hist.length - 1) { session.pos = session.hist.length - 1; return; }
+  session.hist.pop(); session.pos--; session.count--;
+  if (it.fresh) state.used[it.deck] = (state.used[it.deck] || []).filter(h => h !== hash(it.card.t));
+  if (it.turned) state.turn = it.who;
 }
 
 function drawFrom(deckId, level) {
   const d = DECK[deckId];
   let cards = d.cards;
   if (level) cards = cards.filter(c => (Array.isArray(level) ? level.includes(c.l) : c.l === level));
+  if (session && session.mode === 'velada') cards = cards.filter(c => !NO_VELADA.has(c.t));
   const used = new Set(state.used[deckId] || []);
   let pool = cards.filter(c => !used.has(hash(c.t)));
-  if (session && session.seen) pool = pool.filter(c => !session.seen.includes(c.t));
   if (!pool.length) {
     const hs = new Set(cards.map(c => hash(c.t)));
     state.used[deckId] = (state.used[deckId] || []).filter(h => !hs.has(h));
-    pool = cards;
+    pool = cards.length > 1 && current ? cards.filter(c => c.t !== current.card.t) : cards;
     if (session && session.mode === 'deck') toast('¡Las habéis visto todas! Barajamos de nuevo');
   }
   return pick(pool);
@@ -1373,13 +1548,13 @@ function drawFrom(deckId, level) {
 
 function next(noWild) {
   if (!session) return;
+  if (session.pos < session.hist.length - 1) { session.pos++; return show(session.hist[session.pos]); }
   if (session.mode === 'daily') session.mode = 'deck';
 
   if (session.mode === 'velada') {
     session.step++;
-    if (session.step >= VELADA_PLAN.length) return endVelada();
-    renderPlayChrome();
-    const st = VELADA_PLAN[session.step];
+    if (session.step >= session.plan.length) return endVelada();
+    const st = session.plan[session.step];
     if (st.wild) return present({ kind: 'wild', card: pick(WILDCARDS.filter(w => !w.deckOnly)) });
     if (st.closing) return present({ kind: 'closing', card: pick(CLOSINGS) });
     const id = Array.isArray(st.deck) ? pick(st.deck) : st.deck;
@@ -1394,25 +1569,37 @@ function next(noWild) {
   present({ kind: 'card', deck: d.id, card: drawFrom(d.id, lvl) });
 }
 
+function prev() {
+  if (!session || session.pos < 1) return;
+  clearTimeout(advT);
+  session.pos--;
+  show(session.hist[session.pos]);
+}
+
+// Carta nueva: cuenta como vista y pasa el turno. show() solo la pinta (también al volver atrás).
 function present(item) {
-  current = item;
   session.count++;
   lastWasWild = item.kind === 'wild';
   markDay();
-
   if (item.kind === 'card') {
     const h = hash(item.card.t);
     const u = state.used[item.deck] || (state.used[item.deck] = []);
-    if (!u.includes(h)) u.push(h);
-    if (session.seen) session.seen.push(item.card.t);
+    if (!u.includes(h)) { u.push(h); item.fresh = true; }
     const type = DECK[item.deck].type;
-    if (type === 'q' || type === 'guess') {
-      item.who = state.turn;
+    if (!item.who && (type === 'q' || type === 'guess')) {
+      item.who = state.turn; item.turned = true;
       state.turn = other(state.turn);
     }
   }
+  session.hist.push(item); session.pos = session.hist.length - 1;
+  show(item);
+}
+
+function show(item) {
+  current = item;
+  if (session.mode === 'velada') state.velada = { plan: session.plan, step: session.step, hist: session.hist, pos: session.pos, saved: session.saved, at: Date.now() };
   saveState();
-  if (session.mode !== 'velada') renderPlayChrome();
+  renderPlayChrome();
   renderCard();
   renderControls();
 }
@@ -1431,7 +1618,7 @@ function cardHTML(item) {
     color = d.color; emoji = d.emoji;
     if (d.dark) cls += ' dark';
     deckLabel = `${d.emoji} ${d.name}${item.card.l ? ' · ' + LEVELS[item.card.l] : ''}${item.daily ? ' · Del día' : ''}`;
-    count = `${(state.used[d.id] || []).length}/${d.cards.length}`;
+    count = `${seenCount(d)}/${d.cards.length}`;
     if (d.type === 'q') {
       const w = item.who;
       text = gender(text, w); sub = gender(sub, w);
@@ -1479,46 +1666,42 @@ function hexA(hex, a) {
 function renderControls() {
   const c = $('controls');
   const isGuess = current.kind === 'card' && DECK[current.deck].type === 'guess';
-  const last = session.mode === 'velada' && session.step === VELADA_PLAN.length - 1;
-  if (isGuess) {
+  const last = session.mode === 'velada' && session.pos === session.plan.length - 1;
+  if (isGuess && !current.scored) {
     c.innerHTML = `<button class="btn-guess ko" onclick="guess(false)">✗ Falla</button>
       <button class="btn-guess ok" onclick="guess(true)">✓ Acierta</button>
       <button class="btn-round" onclick="advance()" aria-label="Saltar">→</button>`;
     $('scoreline').innerHTML = `Marcador · Blanca <b>${state.score.b}</b> — Chris <b>${state.score.c}</b>`;
   } else {
     c.innerHTML = `<button class="btn-next" onclick="advance()">${last ? 'Terminar la velada ✦' : 'Siguiente carta →'}</button>`;
-    $('scoreline').innerHTML = '';
+    $('scoreline').innerHTML = isGuess ? `Marcador · Blanca <b>${state.score.b}</b> — Chris <b>${state.score.c}</b>` : '';
   }
   $('hint').style.display = session.count > 3 ? 'none' : '';
 }
 
+let advT;
 function guess(ok) {
   if (!current || current.scored) return;
   current.scored = true;
   const w = current.who;
   if (ok) { state.score[w]++; toast(`+1 para ${P[w].name} 🎯`); }
-  else toast(`¡Uy! ${P[other(w)].name} te guarda el secreto`);
+  else toast(`¡Uy! ${P[other(w)].name} guarda el secreto`);
   saveState();
-  setTimeout(advance, 650);
+  renderControls();
+  advT = setTimeout(advance, 900);
 }
 
 function advance(dir) {
+  clearTimeout(advT);
   const card = $('card');
-  if (!card || card.dataset.leaving) return;
+  if (!session || !card || card.dataset.leaving) return;
   card.dataset.leaving = '1';
   const d = dir || 1;
   card.style.transition = 'transform .32s ease-in, opacity .32s';
   card.style.transform = `translateX(${d * 120}%) rotate(${d * 18}deg)`;
   card.style.opacity = '0';
-  setTimeout(() => next(), 230);
-}
-
-function reshuffle() {
-  if (!session || session.mode === 'velada') return;
-  state.used[session.deckId] = [];
-  saveState();
-  toast('Baraja mezclada de nuevo');
-  next(true);
+  const from = session;
+  setTimeout(() => { if (session === from) next(); }, 230);
 }
 
 /* ================= Swipe ================= */
@@ -1551,24 +1734,29 @@ function bindSwipe(el) {
 }
 
 document.addEventListener('keydown', e => {
-  if (!session) return;
+  if (e.key === 'Escape') { closeTop(); return; }
+  if (!session || !current || e.target.closest('button, textarea')) return;
   if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); advance(1); }
-  if (e.key === 'ArrowLeft') advance(-1);
-  if (e.key === 'Escape') closePlay();
+  if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
 });
 
 /* ================= Velada: final ================= */
 function endVelada() {
+  const n = session.plan.length;
   state.veladas = (state.veladas || 0) + 1;
+  state.historial = [...(state.historial || []), { d: todayKey(), n, saved: session.saved, mood: state.mood }].slice(-200);
+  state.velada = null;
+  current = null;
   saveState();
-  $('vsteps').innerHTML = VELADA_PLAN.map(() => '<i class="done"></i>').join('');
+  $('vsteps').innerHTML = session.plan.map(() => '<i class="done"></i>').join('');
+  $('btnPrev').style.visibility = 'hidden';
   $('playTitle').innerHTML = 'Velada guiada<small>Completada</small>';
   $('stack').innerHTML = `<div class="endcard">
       <div class="big">✦</div>
       <h3>Velada completada</h3>
       <p>Gracias por el rato. Las mejores respuestas no se guardan en ninguna app.</p>
       <div class="stats">
-        <div><b>${VELADA_PLAN.length}</b>cartas</div>
+        <div><b>${n}</b>cartas</div>
         <div><b>${session.saved}</b>guardadas</div>
         <div><b>${state.veladas}</b>veladas</div>
       </div>
@@ -1590,17 +1778,20 @@ function toggleFav(e) {
   if (i >= 0) {
     state.favorites.splice(i, 1);
     btn.classList.remove('on'); btn.textContent = '♡';
+    if (session && session.saved) session.saved--;
     toast('Quitada de vuestra lista');
   } else {
     const d = current.kind === 'card' ? DECK[current.deck] : null;
     state.favorites.push({
       text: t, sub: current.card.s || '', deck: d ? d.id : current.kind,
-      deckName: d ? d.name : current.kind === 'wild' ? 'Comodín' : 'Cierre', done: false
+      deckName: d ? d.name : current.kind === 'wild' ? 'Comodín' : 'Cierre', done: false,
+      ...(d && d.type === 'guess' ? { about: other(current.who) } : {})
     });
     btn.classList.add('on'); btn.textContent = '♥';
     if (session && session.saved !== undefined) session.saved++;
     toast('♥ Guardada en vuestra lista');
   }
+  if (state.velada && session) state.velada.saved = session.saved;
   saveState();
 }
 
@@ -1610,53 +1801,143 @@ function setListTab(t) {
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   renderList();
 }
+let noteFor = -1;
+const fmtDate = ts => new Date(ts).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+function favText(f) {
+  const guess = f.deck === 'conoces';
+  return gender(f.text, guess && f.about ? f.about : null);
+}
+function favSub(f) {
+  if (f.deck !== 'conoces') return gender(f.sub, null);
+  return [f.about ? `Habla ${P[f.about].name}: adivina ${P[other(f.about)].name}` : 'Uno pregunta, el otro adivina', gender(f.sub, f.about || null)].filter(Boolean).join('. ');
+}
 function renderList() {
-  const items = state.favorites.map((f, i) => ({ ...f, i })).filter(f => (listTab === 'done') === !!f.done);
+  const done = listTab === 'done';
+  const items = state.favorites.map((f, i) => ({ ...f, i })).filter(f => done === !!f.done);
   if (!items.length) {
-    $('favList').innerHTML = listTab === 'todo'
-      ? `<div class="empty-list"><b>Nada pendiente</b>Toca ♡ en cualquier carta para guardarla aquí.</div>`
-      : `<div class="empty-list"><b>Todavía nada vivido</b>Marcad ✓ las cartas que ya hayáis hecho.</div>`;
+    $('favList').innerHTML = done
+      ? `<div class="empty-list"><b>Todavía nada vivido</b>Marcad ✓ las cartas que ya hayáis hecho.</div>`
+      : `<div class="empty-list"><b>Nada pendiente</b>Toca ♡ en cualquier carta para guardarla aquí.</div>`;
     return;
   }
-  $('favList').innerHTML = items.slice().reverse().map(f => {
+  items.reverse();
+  if (done) items.sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0));
+  $('favList').innerHTML = items.map(f => {
     const d = DECK[f.deck];
     const col = d ? d.color : f.deck === 'wild' ? '#E8B949' : '#888';
+    const sub = favSub(f);
+    const diary = !f.done ? '' : noteFor === f.i
+      ? `<label class="sr" for="noteText">Vuestra nota</label><textarea id="noteText" maxlength="600" placeholder="¿Cómo fue? ¿Qué queréis recordar?">${esc(f.note || '')}</textarea>
+         <button class="pill-btn" onclick="saveNote(${f.i})">Guardar nota</button>`
+      : `${f.doneAt ? `<div class="fav-when">Vivida el ${fmtDate(f.doneAt)}</div>` : ''}
+         ${f.note ? `<div class="fav-note">${esc(f.note)}</div>` : ''}
+         <button class="fav-link" onclick="editNote(${f.i})">${f.note ? 'Cambiar la nota' : 'Añadir una nota'}</button>`;
     return `<div class="fav ${f.done ? 'done' : ''}">
       <span class="fav-dot" style="background:${col}"></span>
       <div class="fav-body">
         <div class="fav-deck">${esc(f.deckName || '')}</div>
-        <div class="fav-text">${esc(gender(f.text, null))}</div>
-        ${f.sub ? `<div class="fav-sub">${esc(gender(f.sub, null))}</div>` : ''}
+        <div class="fav-text">${esc(favText(f))}</div>
+        ${sub ? `<div class="fav-sub">${esc(sub)}</div>` : ''}
+        ${diary}
       </div>
       <button class="fav-check" onclick="toggleDone(${f.i})" aria-label="${f.done ? 'Marcar como pendiente' : 'Marcar como vivida'}">✓</button>
       <button class="fav-x" onclick="removeFav(${f.i})" aria-label="Quitar">✕</button>
     </div>`;
   }).join('');
 }
-function toggleDone(i) {
-  state.favorites[i].done = !state.favorites[i].done;
-  saveState(); renderList(); renderHome();
-  if (state.favorites[i].done) toast('✓ ¡Vivida!');
+function editNote(i) { noteFor = i; renderList(); $('noteText').focus(); }
+function saveNote(i) {
+  const v = $('noteText').value.trim();
+  if (v) state.favorites[i].note = v; else delete state.favorites[i].note;
+  noteFor = -1; saveState(); renderList();
+  toast(v ? 'Nota guardada' : 'Nota vacía, nada que guardar');
 }
-function removeFav(i) { state.favorites.splice(i, 1); saveState(); renderList(); renderHome(); }
+function toggleDone(i) {
+  const f = state.favorites[i];
+  noteFor = -1;
+  f.done = !f.done;
+  if (f.done) f.doneAt = Date.now(); else delete f.doneAt;
+  saveState(); renderList(); renderHome();
+  if (f.done) toast('¡Vivida!', 'Añadir nota', () => { showView('lista'); setListTab('done'); editNote(state.favorites.indexOf(f)); });
+}
+function removeFav(i) {
+  const [f] = state.favorites.splice(i, 1);
+  noteFor = -1;
+  saveState(); renderList(); renderHome();
+  toast('Quitada de la lista', 'Deshacer', () => { state.favorites.splice(Math.min(i, state.favorites.length), 0, f); saveState(); renderList(); renderHome(); });
+}
+
+/* ================= Vistas ================= */
+function showView(v) {
+  $('home').hidden = v !== 'home'; $('view-barajas').hidden = v !== 'barajas'; $('view-lista').hidden = v !== 'lista';
+  document.querySelectorAll('#nav button').forEach(b => {
+    const on = b.dataset.view === v;
+    b.classList.toggle('on', on);
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  view = v; noteFor = -1;
+  if (v === 'lista') renderList();
+  window.scrollTo(0, 0);
+  syncBack();
+}
+let view = 'home';
+
+/* ================= Botón atrás =================
+   En la web se añade una entrada al historial mientras haya algo abierto; en el APK escucha el botón de Android. */
+const native = () => !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
+const plugin = n => native() && Capacitor.Plugins && Capacitor.Plugins[n];
+let guarded = false;
+const somethingOpen = () => !!session || !!document.querySelector('.sheet.open') || view !== 'home';
+function closeTop() {
+  if (document.querySelector('.sheet.open')) { closeSheets(); return true; }
+  if (session) { closePlay(); return true; }
+  if (view !== 'home') { showView('home'); return true; }
+  return false;
+}
+function syncBack() {
+  if (native()) return;
+  // La entrada se queda al cerrar con un botón: retirarla al vuelo podría sacar de la página
+  if (somethingOpen() && !guarded) { guarded = true; history.pushState({ nd: 1 }, ''); }
+}
+window.addEventListener('popstate', () => {
+  guarded = false;
+  if (closeTop()) syncBack(); else history.back();
+});
+if (plugin('App')) plugin('App').addListener('backButton', () => { if (!closeTop()) plugin('App').minimizeApp(); });
 
 /* ================= Sheets ================= */
 function openSheet(name) {
-  if (name === 'list') renderList();
+  closeSheets(true);
   if (name === 'settings') renderSettings();
+  if (name === 'velada') renderOpts();
+  if (name === 'score') renderScore();
   $('scrim').classList.add('open');
   $('sheet-' + name).classList.add('open');
+  syncBack();
 }
-function closeSheets() {
+function renderOpts() {
+  $('optDur').innerHTML = Object.keys(DUR).map(n => `<button class="${+n === state.dur ? 'on' : ''}" aria-pressed="${+n === state.dur}" onclick="setOpt('dur',${n})">${DUR[n]} min</button>`).join('');
+  $('optMood').innerHTML = Object.keys(MOODS).map(m => `<button class="${m === state.mood ? 'on' : ''}" aria-pressed="${m === state.mood}" onclick="setOpt('mood','${m}')">${MOODS[m].name}</button>`).join('');
+}
+function setOpt(k, v) { state[k] = v; saveState(); renderOpts(); renderHome(); }
+function renderScore() {
+  $('scoreBig').innerHTML = `<div><b>${state.score.b}</b>Blanca</div><div><b>${state.score.c}</b>Chris</div>`;
+}
+function closeSheets(keep) {
   $('scrim').classList.remove('open');
   document.querySelectorAll('.sheet').forEach(s => s.classList.remove('open'));
+  if (keep !== true) syncBack();
 }
 function renderSettings() {
   document.querySelectorAll('#turnSeg button').forEach(b => b.classList.toggle('on', b.dataset.p === state.turn));
-  $('setScore').textContent = `Blanca ${state.score.b} · Chris ${state.score.c}`;
+  $('version').textContent = 'Versión ' + VERSION;
 }
 function setTurn(p) { state.turn = p; saveState(); renderSettings(); }
-function resetScore() { state.score = { b: 0, c: 0 }; saveState(); renderSettings(); renderHome(); toast('Marcador a cero'); }
+function resetScore() {
+  const old = state.score;
+  state.score = { b: 0, c: 0 }; saveState(); renderScore(); renderHome();
+  toast('Marcador a cero', 'Deshacer', () => { state.score = old; saveState(); renderScore(); renderHome(); });
+}
 function resetProgress() {
   if (!confirm('¿Volver a barajar todas las cartas? La lista y el marcador no se tocan.')) return;
   state.used = {}; saveState(); renderHome(); toast('Todas las barajas, como nuevas');
@@ -1668,20 +1949,47 @@ function shareCard(e) {
   if (!current) return;
   const label = current.kind === 'card' ? DECK[current.deck].name : 'Comodín';
   const txt = `♥ Nosotros Dos · ${label}\n\n${gender(current.card.t, null)}${current.card.s ? '\n' + gender(current.card.s, null) : ''}`;
+  if (plugin('Share')) { plugin('Share').share({ text: txt }).catch(() => {}); return; }
   if (navigator.share) navigator.share({ text: txt }).catch(() => {});
   else window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
 }
 
 /* ================= Exportar / importar ================= */
-function exportState() {
-  const payload = { app: 'nosotros-dos', version: 2, date: new Date().toISOString(), state };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
+const backupJSON = sp => JSON.stringify({ app: 'nosotros-dos', version: 2, date: new Date().toISOString(), state }, null, sp);
+async function exportState() {
+  const name = 'nosotros-dos-' + todayKey(new Date()) + '.json';
+  if (native()) {
+    // Android no descarga archivos desde el APK: se comparte el archivo y, si no se puede, copia en texto
+    const fs = plugin('Filesystem'), sh = plugin('Share');
+    if (!fs || !sh) return openBackup('out');
+    let uri;
+    try { uri = (await fs.writeFile({ path: name, data: backupJSON(2), directory: 'CACHE', encoding: 'utf8' })).uri; }
+    catch (e) { return openBackup('out'); }
+    try { await sh.share({ title: name, files: [uri] }); }
+    catch (e) { if (!/cancel/i.test(e && e.message)) openBackup('out'); }
+    return;
+  }
+  const url = URL.createObjectURL(new Blob([backupJSON(2)], { type: 'application/json' }));
   const a = document.createElement('a');
-  a.href = url; a.download = 'nosotros-dos-' + todayKey() + '.json';
+  a.href = url; a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
   toast('⬇ Copia exportada');
+}
+function openBackup(mode) {
+  const out = mode === 'out';
+  openSheet('backup');
+  $('backupTitle').textContent = out ? 'Vuestra copia' : 'Pegar una copia';
+  $('backupLead').textContent = out ? 'Cópiala entera y guárdala en un mensaje para vosotros o en una nota.' : 'Pega aquí el texto que guardaste. Se fusiona con lo que ya hay.';
+  const t = $('backupText'), b = $('backupGo');
+  t.readOnly = out; t.value = out ? backupJSON() : '';
+  b.textContent = out ? 'Copiar todo' : 'Importar';
+  b.onclick = out ? async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(t.value); ok = true; }
+    catch (e) { t.focus(); t.select(); try { ok = document.execCommand('copy'); } catch (e2) {} }
+    toast(ok ? 'Copia lista para pegar' : 'Mantén pulsado el texto para copiarlo');
+  } : () => { if (importText(t.value)) closeSheets(); };
 }
 
 function mergeState(s) {
@@ -1689,8 +1997,13 @@ function mergeState(s) {
   (s.favorites || []).forEach(f => {
     if (!f || !f.text) return;
     const e = favs.get(f.text);
-    if (e) { if (f.done) e.done = true; }
-    else favs.set(f.text, { text: f.text, sub: f.sub || '', deck: f.deck || null, deckName: f.deckName || f.catLabel || '', done: !!f.done });
+    if (e) {
+      if (f.done) e.done = true;
+      if (f.doneAt && !e.doneAt) e.doneAt = +f.doneAt || undefined;
+      if (f.note && !e.note) e.note = String(f.note).slice(0, 600);
+    }
+    else favs.set(f.text, { text: f.text, sub: f.sub || '', deck: f.deck || null, deckName: f.deckName || f.catLabel || '', done: !!f.done,
+      ...(+f.doneAt ? { doneAt: +f.doneAt } : {}), ...(f.note ? { note: String(f.note).slice(0, 600) } : {}), ...(P[f.about] ? { about: f.about } : {}) });
   });
   state.favorites = [...favs.values()];
   if (s.used) Object.keys(s.used).forEach(k => {
@@ -1701,23 +2014,29 @@ function mergeState(s) {
   if (sc) state.score = { b: Math.max(state.score.b, sc.b || 0), c: Math.max(state.score.c, sc.c || 0) };
   if (Array.isArray(s.days)) state.days = [...new Set([...state.days, ...s.days])].sort().slice(-120);
   state.veladas = Math.max(state.veladas || 0, s.veladas || 0);
+  if (Array.isArray(s.historial)) {
+    const k = h => h.d + '|' + h.n + '|' + h.saved + '|' + h.mood;
+    const m = new Map([...(state.historial || []), ...s.historial.filter(h => h && h.d)].map(h => [k(h), h]));
+    state.historial = [...m.values()].sort((a, b) => a.d < b.d ? -1 : 1).slice(-200);
+  }
 }
 
+function importText(txt) {
+  try {
+    const p = JSON.parse(txt);
+    const s = p && p.app === 'nosotros-dos' ? p.state : p;
+    if (!s || typeof s !== 'object' || !Array.isArray(s.favorites)) throw 0;
+    mergeState(s);
+    saveState(); renderHome(); renderSettings(); renderList();
+    toast('⬆ Copia importada y fusionada');
+    return true;
+  } catch (e) { toast('Eso no es una copia de Nosotros Dos'); return false; }
+}
 function importState(ev) {
   const file = ev.target.files && ev.target.files[0];
   if (!file) return;
   const r = new FileReader();
-  r.onload = () => {
-    try {
-      const p = JSON.parse(r.result);
-      const s = p && p.app === 'nosotros-dos' ? p.state : p;
-      if (!s || typeof s !== 'object' || !Array.isArray(s.favorites)) throw 0;
-      mergeState(s);
-      saveState(); renderHome(); renderSettings();
-      toast('⬆ Copia importada y fusionada');
-    } catch (e) { toast('Ese archivo no es una copia de Nosotros Dos'); }
-    ev.target.value = '';
-  };
+  r.onload = () => { importText(r.result); ev.target.value = ''; };
   r.readAsText(file);
 }
 
