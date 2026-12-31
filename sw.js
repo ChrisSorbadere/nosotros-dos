@@ -10,10 +10,11 @@ self.addEventListener('install', e => {
   self.skipWaiting();
 });
 
+// Stockage partagé avec les autres applis de chrissorbadere.github.io : n'effacer que ses propres caches
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+      Promise.all(keys.filter(k => k.startsWith('nosotros-dos-') && k !== CACHE).map(k => caches.delete(k)))
     )
   );
   self.clients.claim();
