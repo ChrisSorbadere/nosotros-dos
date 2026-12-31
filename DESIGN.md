@@ -9,5 +9,5 @@ Direction choisie par Chris le 30/12/2026 : Blanca et Chris font la une d'un mag
 - **Signature** : le titre « Nosotros Dos » en très grand sur la photo ; la portada de fin, numérotée et partageable.
 - **Barajas** : une tuile colorée et illustrée par paquet (SVG à plat, constante `ART`), la première de chaque thème en pleine largeur. Tons tirés de leurs photos : vert de la robe, ciel, soleil, rose, menthe. Recuerdos montre une de leurs photos.
 - **Vocabulaire** : « página », « portada », « número », « Entrevista a Blanca ».
-- **Photos** : cadrées sur le point `fx/fy` placé entre les deux visages ; voile clair ou sombre selon la luminosité du haut de l'image. Sans photo : aplat rouge et grand « & ».
+- **Photos** : cadrées sur le point `fx/fy` placé entre les deux visages ; le titre et la date sont sur une bande à part, au-dessus de la photo : noir sur blanc (photo claire) ou blanc sur noir (photo sombre), jamais sur les visages. Sans photo : aplat rouge et grand « & ».
 - **Interdits** : emojis comme icônes, dégradés décoratifs, cartes flottantes ombrées, troisième police, texte sur les visages.

@@ -60,20 +60,20 @@
   .sq.on { color: var(--c-acento); border-color: var(--c-acento); } .sq.on svg { fill: currentColor; }
 
   /* ============ PORTADA (inicio, final y colección) ============ */
-  .cover { position: relative; overflow: hidden; container-type: size; background: var(--c-acento); color: #fff; }
-  .cover img, img.ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .cover .veil { position: absolute; inset: 0 0 auto; height: 46%; background: linear-gradient(rgba(255,255,255,.82), rgba(255,255,255,0)); }
-  .cover.oscura .veil { background: linear-gradient(rgba(11,16,32,.66), rgba(11,16,32,0)); }
-  .cover .mast { position: relative; font: 600 calc(15.2cqw / var(--z))/1 var(--f-titulo); letter-spacing: -.045em; white-space: nowrap; text-align: center; }
-  .cover.foto:not(.oscura) .mast { color: var(--c-acento); }
-  .cover.foto:not(.oscura) .date { color: var(--c-texto); }
-  .cover .date { position: relative; display: flex; justify-content: space-between; padding: 0 5.2cqw; margin-top: 1.6cqw; font-weight: 600; font-size: calc(max(3.7cqw, 13px) / var(--z) * min(var(--z), 1.1)); }
-  @container (max-height: 300px) { .cover .date { display: none; } }
-  .cover .amp { position: absolute; inset: 24% 0 0; display: grid; place-items: center; font: 400 calc(min(78cqw, 70cqh) / var(--z))/1 var(--f-titulo); color: rgba(255,255,255,.92); }
+  /* El título va en una banda propia: nunca sobre las caras, negro sobre blanco o blanco sobre negro */
+  .cover { --banda: var(--c-acento); position: relative; overflow: hidden; container-type: size; display: flex; flex-direction: column; background: var(--banda); color: #fff; }
+  .cover.foto { --banda: #fff; color: #000; } .cover.oscura { --banda: #000; color: #fff; }
+  img.ph, .hueco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cover .hueco { position: relative; flex: 1 1 0; min-height: 0; margin-top: 2.6cqw; overflow: hidden; }
+  .cover .mast { flex: none; font: 600 calc(15.2cqw / var(--z))/1 var(--f-titulo); letter-spacing: -.045em; white-space: nowrap; text-align: center; }
+  .cover .date { flex: none; display: flex; justify-content: space-between; padding: 0 5.2cqw; margin-top: 1.4cqw; font-weight: 600; font-size: calc(max(3.7cqw, 13px) / var(--z) * min(var(--z), 1.1)); }
+  .cover .cambiar { position: absolute; right: 2px; bottom: 2px; width: 46px; height: 46px; display: grid; place-items: center; color: #000; }
+  .cambiar svg { box-sizing: content-box; width: 18px; height: 18px; padding: 8px; border-radius: 50%; background: #fff; }
+  .cover .amp { position: absolute; inset: 0; display: grid; place-items: center; font: 400 calc(min(78cqw, 62cqh) / var(--z))/1 var(--f-titulo); color: rgba(255,255,255,.92); }
 
   .home { max-width: 560px; margin: 0 auto; }
   #home { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; padding-bottom: calc(var(--nav-h) + var(--safe-b)); }
-  #homeCover { flex: 1 1 0; min-height: 240px; padding-top: calc(12px + var(--safe-t)); }
+  #homeCover { flex: 1 1 0; min-height: 270px; padding-top: calc(12px + var(--safe-t)); }
   .home-in { padding: 16px var(--margen) 8px; }
   .home-in h1 { font-size: calc(clamp(1.7rem, 8.6vw, 2.3rem) / var(--z)); }
   .opt-line { display: block; min-height: 44px; padding: 6px 0 10px; text-align: left; font-size: calc(1rem * var(--k)); color: var(--c-texto-2); }
@@ -142,7 +142,7 @@
   .empty-list b { font: 600 calc(1.6rem * var(--k))/1.15 var(--f-titulo); margin-bottom: 6px; }
   .empty-list .btn { margin-top: 18px; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .mini { text-align: left; } .mini .cover { aspect-ratio: 3 / 4; padding-top: 6%; border: 5px solid #fff; border-radius: 4px; }
+  .mini { text-align: left; } .mini .cover { aspect-ratio: 3 / 4; padding-top: 4%; border: 5px solid #fff; border-radius: 4px; }
   .mini b { display: block; margin-top: 7px; font-weight: 600; } .mini small { color: var(--c-texto-2); font-size: .9rem; }
 
   /* ============ PÁGINA EN JUEGO ============ */
@@ -214,7 +214,9 @@
   summary { min-height: 48px; display: flex; align-items: center; margin-top: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
   .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .thumbs button { position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden; } .thumbs button.on { outline: 3px solid var(--c-acento); outline-offset: 2px; }
-  .focus { margin-top: 16px; } .focus-img { position: relative; display: block; width: fit-content; max-width: 100%; margin: 8px auto; }
+  .fija { position: absolute; right: 4px; bottom: 4px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--c-acento); } .fija svg { width: 16px; height: 16px; fill: currentColor; }
+  .enc { margin-top: 14px; color: var(--c-texto-2); } .enc b { color: var(--c-texto); font-weight: 600; }
+  .focus { margin-top: 4px; } .focus .btn { margin-top: 12px; } .focus-img { position: relative; display: block; width: fit-content; max-width: 100%; margin: 8px auto; }
   .focus-img img { display: block; max-width: 100%; max-height: 38vh; border-radius: 6px; }
   .focus-img i { position: absolute; width: 34px; height: 34px; margin: -17px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--c-acento); pointer-events: none; }
 
@@ -302,6 +304,7 @@
   <h2>Vuestras fotos</h2>
   <p class="lead">Son la portada de la app. Las que añadáis no salen de este móvil.</p>
   <div class="thumbs" id="thumbs"></div>
+  <p class="enc" id="portadaInfo" hidden></p>
   <div class="focus" id="focus" hidden></div>
   <button class="btn" onclick="$('photoFile').click()">Añadir fotos</button>
   <input type="file" id="photoFile" accept="image/*" multiple hidden onchange="addPhotos(event)">
@@ -998,7 +1001,7 @@ const DECK = Object.fromEntries(DECKS.map(d => [d.id, d]));
 const WILD_RATE = 0.12;
 const STORE = 'nd_state_v2';
 const FONDOS = { rosa: 'Rosa', cielo: 'Cielo', menta: 'Menta', vainilla: 'Vainilla' };
-const VERSION = '2.2.0';
+const VERSION = '2.3.0';
 const ICON = {
   back: 'M15 18l-6-6 6-6',
   next: 'M5 12h14M13 6l6 6-6 6',
@@ -1008,6 +1011,7 @@ const ICON = {
   home: 'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',
   cards: 'M4 7.5L13 4l5 13-9 3.5zM17 6l4 1-3 11',
   gear: 'M4 7h10M18 7h2M4 17h2M10 17h10M14 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0M6 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+  photo: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01',
   check: 'M5 13l4 4L19 7',
   x: 'M6 6l12 12M18 6L6 18',
   trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'
@@ -1018,7 +1022,7 @@ const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="
 let state = {
   used: {}, favorites: [], score: { b: 0, c: 0 }, turn: 'b',
   days: [], veladas: 0, dailySeen: '', level: 0,
-  dur: 8, mood: 'mix', velada: null, historial: [], fondo: 'rosa'
+  dur: 8, mood: 'mix', velada: null, historial: [], fondo: 'rosa', portada: null
 };
 
 function hash(s) {
@@ -1101,9 +1105,10 @@ function renderHome() {
   const v = savedVelada();
   const plan = v ? v.plan : veladaPlan(state.dur, state.mood);
   const day = now();
-  $('homeCover').innerHTML = coverHTML(photoAt(Math.floor(day.getTime() / 864e5)), fmtDay(day), `N.º ${(state.veladas || 0) + 1}`);
+  $('homeCover').innerHTML = coverHTML(homePhoto(), fmtDay(day), `N.º ${(state.veladas || 0) + 1}`,
+    photos.length ? `<button class="cambiar" onclick="openSheet('photos')" aria-label="Elegir la foto de inicio">${ic('photo')}</button>` : '');
   if (!photos.length && photosLoaded) $('homeCover').insertAdjacentHTML('beforeend', '<button class="add" onclick="openSheet(\'photos\')">Poner vuestras fotos</button>');
-  $('homeCover').className = coverClass(photoAt(Math.floor(day.getTime() / 864e5)));
+  $('homeCover').className = coverClass(homePhoto());
   $('heroTitle').textContent = v ? 'Os queda un número a medias' : `${night ? 'Esta noche' : 'Hoy'}, vosotros sois la portada`;
   $('heroOpts').hidden = !!v;
   $('heroOpts').innerHTML = `${DUR[state.dur]} min, ${MOODS[state.mood].name.toLowerCase()}. <u>Cambiar</u>`;
@@ -1157,10 +1162,12 @@ const photoAt = i => photos.length ? photos[((i % photos.length) + photos.length
 const photoById = (id, i) => photos.find(p => p.id === id) || photoAt(i || 0);
 const imgHTML = (p, ay) => `<img src="${p.url}" data-p="${p.id}" data-ay="${ay}" alt="Blanca y Chris">`;
 const coverClass = p => 'cover' + (p ? ' foto' + (p.dark ? ' oscura' : '') : '');
-function coverHTML(p, left, right, ay = .62) {
-  return `${p ? imgHTML(p, ay) + '<div class="veil"></div>' : '<div class="amp" aria-hidden="true">&amp;</div>'}
-    <div class="mast">Nosotros Dos</div><div class="date"><span>${left}</span><span>${right}</span></div>`;
+function coverHTML(p, left, right, extra = '') {
+  return `<div class="mast">Nosotros Dos</div>${left ? `<div class="date"><span>${left}</span><span>${right}</span></div>` : ''}
+    <div class="hueco">${p ? imgHTML(p, .5) : '<div class="amp" aria-hidden="true">&amp;</div>'}${extra}</div>`;
 }
+// Foto de inicio: la elegida o, si no hay, una distinta cada día
+const homePhoto = () => photos.find(p => p.id === state.portada) || photoAt(Math.floor(now().getTime() / 864e5));
 // Encuadre: lleva el punto entre las caras al centro del hueco sin dejar bordes vacíos
 function cropOf(p, W, H, ay) {
   const k = Math.max(W / p.w, H / p.h), w = p.w * k, h = p.h * k;
@@ -1202,14 +1209,18 @@ let photoSel = null;
 function applyFondo() { document.documentElement.dataset.fondo = FONDOS[state.fondo] ? state.fondo : 'rosa'; }
 function setFondo(f) { state.fondo = f; saveState(); applyFondo(); renderSettings(); setBars(); }
 function renderPhotos() {
-  $('thumbs').innerHTML = photos.map(p => `<button class="${p.id === photoSel ? 'on' : ''}" onclick="selPhoto('${esc(p.id)}')" aria-label="Encuadrar o quitar esta foto">${imgHTML(p, .5)}</button>`).join('');
+  $('thumbs').innerHTML = photos.map(p => `<button class="${p.id === photoSel ? 'on' : ''}" onclick="selPhoto('${esc(p.id)}')" aria-label="Elegir, encuadrar o quitar esta foto">${imgHTML(p, .5)}${p.id === state.portada ? `<span class="fija">${ic('heart')}</span>` : ''}</button>`).join('');
   document.querySelectorAll('#thumbs img').forEach(i => i.classList.add('ph'));
+  $('portadaInfo').hidden = !photos.length;
+  $('portadaInfo').textContent = photos.some(p => p.id === state.portada) ? 'La foto con el corazón es siempre la del inicio.' : 'La foto de inicio cambia cada día. Toca una para dejarla fija.';
   $('keyForm').hidden = photos.some(p => p.id.startsWith('pack'));
   if (!photos.length) $('keyForm').open = true;
   const p = photos.find(q => q.id === photoSel), f = $('focus');
   f.hidden = !p;
   if (p) {
-    f.innerHTML = `<b>Toca entre vuestras dos caras</b><button class="focus-img" id="focusImg" aria-label="Elegir el centro de la foto"><img src="${p.url}" alt=""><i style="left:${p.fx * 100}%;top:${p.fy * 100}%"></i></button>
+    const fija = state.portada === p.id;
+    f.innerHTML = `<button class="btn" onclick="setPortada(${fija ? 'null' : `'${esc(p.id)}'`})">${fija ? 'Cambiar de foto cada día' : 'Poner en el inicio'}</button>
+      <p class="enc"><b>Encuadre:</b> toca entre vuestras dos caras</p><button class="focus-img" id="focusImg" aria-label="Elegir el centro de la foto"><img src="${p.url}" alt=""><i style="left:${p.fx * 100}%;top:${p.fy * 100}%"></i></button>
       <button class="btn-plain" onclick="dropPhoto()">Quitar esta foto</button>`;
     $('focusImg').onclick = async e => {
       const b = $('focusImg').getBoundingClientRect();
@@ -1222,6 +1233,10 @@ function renderPhotos() {
 }
 const putPhoto = ({ url, ...p }) => dbDo('readwrite', o => o.put(p));
 function selPhoto(id) { photoSel = photoSel === id ? null : id; renderPhotos(); }
+function setPortada(id) {
+  state.portada = id; saveState(); renderPhotos(); renderHome();
+  toast(id ? 'Esta es vuestra foto de inicio' : 'La foto de inicio cambiará cada día');
+}
 async function dropPhoto() {
   const { url, ...p } = photos.find(q => q.id === photoSel);
   await dbDo('readwrite', o => o.delete(p.id));
@@ -1634,7 +1649,7 @@ function openCover(i, fresh) {
   const h = state.historial[i]; if (!h) return;
   coverIdx = i;
   const p = photoById(h.ph, i), t = coverLines(h), f = $('final');
-  f.innerHTML = `<div class="${coverClass(p)}">${coverHTML(p, fmtDay(issueDate(h)), 'N.º ' + issueNo(i), .5)}</div>
+  f.innerHTML = `<div class="${coverClass(p)}">${coverHTML(p, fmtDay(issueDate(h)), 'N.º ' + issueNo(i))}</div>
     <div class="final-in"><h2>${t.title}</h2><p>${t.l1}<br>${t.l2}</p>
       <div class="controls"><button class="btn claro" onclick="${fresh ? 'closeCover();showView(\'lista\');setListTab(\'covers\')' : 'closeCover()'}">${fresh ? 'Ver la colección' : 'Cerrar'}</button><button class="sq" onclick="shareCover()" aria-label="Compartir la portada">${ic('share')}</button></div>
       ${fresh ? '<button class="btn-plain" onclick="closeCover();showView(\'home\')">Volver al inicio</button>' : ''}
@@ -1652,20 +1667,19 @@ async function shareCover() {
   const g = c.getContext('2d');
   await document.fonts.ready;
   g.fillStyle = '#0B1020'; g.fillRect(0, 0, W, H);
+  const TOP = 262, ink = p && !p.dark ? '#000' : '#fff';
+  g.fillStyle = !p ? '#C4173A' : p.dark ? '#000' : '#fff'; g.fillRect(0, 0, W, PH);
   if (p) {
     const im = new Image(); im.src = p.url; await im.decode();
-    const k = cropOf(p, W, PH, .5);
-    g.save(); g.beginPath(); g.rect(0, 0, W, PH); g.clip(); g.drawImage(im, k.x, k.y, k.w, k.h); g.restore();
-    const col = p.dark ? '11,16,32' : '255,255,255';
-    const a = g.createLinearGradient(0, 0, 0, 480); a.addColorStop(0, `rgba(${col},.8)`); a.addColorStop(1, `rgba(${col},0)`); g.fillStyle = a; g.fillRect(0, 0, W, 480);
-    const b = g.createLinearGradient(0, PH - 300, 0, PH); b.addColorStop(0, 'rgba(11,16,32,0)'); b.addColorStop(1, '#0B1020'); g.fillStyle = b; g.fillRect(0, PH - 300, W, 301);
-  } else { g.fillStyle = '#C4173A'; g.fillRect(0, 0, W, PH); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = `400 760px 'Bodoni Moda'`; g.fillText('&', W / 2, 860); }
-  const light = p && !p.dark;
-  g.textAlign = 'center'; g.fillStyle = light ? '#C4173A' : '#fff'; g.font = `600 164px 'Bodoni Moda'`;
+    const k = cropOf(p, W, PH - TOP, .5);
+    g.save(); g.beginPath(); g.rect(0, TOP, W, PH - TOP); g.clip(); g.drawImage(im, k.x, TOP + k.y, k.w, k.h); g.restore();
+    const b = g.createLinearGradient(0, PH - 220, 0, PH); b.addColorStop(0, 'rgba(11,16,32,0)'); b.addColorStop(1, '#0B1020'); g.fillStyle = b; g.fillRect(0, PH - 220, W, 221);
+  } else { g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = `400 760px 'Bodoni Moda'`; g.fillText('&', W / 2, 920); }
+  g.textAlign = 'center'; g.fillStyle = ink; g.font = `600 164px 'Bodoni Moda'`;
   if ('letterSpacing' in g) g.letterSpacing = '-7px';
-  g.fillText('Nosotros Dos', W / 2, 190); if ('letterSpacing' in g) g.letterSpacing = '0px';
-  g.font = '600 36px Figtree'; g.fillStyle = light ? '#14233F' : '#fff';
-  g.textAlign = 'left'; g.fillText(fmtDay(issueDate(h)), 60, 262); g.textAlign = 'right'; g.fillText('N.º ' + issueNo(coverIdx), W - 60, 262);
+  g.fillText('Nosotros Dos', W / 2, 160); if ('letterSpacing' in g) g.letterSpacing = '0px';
+  g.font = '600 36px Figtree'; g.fillStyle = ink;
+  g.textAlign = 'left'; g.fillText(fmtDay(issueDate(h)), 60, 226); g.textAlign = 'right'; g.fillText('N.º ' + issueNo(coverIdx), W - 60, 226);
   g.textAlign = 'left'; g.fillStyle = '#fff'; g.font = `600 98px 'Bodoni Moda'`;
   let y = PH + 100, line = '';
   for (const w of t.title.split(' ')) { if (g.measureText(line + w).width > W - 120) { g.fillText(line.trim(), 60, y); y += 104; line = ''; } line += w + ' '; }
@@ -1743,7 +1757,7 @@ function renderList() {
     const hs = (state.historial || []).map((h, i) => ({ h, i })).reverse();
     $('favList').innerHTML = hs.length ? `<div class="grid">${hs.map(({ h, i }) => {
       const p = photoById(h.ph, i), d = issueDate(h);
-      return `<button class="mini" onclick="openCover(${i})"><div class="${coverClass(p)}" aria-hidden="true">${p ? imgHTML(p, .6) + '<div class="veil"></div>' : '<div class="amp">&amp;</div>'}<div class="mast">Nosotros Dos</div></div><b>${d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</b><small>N.º ${issueNo(i)}, ${plural(+h.n || 0, 'página')}</small></button>`;
+      return `<button class="mini" onclick="openCover(${i})"><div class="${coverClass(p)}" aria-hidden="true">${coverHTML(p)}</div><b>${d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</b><small>N.º ${issueNo(i)}, ${plural(+h.n || 0, 'página')}</small></button>`;
     }).join('')}</div>` : emptyList('cielo', 'conoces', 'Sin portadas todavía', 'Cada velada terminada deja aquí la suya.', 'Empezar la velada', 'heroGo()');
     placePhotos();
     return;
