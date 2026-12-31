@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1, viewport-fit=cover">
 <title>Nosotros Dos</title>
 <meta name="description" content="Blanca y Chris — preguntas, juegos, salidas y rituales para dos">
-<meta name="theme-color" content="#FFFFFF" id="themeColor">
+<meta name="theme-color" content="#FDEEEA" id="themeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -24,7 +24,7 @@
 
   /* ============ Estilo «Portada» (ver DESIGN.md) ============ */
   :root {
-    --c-fondo: #FFFFFF; --c-suave: #F3F5F9; --c-texto: #14233F; --c-texto-2: #56627A; --c-borde: #DFE5EE;
+    --c-fondo: #FDEEEA; --c-suave: #F3F5F9; --c-texto: #14233F; --c-texto-2: #56627A; --c-borde: #E9DAD6;
     --c-acento: #C4173A; --c-sobre: #FFFFFF; --c-noche: #0B1020;
     --c-verde: #0B6B45; --c-sol: #F6C453; --c-cielo: #BFDDF5; --c-rosa: #F9C4BE; --c-menta: #CFE8DA; /* barajas */
     --f-titulo: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif;
@@ -38,6 +38,9 @@
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html.dentro { --safe-t: 0px; --safe-b: 0px; }
   .probe { position: absolute; visibility: hidden; font-size: 100px; line-height: 1; }
+  :root[data-fondo=cielo] { --c-fondo: #E8F2FB; --c-borde: #D3E0EC; }
+  :root[data-fondo=menta] { --c-fondo: #E7F4EC; --c-borde: #CFE1D6; }
+  :root[data-fondo=vainilla] { --c-fondo: #FCF4DC; --c-borde: #E9DEBF; }
   html, body { background: var(--c-fondo); }
   body { font: 400 1rem/1.45 var(--f-texto); color: var(--c-texto); min-height: 100vh; min-height: 100dvh; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
   [hidden] { display: none !important; }
@@ -50,7 +53,7 @@
   .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 54px; padding: 0 18px; border-radius: var(--radio); background: var(--c-acento); color: var(--c-sobre); font-weight: 600; font-size: 1.05rem; }
   .btn:active, .sq:active { transform: scale(.98); }
   .btn.claro { background: #fff; color: var(--c-texto); }
-  .btn.linea { background: none; color: inherit; border: 1px solid var(--c-borde); }
+  .btn.linea { background: #fff; color: inherit; border: 1px solid var(--c-borde); }
   .btn-plain { display: block; margin: 6px auto 0; min-height: 46px; padding: 0 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
   .sq { width: 54px; height: 54px; flex: none; display: grid; place-items: center; border: 1px solid var(--c-borde); border-radius: var(--radio); background: #fff; color: var(--c-texto); }
   .sq.mini { width: 46px; height: 46px; border-radius: 50%; }
@@ -112,29 +115,38 @@
   .deck .n { grid-row: 1; grid-column: 2; align-self: baseline; font-variant-numeric: tabular-nums; font-weight: 600; }
   .deck:active .t { color: var(--c-acento); }
 
-  .tabs { display: flex; border-bottom: 1px solid var(--c-borde); margin-bottom: 4px; }
-  .tab { flex: 1; min-height: 46px; font-size: calc(1rem * var(--k)); white-space: nowrap; font-weight: 600; color: var(--c-texto-2); border-bottom: 3px solid transparent; }
-  .tab.on { color: var(--c-texto); border-color: var(--c-acento); }
-  .fav { display: flex; gap: 4px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid var(--c-borde); }
-  .fav-body { flex: 1; min-width: 0; padding-right: 6px; }
-  .fav-deck { font-size: .88rem; font-weight: 600; color: var(--c-acento); }
-  .fav-text { font: 600 1.25rem/1.2 var(--f-titulo); letter-spacing: -.01em; margin-top: 3px; }
-  .fav-sub, .fav-when { font-size: .93rem; color: var(--c-texto-2); margin-top: 5px; }
-  .fav-note { margin: 10px 0 2px; padding-left: 12px; border-left: 2px solid var(--c-acento); white-space: pre-wrap; overflow-wrap: anywhere; }
-  .fav-check, .fav-x { width: 44px; height: 44px; flex: none; display: grid; place-items: center; }
-  .fav-check i { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--c-texto-2); display: grid; place-items: center; }
-  .fav-check svg { width: 16px; height: 16px; opacity: 0; stroke-width: 2.6; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 18px; }
+  .tab { min-width: 0; min-height: 84px; padding: 10px 4px; border-radius: var(--radio); font-size: calc(.84rem * var(--k)); font-weight: 600; white-space: nowrap; }
+  .tab b { display: block; font: 600 calc(2.1rem * var(--k))/1.15 var(--f-titulo); font-variant-numeric: lining-nums; }
+  .tab.on { background: var(--c-texto); color: #fff; }
+  .fav { position: relative; border-radius: var(--radio); padding: 14px; margin-bottom: 12px; }
+  .fav-head { display: flex; align-items: center; gap: 10px; margin: -4px -8px 0 0; }
+  .fav-head svg.dib { width: 46px; height: 46px; flex: none; overflow: visible; }
+  .fav-deck { flex: 1; min-width: 0; font-weight: 600; }
+  .fav-text { font: 600 1.25rem/1.2 var(--f-titulo); letter-spacing: -.01em; margin-top: 10px; overflow-wrap: break-word; }
+  .fav-sub, .fav-when { font-size: .95rem; margin-top: 7px; }
+  .fav-note { margin: 10px 0 2px; padding-left: 12px; border-left: 2px solid currentColor; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .fav-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 12px; }
+  .fav-check { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 10px; border-radius: var(--radio); background: #fff; color: var(--c-texto); font-size: calc(.95rem * var(--k)); font-weight: 600; }
+  .fav-check i { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--c-texto-2); display: grid; place-items: center; }
+  .fav-check svg { width: 14px; height: 14px; opacity: 0; stroke-width: 3; }
   .fav.done .fav-check i { background: var(--c-acento); border-color: var(--c-acento); color: #fff; } .fav.done .fav-check svg { opacity: 1; }
-  .fav-x { color: var(--c-texto-2); } .fav-x svg { width: 18px; height: 18px; }
+  .fav-x { width: 44px; height: 44px; flex: none; display: grid; place-items: center; } .fav-x svg { width: 18px; height: 18px; }
+  .fav .pill-btn { background: #fff; color: var(--c-texto); } .fav.rojo button:focus-visible { outline-color: #fff; }
+  .muestras { display: flex; gap: 8px; } .muestras button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--c-texto-2); }
+  .muestras [aria-pressed=true] { box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--c-acento); }
+  .muestras .rosa { background: #FBD9D2; } .muestras .cielo { background: #CBE2F5; } .muestras .menta { background: #CBE8D6; } .muestras .vainilla { background: #F9E6A9; }
   .fav-link { min-height: 44px; font-weight: 600; font-size: .95rem; text-decoration: underline; text-underline-offset: 4px; }
-  .empty-list { padding: 44px 10px; text-align: center; color: var(--c-texto-2); }
-  .empty-list b { display: block; font: 600 1.5rem/1.2 var(--f-titulo); color: var(--c-texto); margin-bottom: 6px; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 16px; }
-  .mini { text-align: left; } .mini .cover { aspect-ratio: 3 / 4; padding-top: 6%; border-radius: 4px; }
+  .empty-list { display: flex; flex-direction: column; align-items: center; padding: 26px 20px 20px; border-radius: var(--radio); text-align: center; }
+  .empty-list svg { width: 120px; height: 120px; overflow: visible; margin-bottom: 18px; }
+  .empty-list b { font: 600 calc(1.6rem * var(--k))/1.15 var(--f-titulo); margin-bottom: 6px; }
+  .empty-list .btn { margin-top: 18px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .mini { text-align: left; } .mini .cover { aspect-ratio: 3 / 4; padding-top: 6%; border: 5px solid #fff; border-radius: 4px; }
   .mini b { display: block; margin-top: 7px; font-weight: 600; } .mini small { color: var(--c-texto-2); font-size: .9rem; }
 
   /* ============ PÁGINA EN JUEGO ============ */
-  .play { position: fixed; inset: 0; z-index: 20; background: #fff; display: flex; flex-direction: column; padding: calc(10px + var(--safe-t)) var(--margen) calc(18px + var(--safe-b)); transform: translateY(100%); visibility: hidden; transition: transform .34s cubic-bezier(.2,.9,.3,1), visibility 0s .34s; overflow: hidden; }
+  .play { position: fixed; inset: 0; z-index: 20; background: var(--c-fondo); display: flex; flex-direction: column; padding: calc(10px + var(--safe-t)) var(--margen) calc(18px + var(--safe-b)); transform: translateY(100%); visibility: hidden; transition: transform .34s cubic-bezier(.2,.9,.3,1), visibility 0s .34s; overflow: hidden; }
   .play.open { transform: none; visibility: visible; transition: transform .34s cubic-bezier(.2,.9,.3,1); }
   .play > * { width: 100%; max-width: 520px; margin-left: auto; margin-right: auto; }
   .play-top { display: flex; align-items: center; gap: 10px; }
@@ -146,7 +158,7 @@
   .level { flex: 1; min-height: 44px; font-weight: 600; font-size: calc(.95rem * var(--k)); white-space: nowrap; color: var(--c-texto-2); border-bottom: 3px solid transparent; }
   .level.on { color: var(--c-texto); border-color: var(--c-acento); }
   .stage { flex: 1; min-height: 0; position: relative; margin-top: 14px; margin-bottom: 14px; }
-  .card { position: absolute; inset: 0; display: flex; flex-direction: column; background: #fff; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; overflow: hidden auto; }
+  .card { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--c-fondo); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; overflow: hidden auto; }
   .card.enter { animation: pagina .34s cubic-bezier(.2,.9,.3,1); }
   @keyframes pagina { from { transform: translateX(46px); opacity: 0; } to { transform: none; opacity: 1; } }
   .c-top { flex: none; display: flex; justify-content: space-between; gap: 12px; border-top: var(--regla); padding-top: 10px; font-weight: 600; }
@@ -237,11 +249,11 @@
 </main>
 
 <main class="home page" id="view-lista" hidden>
-  <h1>Nuestra lista</h1><p id="listSummary"></p>
+  <h1>Nuestra lista</h1>
   <div class="tabs">
-    <button class="tab on" data-tab="todo" onclick="setListTab('todo')">Pendientes</button>
-    <button class="tab" data-tab="done" onclick="setListTab('done')">Vividas</button>
-    <button class="tab" data-tab="covers" onclick="setListTab('covers')">Portadas</button>
+    <button class="tab rosa on" data-tab="todo" onclick="setListTab('todo')"><b id="nTodo"></b>Pendientes</button>
+    <button class="tab menta" data-tab="done" onclick="setListTab('done')"><b id="nDone"></b>Vividas</button>
+    <button class="tab cielo" data-tab="covers" onclick="setListTab('covers')"><b id="nCovers"></b>Portadas</button>
   </div>
   <div id="favList"></div>
 </main>
@@ -319,6 +331,10 @@
   <div class="setting">
     <div class="st"><b>Vuestras fotos</b><small id="photoCount"></small></div>
     <button class="pill-btn" onclick="openSheet('photos')">Elegir</button>
+  </div>
+  <div class="setting">
+    <div class="st"><b>Color de fondo</b><small id="fondoName"></small></div>
+    <div class="muestras" id="fondos" role="group" aria-label="Color de fondo"></div>
   </div>
   <div class="setting">
     <div class="st"><b>Siguiente turno</b><small>Quién responde la próxima pregunta</small></div>
@@ -981,7 +997,8 @@ const LEVELS = { 1: 'Ligera', 2: 'Conectar', 3: 'A fondo' };
 const DECK = Object.fromEntries(DECKS.map(d => [d.id, d]));
 const WILD_RATE = 0.12;
 const STORE = 'nd_state_v2';
-const VERSION = '2.1.0';
+const FONDOS = { rosa: 'Rosa', cielo: 'Cielo', menta: 'Menta', vainilla: 'Vainilla' };
+const VERSION = '2.2.0';
 const ICON = {
   back: 'M15 18l-6-6 6-6',
   next: 'M5 12h14M13 6l6 6-6 6',
@@ -1001,7 +1018,7 @@ const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="
 let state = {
   used: {}, favorites: [], score: { b: 0, c: 0 }, turn: 'b',
   days: [], veladas: 0, dailySeen: '', level: 0,
-  dur: 8, mood: 'mix', velada: null, historial: []
+  dur: 8, mood: 'mix', velada: null, historial: [], fondo: 'rosa'
 };
 
 function hash(s) {
@@ -1106,7 +1123,7 @@ function renderHome() {
 
   $('dailyHint').textContent = state.dailySeen === todayKey() ? DECK[dailyCard().deck].name : 'Sin descubrir';
   const todo = state.favorites.filter(f => !f.done).length, done = state.favorites.length - todo;
-  $('listSummary').textContent = state.favorites.length ? `${plural(todo, 'pendiente')}, ${plural(done, 'vivida')}` : 'Guarda cartas con el corazón para vivirlas más tarde';
+  $('nTodo').textContent = todo; $('nDone').textContent = done; $('nCovers').textContent = (state.historial || []).length;
   const st = streak();
   $('foot').textContent = 'Blanca y Chris, desde 2015' + (st > 1 ? `. ${st} días seguidos jugando` : '');
   $('foot').style.marginTop = '12px';
@@ -1174,7 +1191,7 @@ function setBars() {
   const f = $('final').classList.contains('open');
   const el = f ? $('final').querySelector('.cover') : (!session && view === 'home') ? $('homeCover') : null;
   const dark = !!el && (el.classList.contains('oscura') || !el.classList.contains('foto'));
-  $('themeColor').content = f ? '#0B1020' : dark ? '#C4173A' : '#FFFFFF';
+  $('themeColor').content = f ? '#0B1020' : dark ? '#C4173A' : getComputedStyle(document.documentElement).getPropertyValue('--c-fondo').trim();
   const b = plugin('SystemBars');
   // Con las barras fuera del contenido, su fondo es el del tema de Android: los iconos siguen ese tema
   if (b && !edge) b.setStyle({ style: 'DEFAULT' }).catch(() => {});
@@ -1182,6 +1199,8 @@ function setBars() {
 }
 
 let photoSel = null;
+function applyFondo() { document.documentElement.dataset.fondo = FONDOS[state.fondo] ? state.fondo : 'rosa'; }
+function setFondo(f) { state.fondo = f; saveState(); applyFondo(); renderSettings(); setBars(); }
 function renderPhotos() {
   $('thumbs').innerHTML = photos.map(p => `<button class="${p.id === photoSel ? 'on' : ''}" onclick="selPhoto('${esc(p.id)}')" aria-label="Encuadrar o quitar esta foto">${imgHTML(p, .5)}</button>`).join('');
   document.querySelectorAll('#thumbs img').forEach(i => i.classList.add('ph'));
@@ -1712,13 +1731,20 @@ function favSub(f) {
   if (f.deck !== 'conoces') return gender(f.sub, null);
   return [f.about ? `Habla ${P[f.about].name}: adivina ${P[other(f.about)].name}` : 'Uno pregunta, el otro adivina', gender(f.sub, f.about || null)].filter(Boolean).join('. ');
 }
+const dib = id => (ART[id] || ART.ternura)[1];
+const emptyList = (tone, art, title, txt, label, go) => `<div class="empty-list ${tone}"><svg viewBox="0 0 120 120" aria-hidden="true">${dib(art)}</svg><b>${title}</b>${txt}<button class="btn" onclick="${go}">${label}</button></div>`;
+function favLook(f) {
+  if (ART[f.deck]) return [ART[f.deck][0], dib(f.deck)];
+  if (f.deck === 'closing') return ['noche', dib('ternura')];
+  return ['menta', dib('ternura')];
+}
 function renderList() {
   if (listTab === 'covers') {
     const hs = (state.historial || []).map((h, i) => ({ h, i })).reverse();
     $('favList').innerHTML = hs.length ? `<div class="grid">${hs.map(({ h, i }) => {
       const p = photoById(h.ph, i), d = issueDate(h);
       return `<button class="mini" onclick="openCover(${i})"><div class="${coverClass(p)}" aria-hidden="true">${p ? imgHTML(p, .6) + '<div class="veil"></div>' : '<div class="amp">&amp;</div>'}<div class="mast">Nosotros Dos</div></div><b>${d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</b><small>N.º ${issueNo(i)}, ${plural(+h.n || 0, 'página')}</small></button>`;
-    }).join('')}</div>` : '<div class="empty-list"><b>Sin portadas todavía</b>Cada velada terminada deja aquí la suya.</div>';
+    }).join('')}</div>` : emptyList('cielo', 'conoces', 'Sin portadas todavía', 'Cada velada terminada deja aquí la suya.', 'Empezar la velada', 'heroGo()');
     placePhotos();
     return;
   }
@@ -1726,8 +1752,8 @@ function renderList() {
   const items = state.favorites.map((f, i) => ({ ...f, i })).filter(f => done === !!f.done);
   if (!items.length) {
     $('favList').innerHTML = done
-      ? `<div class="empty-list"><b>Todavía nada vivido</b>Marcad las cartas que ya hayáis hecho.</div>`
-      : `<div class="empty-list"><b>Nada pendiente</b>Toca el corazón en cualquier carta para guardarla aquí.</div>`;
+      ? emptyList('menta', 'rituales', 'Todavía nada vivido', 'Cuando hagáis una carta de la lista, marcadla como vivida.', 'Ver las pendientes', "setListTab('todo')")
+      : emptyList('rosa', 'ternura', 'Nada pendiente', 'Toca el corazón en cualquier carta para guardarla aquí.', 'Elegir una baraja', "showView('barajas')");
     return;
   }
   items.reverse();
@@ -1739,16 +1765,16 @@ function renderList() {
          <button class="pill-btn" onclick="saveNote(${f.i})">Guardar nota</button>`
       : `${f.doneAt ? `<div class="fav-when">Vivida el ${fmtDate(f.doneAt)}</div>` : ''}
          ${f.note ? `<div class="fav-note">${esc(f.note)}</div>` : ''}
-         <button class="fav-link" onclick="editNote(${f.i})">${f.note ? 'Cambiar la nota' : 'Añadir una nota'}</button>`;
-    return `<div class="fav ${f.done ? 'done' : ''}">
-      <div class="fav-body">
-        <div class="fav-deck">${esc(f.deckName || '')}</div>
-        <div class="fav-text">${esc(favText(f))}</div>
-        ${sub ? `<div class="fav-sub">${esc(sub)}</div>` : ''}
-        ${diary}
-      </div>
-      <button class="fav-check" onclick="toggleDone(${f.i})" aria-label="${f.done ? 'Marcar como pendiente' : 'Marcar como vivida'}"><i>${ic('check')}</i></button>
-      <button class="fav-x" onclick="removeFav(${f.i})" aria-label="Quitar">${ic('x')}</button>
+`;
+    const link = f.done && noteFor !== f.i ? `<button class="fav-link" onclick="editNote(${f.i})">${f.note ? 'Cambiar la nota' : 'Añadir una nota'}</button>` : '';
+    const [tone, art] = favLook(f);
+    return `<div class="fav ${tone} ${f.done ? 'done' : ''}">
+      <div class="fav-head"><svg class="dib" viewBox="0 0 120 120" aria-hidden="true">${art}</svg><div class="fav-deck">${esc(f.deckName || 'Carta')}</div>
+        <button class="fav-x" onclick="removeFav(${f.i})" aria-label="Quitar">${ic('x')}</button></div>
+      <div class="fav-text">${esc(favText(f))}</div>
+      ${sub ? `<div class="fav-sub">${esc(sub)}</div>` : ''}
+      ${diary}
+      <div class="fav-foot"><button class="fav-check" onclick="toggleDone(${f.i})" aria-pressed="${!!f.done}"><i>${ic('check')}</i>Vivida</button>${link}</div>
     </div>`;
   }).join('');
 }
@@ -1841,6 +1867,8 @@ function closeSheets(keep) {
 function renderSettings() {
   document.querySelectorAll('#turnSeg button').forEach(b => b.classList.toggle('on', b.dataset.p === state.turn));
   $('version').textContent = 'Versión ' + VERSION;
+  $('fondoName').textContent = FONDOS[state.fondo] || FONDOS.rosa;
+  $('fondos').innerHTML = Object.keys(FONDOS).map(f => `<button class="${f}" aria-label="${FONDOS[f]}" aria-pressed="${f === state.fondo}" onclick="setFondo('${f}')"></button>`).join('');
   $('photoCount').textContent = photos.length ? plural(photos.length, 'foto') + ' en la portada' : 'Todavía ninguna';
 }
 function setTurn(p) { state.turn = p; saveState(); renderSettings(); }
@@ -1955,7 +1983,7 @@ function importState(ev) {
 $('btnBack').innerHTML = ic('back'); $('btnPrev').innerHTML = ic('undo');
 $('nav').innerHTML = [['home', 'home', 'Inicio'], ['barajas', 'cards', 'Barajas'], ['lista', 'heart', 'Lista']].map(([v, i, t]) =>
   `<button data-view="${v}" onclick="showView('${v}')">${ic(i)}${t}</button>`).join('') + `<button onclick="openSheet('settings')">${ic('gear')}Ajustes</button>`;
-measure();
+measure(); applyFondo();
 showView('home');
 renderHome();
 loadPhotos().then(() => { if (!session) renderHome(); if (view === 'lista') renderList(); });
