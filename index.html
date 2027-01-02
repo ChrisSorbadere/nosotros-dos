@@ -225,6 +225,16 @@
   .toast button { font-weight: 600; min-height: 44px; margin: -12px -10px -12px 10px; padding: 0 8px; text-decoration: underline; text-underline-offset: 4px; }
 
   @media (max-height: 700px) { :root { --nav-h: 58px; } .home-in { padding-top: 12px; } .foot { display: none; } .cols { margin-top: 10px; } .stage { margin-top: 10px; margin-bottom: 10px; } }
+  /* ============ CORAZONES AL VIENTO ============
+     Capa por encima de todo, sin clics. Tres movimientos: cae, se mece y gira, como una hoja. Solo transform. */
+  .viento { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; contain: strict; }
+  .viento i { position: absolute; top: -44px; left: var(--x); opacity: var(--o); color: var(--c); animation: cae var(--t) linear var(--r) infinite; }
+  .viento b { display: block; animation: mece var(--m) ease-in-out var(--r) infinite alternate; }
+  .viento svg { display: block; width: var(--s); height: var(--s); fill: currentColor; animation: gira var(--g) ease-in-out var(--r) infinite alternate; }
+  @keyframes cae { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--dx), calc(100vh + 90px), 0); } }
+  @keyframes mece { from { transform: translateX(calc(var(--a) * -1)); } to { transform: translateX(var(--a)); } }
+  @keyframes gira { from { transform: rotate(-48deg) rotateY(-35deg); } to { transform: rotate(42deg) rotateY(50deg); } }
+  @media (prefers-reduced-motion: reduce) { .viento { display: none; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -340,6 +350,10 @@
     <div class="muestras" id="fondos" role="group" aria-label="Color de fondo"></div>
   </div>
   <div class="setting">
+    <div class="st"><b>Corazones al viento</b><small>Caen despacio por toda la app</small></div>
+    <button class="pill-btn" id="corBtn" onclick="setCorazones(!state.corazones)"></button>
+  </div>
+  <div class="setting">
     <div class="st"><b>Siguiente turno</b><small>Quién responde la próxima pregunta</small></div>
     <div class="seg" id="turnSeg">
       <button data-p="b" onclick="setTurn('b')">Blanca</button>
@@ -366,6 +380,7 @@
   <p class="version" id="version"></p>
 </section>
 
+<div class="viento" id="viento" aria-hidden="true" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastBtn" hidden></button></div>
 
 <script>
@@ -1001,7 +1016,7 @@ const DECK = Object.fromEntries(DECKS.map(d => [d.id, d]));
 const WILD_RATE = 0.12;
 const STORE = 'nd_state_v2';
 const FONDOS = { rosa: 'Rosa', cielo: 'Cielo', menta: 'Menta', vainilla: 'Vainilla' };
-const VERSION = '2.3.0';
+const VERSION = '2.4.0';
 const ICON = {
   back: 'M15 18l-6-6 6-6',
   next: 'M5 12h14M13 6l6 6-6 6',
@@ -1022,7 +1037,7 @@ const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="
 let state = {
   used: {}, favorites: [], score: { b: 0, c: 0 }, turn: 'b',
   days: [], veladas: 0, dailySeen: '', level: 0,
-  dur: 8, mood: 'mix', velada: null, historial: [], fondo: 'rosa', portada: null
+  dur: 8, mood: 'mix', velada: null, historial: [], fondo: 'rosa', portada: null, corazones: true
 };
 
 function hash(s) {
@@ -1207,6 +1222,20 @@ function setBars() {
 
 let photoSel = null;
 function applyFondo() { document.documentElement.dataset.fondo = FONDOS[state.fondo] ? state.fondo : 'rosa'; }
+// Corazones repartidos por todo el ancho, cada uno con su tamaño, ritmo y desvío
+function viento() {
+  const v = $('viento'), N = innerWidth > 600 ? 22 : 14, rnd = (a, b) => a + Math.random() * (b - a);
+  v.hidden = !state.corazones;
+  if (!state.corazones) { v.innerHTML = ''; return; }
+  if (v.childElementCount) return;
+  v.innerHTML = Array.from({ length: N }, (_, i) => {
+    const s = i % 5 === 0 ? rnd(26, 34) : i % 2 ? rnd(10, 15) : rnd(16, 23), t = rnd(15, 27) - s * .12;
+    const [c, o] = i % 3 ? ['#F0728A', rnd(.24, .36)] : ['#C4173A', rnd(.13, .2)];
+    const st = { x: ((i * 5 % N) + Math.random()) / N * 106 - 10 + '%', s: s + 'px', t: t + 's', r: -Math.random() * t + 's', m: rnd(2.2, 4) + 's', g: rnd(2.6, 5) + 's', a: rnd(10, 30) + 'px', dx: rnd(20, 120) + 'px', c, o };
+    return `<i style="${Object.keys(st).map(k => `--${k}:${st[k]}`).join(';')}"><b><svg viewBox="0 0 120 120"><path d="${HEART}"/></svg></b></i>`;
+  }).join('');
+}
+function setCorazones(on) { state.corazones = on; saveState(); viento(); renderSettings(); }
 function setFondo(f) { state.fondo = f; saveState(); applyFondo(); renderSettings(); setBars(); }
 function renderPhotos() {
   $('thumbs').innerHTML = photos.map(p => `<button class="${p.id === photoSel ? 'on' : ''}" onclick="selPhoto('${esc(p.id)}')" aria-label="Elegir, encuadrar o quitar esta foto">${imgHTML(p, .5)}${p.id === state.portada ? `<span class="fija">${ic('heart')}</span>` : ''}</button>`).join('');
@@ -1881,6 +1910,7 @@ function closeSheets(keep) {
 function renderSettings() {
   document.querySelectorAll('#turnSeg button').forEach(b => b.classList.toggle('on', b.dataset.p === state.turn));
   $('version').textContent = 'Versión ' + VERSION;
+  $('corBtn').textContent = state.corazones ? 'Quitar' : 'Poner';
   $('fondoName').textContent = FONDOS[state.fondo] || FONDOS.rosa;
   $('fondos').innerHTML = Object.keys(FONDOS).map(f => `<button class="${f}" aria-label="${FONDOS[f]}" aria-pressed="${f === state.fondo}" onclick="setFondo('${f}')"></button>`).join('');
   $('photoCount').textContent = photos.length ? plural(photos.length, 'foto') + ' en la portada' : 'Todavía ninguna';
@@ -1997,7 +2027,7 @@ function importState(ev) {
 $('btnBack').innerHTML = ic('back'); $('btnPrev').innerHTML = ic('undo');
 $('nav').innerHTML = [['home', 'home', 'Inicio'], ['barajas', 'cards', 'Barajas'], ['lista', 'heart', 'Lista']].map(([v, i, t]) =>
   `<button data-view="${v}" onclick="showView('${v}')">${ic(i)}${t}</button>`).join('') + `<button onclick="openSheet('settings')">${ic('gear')}Ajustes</button>`;
-measure(); applyFondo();
+measure(); applyFondo(); viento();
 showView('home');
 renderHome();
 loadPhotos().then(() => { if (!session) renderHome(); if (view === 'lista') renderList(); });
